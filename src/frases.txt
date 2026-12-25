@@ -1,0 +1,154 @@
+# Seções começam com "@": id | português | inglês
+# Frases: mandarim | pinyin | português | inglês | observação (opcional). "*" no início = kit essencial.
+@basico|Cumprimentos e educação|Greetings and manners
+*你好。|Nǐ hǎo.|Olá.|Hello.|
+您好。|Nín hǎo.|Olá (formal, para pessoas mais velhas).|Hello (polite).|
+早上好。|Zǎoshang hǎo.|Bom dia.|Good morning.|
+晚上好。|Wǎnshang hǎo.|Boa noite (ao chegar).|Good evening.|
+*谢谢。|Xièxie.|Obrigado(a).|Thank you.|
+不客气。|Bú kèqi.|De nada.|You're welcome.|
+*对不起。|Duìbuqǐ.|Desculpe.|I'm sorry.|
+*不好意思。|Bù hǎoyìsi.|Com licença / foi mal.|Excuse me / sorry.|Serve para chamar alguém ou pedir passagem.
+没关系。|Méi guānxi.|Não tem problema.|It's okay.|
+好的。|Hǎo de.|Está bem.|Okay.|
+是。|Shì.|Sim, é.|Yes, it is.|
+不是。|Bú shì.|Não, não é.|No, it isn't.|
+*不要，谢谢。|Bú yào, xièxie.|Não quero, obrigado(a).|No, thank you.|Ótima para recusar vendedores.
+再见。|Zàijiàn.|Tchau.|Goodbye.|
+@entender|Quando você não entende|When you don't understand
+*我听不懂。|Wǒ tīng bu dǒng.|Não entendo (o que ouvi).|I don't understand.|
+*我不会说中文。|Wǒ bú huì shuō Zhōngwén.|Eu não falo chinês.|I don't speak Chinese.|
+你会说英语吗？|Nǐ huì shuō Yīngyǔ ma?|Você fala inglês?|Do you speak English?|
+请慢一点说。|Qǐng màn yìdiǎn shuō.|Fale mais devagar, por favor.|Please speak more slowly.|
+请再说一遍。|Qǐng zài shuō yí biàn.|Repita, por favor.|Please say that again.|
+请写下来。|Qǐng xiě xiàlai.|Escreva, por favor.|Please write it down.|
+我用手机翻译。|Wǒ yòng shǒujī fānyì.|Vou traduzir pelo celular.|I'll translate with my phone.|
+这个用中文怎么说？|Zhège yòng Zhōngwén zěnme shuō?|Como se diz isto em chinês?|How do you say this in Chinese?|
+@numeros|Números|Numbers
+零|líng|zero|zero|
+一|yī|um|one|
+二|èr|dois|two|Para quantidades (dois cafés, duas pessoas) usa-se 两 (liǎng).
+三|sān|três|three|
+四|sì|quatro|four|
+五|wǔ|cinco|five|
+六|liù|seis|six|
+七|qī|sete|seven|
+八|bā|oito|eight|
+九|jiǔ|nove|nine|
+十|shí|dez|ten|11 é dez-um (shíyī), 20 é dois-dez (èrshí).
+一百|yì bǎi|cem|one hundred|
+一千|yì qiān|mil|one thousand|
+两个|liǎng ge|dois (de alguma coisa)|two (of something)|
+@compras|Compras e pagamento|Shopping and paying
+*多少钱？|Duōshao qián?|Quanto custa?|How much is it?|
+*我要这个。|Wǒ yào zhège.|Quero este.|I want this one.|Aponte e fale. Funciona em qualquer lugar.
+我想买这个。|Wǒ xiǎng mǎi zhège.|Quero comprar isto.|I'd like to buy this.|
+太贵了。|Tài guì le.|Está muito caro.|It's too expensive.|
+可以便宜一点吗？|Kěyǐ piányi yìdiǎn ma?|Dá para fazer mais barato?|Can it be a bit cheaper?|Use em feiras e mercados, não em lojas de shopping.
+我只是看看。|Wǒ zhǐshì kànkan.|Só estou olhando.|I'm just looking.|
+可以试试吗？|Kěyǐ shìshi ma?|Posso experimentar?|Can I try it on?|
+有大一点的吗？|Yǒu dà yìdiǎn de ma?|Tem um maior?|Do you have a bigger one?|
+有小一点的吗？|Yǒu xiǎo yìdiǎn de ma?|Tem um menor?|Do you have a smaller one?|
+可以用支付宝吗？|Kěyǐ yòng Zhīfùbǎo ma?|Posso pagar com Alipay?|Can I pay with Alipay?|
+可以用微信支付吗？|Kěyǐ yòng Wēixìn zhīfù ma?|Posso pagar com WeChat Pay?|Can I pay with WeChat Pay?|
+可以刷卡吗？|Kěyǐ shuākǎ ma?|Posso pagar com cartão?|Can I pay by card?|
+可以付现金吗？|Kěyǐ fù xiànjīn ma?|Posso pagar em dinheiro?|Can I pay in cash?|
+@comida|Restaurante e comida|Restaurants and food
+两位。|Liǎng wèi.|Mesa para dois.|Table for two.|Para uma pessoa: yí wèi (一位).
+请给我菜单。|Qǐng gěi wǒ càidān.|O cardápio, por favor.|The menu, please.|
+有英文菜单吗？|Yǒu Yīngwén càidān ma?|Tem cardápio em inglês?|Do you have an English menu?|
+有什么推荐的？|Yǒu shénme tuījiàn de?|O que você recomenda?|What do you recommend?|
+*不要辣。|Bú yào là.|Sem pimenta.|Not spicy.|
+微辣。|Wēi là.|Pouca pimenta.|Mildly spicy.|Em Sichuan e Chongqing, "pouca" ainda é bastante.
+我不吃猪肉。|Wǒ bù chī zhūròu.|Eu não como porco.|I don't eat pork.|
+我吃素。|Wǒ chī sù.|Sou vegetariano(a).|I'm vegetarian.|
+我对花生过敏。|Wǒ duì huāshēng guòmǐn.|Tenho alergia a amendoim.|I'm allergic to peanuts.|Troque huāshēng por hǎixiān (海鲜, frutos do mar) ou niúnǎi (牛奶, leite).
+请给我一瓶水。|Qǐng gěi wǒ yì píng shuǐ.|Uma garrafa de água, por favor.|A bottle of water, please.|
+要冰的。|Yào bīng de.|Quero gelada.|I want it cold.|Sem pedir, a água costuma vir quente ou morna.
+一杯咖啡。|Yì bēi kāfēi.|Um café.|One coffee.|
+一瓶啤酒。|Yì píng píjiǔ.|Uma cerveja.|One bottle of beer.|
+米饭|mǐfàn|arroz|rice|
+面条|miàntiáo|macarrão|noodles|
+鸡肉|jīròu|frango|chicken|
+牛肉|niúròu|carne de boi|beef|
+有叉子吗？|Yǒu chāzi ma?|Tem garfo?|Do you have a fork?|
+很好吃！|Hěn hǎochī!|Está delicioso!|It's delicious!|
+*买单。|Mǎidān.|A conta, por favor.|The bill, please.|
+打包。|Dǎbāo.|Para viagem.|To go, please.|
+@transporte|Táxi, metrô e trem|Taxi, metro and train
+*请带我去这里。|Qǐng dài wǒ qù zhèlǐ.|Leve-me até aqui, por favor.|Please take me here.|Mostre o endereço em chinês no celular.
+去机场。|Qù jīchǎng.|Para o aeroporto.|To the airport.|
+去火车站。|Qù huǒchēzhàn.|Para a estação de trem.|To the train station.|
+请打表。|Qǐng dǎbiǎo.|Ligue o taxímetro, por favor.|Please use the meter.|
+请在这里停车。|Qǐng zài zhèlǐ tíngchē.|Pare aqui, por favor.|Please stop here.|
+要多长时间？|Yào duō cháng shíjiān?|Quanto tempo leva?|How long does it take?|
+*地铁站在哪里？|Dìtiězhàn zài nǎlǐ?|Onde fica a estação de metrô?|Where is the metro station?|
+我要买一张票。|Wǒ yào mǎi yì zhāng piào.|Quero comprar uma passagem.|I want to buy a ticket.|
+这趟车去北京吗？|Zhè tàng chē qù Běijīng ma?|Este trem vai para Pequim?|Does this train go to Beijing?|Troque Běijīng pelo seu destino.
+几点出发？|Jǐ diǎn chūfā?|A que horas sai?|What time does it leave?|
+在哪个站台？|Zài nǎge zhàntái?|Em qual plataforma?|Which platform?|
+我要下车。|Wǒ yào xiàchē.|Eu vou descer.|I'm getting off.|
+@direcoes|Pedir direções|Asking for directions
+*洗手间在哪里？|Xǐshǒujiān zài nǎlǐ?|Onde fica o banheiro?|Where is the restroom?|Leve lenços: muitos banheiros públicos não têm papel.
+这个地方怎么走？|Zhège dìfang zěnme zǒu?|Como chego a este lugar?|How do I get to this place?|
+离这里远吗？|Lí zhèlǐ yuǎn ma?|É longe daqui?|Is it far from here?|
+我迷路了。|Wǒ mílù le.|Estou perdido(a).|I'm lost.|
+左边|zuǒbian|à esquerda|left|
+右边|yòubian|à direita|right|
+一直走。|Yìzhí zǒu.|Siga em frente.|Go straight ahead.|
+入口|rùkǒu|entrada|entrance|
+出口|chūkǒu|saída|exit|
+@hotel|Hotel|Hotel
+我有预订。|Wǒ yǒu yùdìng.|Tenho uma reserva.|I have a reservation.|
+这是我的护照。|Zhè shì wǒ de hùzhào.|Este é o meu passaporte.|This is my passport.|
+我要入住。|Wǒ yào rùzhù.|Quero fazer o check-in.|I'd like to check in.|
+我要退房。|Wǒ yào tuìfáng.|Quero fazer o check-out.|I'd like to check out.|
+几点吃早饭？|Jǐ diǎn chī zǎofàn?|A que horas é o café da manhã?|What time is breakfast?|
+可以寄存行李吗？|Kěyǐ jìcún xíngli ma?|Posso deixar a mala guardada?|Can I store my luggage?|
+空调坏了。|Kōngtiáo huài le.|O ar-condicionado quebrou.|The air conditioner is broken.|
+没有热水。|Méiyǒu rèshuǐ.|Não tem água quente.|There is no hot water.|
+请帮我叫出租车。|Qǐng bāng wǒ jiào chūzūchē.|Chame um táxi para mim, por favor.|Please call me a taxi.|
+@celular|Celular e internet|Phone and internet
+*有无线网吗？|Yǒu wúxiànwǎng ma?|Tem Wi-Fi?|Do you have Wi-Fi?|
+密码是多少？|Mìmǎ shì duōshao?|Qual é a senha?|What's the password?|
+可以充电吗？|Kěyǐ chōngdiàn ma?|Posso carregar o celular?|Can I charge my phone?|
+有充电宝吗？|Yǒu chōngdiànbǎo ma?|Tem bateria portátil?|Do you have a power bank?|
+我想买电话卡。|Wǒ xiǎng mǎi diànhuàkǎ.|Quero comprar um chip.|I'd like to buy a SIM card.|
+可以加你微信吗？|Kěyǐ jiā nǐ Wēixìn ma?|Posso adicionar você no WeChat?|Can I add you on WeChat?|
+@conversa|Conversa rápida|Small talk
+我是巴西人。|Wǒ shì Bāxīrén.|Sou brasileiro(a).|I'm Brazilian.|
+我来旅游。|Wǒ lái lǚyóu.|Vim a turismo.|I'm here as a tourist.|
+我在中国二十八天。|Wǒ zài Zhōngguó èrshíbā tiān.|Fico 28 dias na China.|I'm in China for 28 days.|
+你叫什么名字？|Nǐ jiào shénme míngzi?|Qual é o seu nome?|What's your name?|
+我叫……|Wǒ jiào …|Meu nome é…|My name is…|Diga seu nome logo depois.
+很高兴认识你。|Hěn gāoxìng rènshi nǐ.|Prazer em conhecer você.|Nice to meet you.|
+你好吗？|Nǐ hǎo ma?|Como vai?|How are you?|
+我很好。|Wǒ hěn hǎo.|Estou bem.|I'm fine.|
+可以拍照吗？|Kěyǐ pāizhào ma?|Posso tirar foto?|Can I take a photo?|
+可以帮我拍照吗？|Kěyǐ bāng wǒ pāizhào ma?|Pode tirar uma foto minha?|Can you take a photo of me?|
+我喜欢中国。|Wǒ xǐhuan Zhōngguó.|Eu gosto da China.|I like China.|
+干杯！|Gānbēi!|Saúde! (brinde)|Cheers!|Ao pé da letra é "seque o copo".
+@emergencia|Saúde e emergência|Health and emergency
+*请帮帮我。|Qǐng bāngbang wǒ.|Ajude-me, por favor.|Please help me.|
+救命！|Jiùmìng!|Socorro!|Help!|Só para perigo real.
+我不舒服。|Wǒ bù shūfu.|Não estou me sentindo bem.|I don't feel well.|
+我肚子疼。|Wǒ dùzi téng.|Estou com dor de barriga.|My stomach hurts.|
+我头疼。|Wǒ tóuténg.|Estou com dor de cabeça.|I have a headache.|
+我发烧了。|Wǒ fāshāo le.|Estou com febre.|I have a fever.|
+我需要医生。|Wǒ xūyào yīshēng.|Preciso de um médico.|I need a doctor.|
+药店在哪里？|Yàodiàn zài nǎlǐ?|Onde fica a farmácia?|Where is the pharmacy?|
+请叫救护车。|Qǐng jiào jiùhùchē.|Chame uma ambulância.|Please call an ambulance.|
+请报警。|Qǐng bàojǐng.|Chame a polícia.|Please call the police.|
+我的护照丢了。|Wǒ de hùzhào diū le.|Perdi meu passaporte.|I lost my passport.|
+我的手机丢了。|Wǒ de shǒujī diū le.|Perdi meu celular.|I lost my phone.|
+@ouvir|O que você vai ouvir|What you will hear
+你好，几位？|Nǐ hǎo, jǐ wèi?|Olá, quantas pessoas?|Hello, how many people?|No restaurante.
+要辣吗？|Yào là ma?|Quer com pimenta?|Do you want it spicy?|
+在这里吃还是带走？|Zài zhèlǐ chī háishi dàizǒu?|Para comer aqui ou levar?|For here or to go?|
+要袋子吗？|Yào dàizi ma?|Quer sacola?|Do you need a bag?|No caixa do mercado.
+请扫码。|Qǐng sǎomǎ.|Escaneie o código.|Please scan the QR code.|
+请出示护照。|Qǐng chūshì hùzhào.|Mostre o passaporte, por favor.|Please show your passport.|
+你是哪国人？|Nǐ shì nǎ guó rén?|De que país você é?|What country are you from?|
+没有。|Méiyǒu.|Não tem.|We don't have it.|
+不行。|Bù xíng.|Não pode.|No, that's not allowed.|
+请等一下。|Qǐng děng yíxià.|Espere um momento.|Please wait a moment.|

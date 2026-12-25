@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Mandarim para viagem</title>
+<meta name="claude:search" content="Guia de frases de mandarim para viajar pela China, em português, inglês, caracteres chineses e pinyin. Cada frase tem áudio normal e lento, busca, marcação do que já foi aprendido e uma tela grande para mostrar o texto a alguém. Página vermelha e branca que funciona sem internet, como um phrasebook de bolso.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#c8201a">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a0d0c);--ink:light-dark(#241211,#fbeeec);--mute:light-dark(#6d5552,#cbaaa6);--line:light-dark(#ecd9d6,#462926);--soft:light-dark(#fdefed,#2b1715);--red:#c8201a;--link:light-dark(#b81a15,#ff9d94);--sun:#ffd23f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:128px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:10px;min-height:44px}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+[lang=zh-CN]{font-family:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+header{background:var(--red);color:#fff;overflow:hidden}
+header .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 40px;align-items:center;padding-block:28px}
+h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+header p{margin:0;max-width:46ch}
+header .oi{font-size:clamp(84px,19vw,150px);line-height:1;font-weight:700;color:var(--sun);writing-mode:vertical-rl;margin-block:-10px}
+nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
+#q{width:100%;height:46px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:var(--soft);font-size:16px}
+#temas{display:flex;gap:8px;overflow-x:auto;margin-top:8px;padding:3px;scrollbar-width:none}
+#temas button{flex:none;padding:0 14px;background:var(--soft)}
+#temas [aria-pressed=true]{background:var(--red);color:#fff}
+section{padding-top:32px}
+h2{font-size:26px;line-height:1.15;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.top span{color:var(--mute)}
+.top button{background:none;border:2px solid var(--line);padding:0 14px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,430px),1fr));gap:0 40px}
+li{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-content:start}
+.pt{font-weight:650;font-size:18px;line-height:1.3}
+.en{color:var(--mute)}
+.zh{background:none;padding:0;min-height:44px;text-align:left;font-size:29px;line-height:1.3;border-radius:4px}
+.py{color:var(--link);font-size:18px;font-weight:550}
+.nota{grid-column:1/-1;font-size:14px;color:var(--mute)}
+.ac{display:grid;gap:8px;align-content:start;width:104px}
+.ac button{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 8px}
+.ac .n{background:var(--red);color:#fff}.ac .l{background:var(--soft);box-shadow:inset 0 0 0 2px var(--line)}
+.ac .toca{background:var(--sun);color:#241211}
+.ac svg{width:15px;height:15px;fill:currentColor;flex:none}
+.ac label{display:flex;gap:7px;align-items:center;justify-content:center;min-height:32px;font-size:14px;color:var(--mute);cursor:pointer}
+.ac input{width:18px;height:18px;accent-color:var(--red)}
+.vazio{padding:40px 0;color:var(--mute)}
+.guia{background:var(--soft);margin-top:48px;padding-block:36px 44px}
+.guia h2+p{margin-top:8px;max-width:66ch}
+.tons{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:24px;margin:20px 0 36px}
+.tons svg{display:block;width:100%;max-width:170px;height:64px;fill:none;stroke:var(--link);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.tons b{font-size:20px}
+.sons{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:0 32px;margin:16px 0 0}
+.sons div{display:grid;grid-template-columns:68px minmax(0,1fr);border-top:1px solid var(--line);padding:10px 0}
+.sons dt{font-weight:700;color:var(--link);font-size:18px}.sons dd{margin:0}
+footer{background:var(--red);color:#fff;padding-block:28px}
+footer p{margin:0 0 8px;max-width:70ch}
+dialog{border:0;padding:20px;width:100%;height:100%;max-width:none;max-height:none;background:#fff;color:#141010;text-align:center}
+dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
+#gz{align-self:center;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
+#gp{font-size:22px;color:#6d5552;font-weight:400;line-height:1.4;font-family:system-ui,sans-serif}
+.dlg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:560px;width:100%;margin:auto}
+.dlg button{background:#fdefed;color:#241211;min-height:54px}.dlg #gn{background:var(--red);color:#fff}
+@media(max-width:600px){html{scroll-padding-top:124px}header .w{padding-block:20px;gap:12px}.zh{font-size:27px}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<div><h1>Mandarim para viagem</h1>
+<p>Comece pelas __ESS__ frases essenciais, ouvindo no lento e repetindo em voz alta. Depois, faça um tema por dia. Toque nos caracteres para mostrá-los em tela cheia a alguém.</p></div>
+<div class="oi" lang="zh-CN" aria-hidden="true">你好</div>
+</div></header>
+<nav aria-label="Frases"><div class="w">
+<input id="q" type="search" placeholder="Buscar: banheiro, bill, duoshao…" aria-label="Buscar frase" autocomplete="off">
+<div id="temas"></div>
+</div></nav>
+<main class="w" id="lista"></main>
+<div class="guia"><div class="w">
+<h2>Os quatro tons mudam a palavra</h2>
+<p>O acento do pinyin desenha o que a voz faz. Sem acento, a sílaba é curta e leve. Nem sempre você vai acertar o tom, mas a frase inteira ajuda a pessoa a entender.</p>
+<div class="tons">
+<div><svg viewBox="0 0 170 64" aria-hidden="true"><path d="M8 14H162"/></svg><b>ā</b> alto e reto, como uma nota cantada</div>
+<div><svg viewBox="0 0 170 64" aria-hidden="true"><path d="M8 52L162 10"/></svg><b>á</b> sobe, como em “hã?”</div>
+<div><svg viewBox="0 0 170 64" aria-hidden="true"><path d="M8 28Q70 84 98 48L162 18"/></svg><b>ǎ</b> desce e fica grave; sozinho, sobe no fim</div>
+<div><svg viewBox="0 0 170 64" aria-hidden="true"><path d="M8 10L162 54"/></svg><b>à</b> cai rápido, como uma ordem: “já!”</div>
+</div>
+<h2>Letras que enganam brasileiros</h2>
+<dl class="sons">
+<div><dt>q</dt><dd>“tch” com a boca em sorriso: qǐng soa como “tching”</dd></div>
+<div><dt>x</dt><dd>“ch” suave, em sorriso: xièxie</dd></div>
+<div><dt>j</dt><dd>“dj”, em sorriso: jǐ soa como “dji”</dd></div>
+<div><dt>zh</dt><dd>“dj” com a língua para trás: zhège</dd></div>
+<div><dt>ch</dt><dd>“tch” com a língua para trás: chī</dd></div>
+<div><dt>sh</dt><dd>“ch” de chuva, língua para trás: shì</dd></div>
+<div><dt>r</dt><dd>entre o “j” de já e o “r” caipira: rén</dd></div>
+<div><dt>c</dt><dd>“ts” com sopro: cài</dd></div>
+<div><dt>z</dt><dd>“dz”: zài</dd></div>
+<div><dt>h</dt><dd>“rr” de carro: hǎo soa como “rrau”</dd></div>
+<div><dt>ü</dt><dd>diga “i” com a boca de “u”; depois de j, q, x e y, o u também soa assim: qù</dd></div>
+<div><dt>p, t, k</dt><dd>com um sopro forte de ar</dd></div>
+<div><dt>b, d, g</dt><dd>sem sopro, quase como p, t, k do português</dd></div>
+<div><dt>-i</dt><dd>em shi, chi, zhi, si e zi não é “i”: segure o som da consoante</dd></div>
+</dl>
+</div></div>
+<footer><div class="w">
+<p>Emergência na China: polícia 110, bombeiros 119, ambulância 120.</p>
+<p>O pinyin mostra bù e yī com o tom que se fala em cada frase. As vozes são geradas por computador. Tudo está dentro deste arquivo e funciona sem internet.</p>
+</div></footer>
+<dialog id="grande" aria-label="Frase em tela cheia"><div id="gz"><div id="gt" lang="zh-CN"></div><div id="gp"></div></div>
+<div class="dlg"><button id="gn">Normal</button><button id="gl">Lento</button><button id="gx">Fechar</button></div></dialog>
+<script id="dados" type="application/json">__DADOS__</script>
+<script id="sons" type="application/json">__SONS__</script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const D=JSON.parse($('dados').textContent);
+const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+const lisa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const junta=s=>lisa(s).replace(/[^\p{L}\p{N}]/gu,'');
+const itens=D.flatMap(t=>t.frases);
+const porId=Object.fromEntries(itens.map(f=>[f.id,f]));
+for(const f of itens){f.busca=lisa([f.pt,f.en,f.py].join(' '));f.junto=junta(f.py)+' '+junta(f.zh)}
+let sei=new Set();
+try{sei=new Set(JSON.parse(localStorage.getItem('mandarim-sei')||'[]'))}catch{}
+const guarda=()=>{try{localStorage.setItem('mandarim-sei',JSON.stringify([...sei]))}catch{}};
+
+// Som: os mp3 ficam em base64 no arquivo e só são abertos quando tocados.
+let S=null,fim=null,fila=0;
+const urls={},player=new Audio();
+const url=k=>{
+  S??=JSON.parse($('sons').textContent);
+  return urls[k]??=URL.createObjectURL(new Blob([Uint8Array.from(atob(S[k]),c=>c.charCodeAt(0))],{type:'audio/mpeg'}));
+};
+const pinta=k=>document.querySelectorAll('[data-som]').forEach(b=>b.classList.toggle('toca',b.dataset.som===k));
+const toca=k=>new Promise(ok=>{
+  fim?.();fim=ok;
+  player.src=url(k);pinta(k);
+  player.onended=player.onerror=()=>{pinta('');ok()};
+  player.play().catch(()=>{if(fim===ok)pinta('');ok()});
+});
+const para=()=>{fila++;player.pause();pinta('');fim?.();document.querySelectorAll('[data-tudo]').forEach(b=>b.textContent='Ouvir tudo')};
+const espera=ms=>new Promise(r=>setTimeout(r,ms));
+async function tocaTudo(b){
+  const rodando=b.textContent==='Parar';para();if(rodando)return;
+  const eu=fila;b.textContent='Parar';
+  for(const li of [...b.closest('section').querySelectorAll('li')]){
+    for(const m of 'nl'){
+      if(eu!==fila)return;
+      if(m==='n')li.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+      await toca(li.dataset.id+'-'+m);
+      if(eu===fila)await espera(m==='n'?500:1300);
+    }
+  }
+  if(eu===fila)para();
+}
+
+const icone='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>';
+const linha=f=>`<li data-id="${f.id}"><div><div class="pt">${esc(f.pt)}</div><div class="en" lang="en">${esc(f.en)}</div>
+<button class="zh" lang="zh-CN" title="Mostrar em tela cheia">${esc(f.zh)}</button><div class="py" lang="zh-Latn">${esc(f.py)}</div></div>
+<div class="ac"><button class="n" data-som="${f.id}-n" aria-label="Ouvir normal: ${esc(f.pt)}">${icone}Normal</button><button class="l" data-som="${f.id}-l" aria-label="Ouvir lento: ${esc(f.pt)}">${icone}Lento</button>
+<label><input type="checkbox" id="sei-${f.id}" ${sei.has(f.id)?'checked':''}>Já sei</label></div>${f.nota?`<div class="nota">${esc(f.nota)}</div>`:''}</li>`;
+const conta=fs=>`${fs.filter(f=>sei.has(f.id)).length} de ${fs.length} aprendidas`;
+const bloco=(t,fs)=>`<section><div class="top"><div><h2>${esc(t)}</h2><span>${conta(fs)}</span></div><button data-tudo>Ouvir tudo</button></div><ul>${fs.map(linha).join('')}</ul></section>`;
+
+const abas=[['ess','Essenciais'],['tudo','Todas'],['falta','Falta aprender'],...D.map(t=>[t.id,t.pt])];
+let aba='ess',vistos=[];
+$('temas').innerHTML=abas.map(([i,t])=>`<button data-aba="${i}">${esc(t)}</button>`).join('');
+function mostra(){
+  para();
+  const q=lisa($('q').value.trim()),qj=junta(q);
+  const temas=D.map(t=>[t.pt,t.frases]);
+  let r;
+  if(q)r=temas.map(([t,fs])=>[t,fs.filter(f=>q.split(/\s+/).every(p=>f.busca.includes(p))||(qj&&f.junto.includes(qj)))]);
+  else if(aba==='ess')r=[['Frases essenciais',itens.filter(f=>f.ess)]];
+  else if(aba==='tudo')r=temas;
+  else if(aba==='falta')r=temas.map(([t,fs])=>[t,fs.filter(f=>!sei.has(f.id))]);
+  else r=temas.filter((_,i)=>D[i].id===aba);
+  vistos=r.filter(([,fs])=>fs.length);
+  $('lista').innerHTML=vistos.map(x=>bloco(...x)).join('')||`<p class="vazio">${q?'Nenhuma frase encontrada. Tente outra palavra, em português, inglês ou pinyin.':'Você já marcou todas as frases como aprendidas.'}</p>`;
+  document.querySelectorAll('[data-aba]').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.aba===aba));
+}
+$('q').addEventListener('input',mostra);
+$('temas').addEventListener('click',e=>{
+  const b=e.target.closest('[data-aba]');if(!b)return;
+  aba=b.dataset.aba;$('q').value='';mostra();
+  const n=document.querySelector('nav');if(scrollY>n.offsetTop)scrollTo(0,$('lista').offsetTop-n.offsetHeight);
+  b.scrollIntoView({block:'nearest',inline:'center'});
+});
+let atual=null;
+$('lista').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if('tudo' in b.dataset)return tocaTudo(b);
+  if(b.dataset.som){const k=b.dataset.som,mesmo=b.classList.contains('toca');para();if(!mesmo)toca(k);return}
+  atual=porId[b.closest('li').dataset.id];
+  $('gt').textContent=atual.zh;$('gp').textContent=atual.py;
+  $('gt').style.fontSize=`clamp(40px,${Math.max(11,Math.min(38,88/Math.min(atual.zh.length,6)))}vw,190px)`;
+  $('grande').showModal();
+});
+$('lista').addEventListener('change',e=>{
+  if(e.target.type!=='checkbox')return;
+  const id=e.target.closest('li').dataset.id;
+  e.target.checked?sei.add(id):sei.delete(id);guarda();
+  document.querySelectorAll('#lista section').forEach((s,i)=>s.querySelector('.top span').textContent=conta(vistos[i][1]));
+});
+$('gn').onclick=()=>{para();toca(atual.id+'-n')};
+$('gl').onclick=()=>{para();toca(atual.id+'-l')};
+$('gx').onclick=()=>$('grande').close();
+$('grande').addEventListener('close',para);
+mostra();
+}
+</script>
+</body>
+</html>
