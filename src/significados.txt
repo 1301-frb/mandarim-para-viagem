@@ -1,0 +1,192 @@
+# O que significa cada palavra das frases. A separação vem dos espaços do pinyin em frases.txt.
+# palavra|significado        vale para todas as frases
+# frase>palavra|significado  vale só naquela frase
+你|você
+好|bom, bem
+您|o senhor, a senhora
+早上|manhã
+晚上|noite
+谢谢|obrigado(a)
+不|não
+客气|cerimonioso
+好意思|sentir-se à vontade
+没|não ter
+关系|importância
+的|de (eu + de = meu)
+好的。>的|(dá ênfase)
+有大一点的吗？>的|(um que seja)
+有小一点的吗？>的|(um que seja)
+要冰的。>的|(um que seja)
+有什么推荐的？>的|(algo que seja)
+是|ser
+要|querer
+要多长时间？>要|levar, precisar
+我要下车。>要|ir (vou)
+我|eu
+听|ouvir
+懂|entender
+会|saber (fazer)
+说|falar
+这个用中文怎么说？>说|dizer
+中文|chinês (língua)
+英语|inglês (língua)
+吗|(faz a pergunta)
+请|por favor
+慢|devagar
+一点|um pouco
+再|de novo
+一|um
+遍|vez
+写|escrever
+下来|(para o papel)
+用|usar
+这个用中文怎么说？>用|em, usando
+手机|celular
+翻译|traduzir
+这个|este, isto
+怎么|como
+百|cem
+千|mil
+两|dois
+个|(unidade)
+多少|quanto
+钱|dinheiro
+想|querer, ter vontade
+买|comprar
+太|demais
+贵|caro
+了|(mudou, já aconteceu)
+太贵了。>了|(reforça “demais”)
+可以|poder
+便宜|barato
+只是|apenas
+看看|dar uma olhada
+试试|experimentar
+有|ter
+大|grande
+小|pequeno
+支付宝|Alipay
+微信|WeChat
+支付|pagamento
+刷卡|passar o cartão
+付|pagar
+现金|dinheiro vivo
+位|(contador de pessoas)
+给|dar
+菜单|cardápio
+英文|inglês (escrito)
+什么|que, qual
+推荐|recomendar
+辣|pimenta, ardido
+微|levemente
+吃|comer
+猪肉|carne de porco
+素|comida vegetariana
+对|a, em relação a
+花生|amendoim
+过敏|ter alergia
+瓶|garrafa
+水|água
+冰|gelado
+杯|copo, xícara
+咖啡|café
+啤酒|cerveja
+叉子|garfo
+很|muito
+好吃|gostoso
+带|levar
+去|ir
+去机场。>去|ir para
+去火车站。>去|ir para
+这里|aqui
+机场|aeroporto
+火车站|estação de trem
+打表|ligar o taxímetro
+在|em
+地铁站在哪里？>在|estar em
+洗手间在哪里？>在|estar em
+药店在哪里？>在|estar em
+我在中国二十八天。>在|estar em
+停车|parar o carro
+多|quão
+长|longo
+时间|tempo
+地铁站|estação de metrô
+哪里|onde
+张|(contador de papéis)
+票|bilhete
+这|este, isto
+趟|(contador de viagens)
+车|veículo
+这趟车去北京吗？>车|trem, veículo
+北京|Pequim
+几|quantos, qual
+点|hora
+出发|partir
+哪个|qual
+站台|plataforma
+下车|descer do veículo
+洗手间|banheiro
+地方|lugar
+走|andar
+这个地方怎么走？>走|ir, chegar
+离|a partir de (distância)
+远|longe
+迷路|perder-se
+一直|sempre reto
+预订|reserva
+护照|passaporte
+入住|fazer check-in
+退房|fazer check-out
+早饭|café da manhã
+寄存|deixar guardado
+行李|bagagem
+空调|ar-condicionado
+坏|quebrado
+没有|não ter
+热水|água quente
+帮|ajudar, fazer por
+叫|chamar
+你叫什么名字？>叫|chamar-se
+我叫……>叫|chamar-se
+出租车|táxi
+无线网|Wi-Fi (rede sem fio)
+密码|senha
+充电|carregar a bateria
+充电宝|bateria portátil
+电话卡|chip de telefone
+加|adicionar
+巴西人|brasileiro(a)
+来|vir
+旅游|fazer turismo
+中国|China
+二十八|vinte e oito
+天|dia
+名字|nome
+高兴|contente
+认识|conhecer
+拍照|tirar foto
+喜欢|gostar
+帮帮|dar uma ajuda
+舒服|confortável, bem
+肚子|barriga
+疼|doer
+头疼|ter dor de cabeça
+发烧|ter febre
+需要|precisar
+医生|médico
+药店|farmácia
+救护车|ambulância
+报警|chamar a polícia
+丢|perder
+还是|ou
+带走|levar embora
+袋子|sacola
+扫码|escanear o código
+出示|mostrar, apresentar
+哪|qual
+国|país
+人|pessoa
+行|dar certo, poder
+等|esperar
+一下|um instante

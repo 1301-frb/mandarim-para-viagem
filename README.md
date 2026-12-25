@@ -7,6 +7,7 @@ Guia de 140 frases do dia a dia e 152 palavras de vocabulário para usar na Chin
 ## Mudar ou acrescentar frases
 
 - `src/frases.txt`: as frases, uma por linha
+- `src/significados.txt`: o que significa cada palavra das frases
 - `src/vocabulario.txt`: as palavras, com a formação de cada uma
 - `src/pagina.html`: o visual da página
 - `audio/`: `001-n.mp3` é a frase 1 em ritmo normal e `001-l.mp3` é a lenta; `v001` é a palavra 1
