@@ -23,15 +23,34 @@ def silabas(palavra, n):
 
 
 def le_significados():
-    geral, so_na_frase = {}, {}
+    geral, so_na_frase, feita_de = {}, {}, {}
+    for linha in (AQUI / "vocabulario.txt").read_text("utf8").splitlines():
+        if " + " in linha and linha[0] not in "#@":
+            zh, *_, nota = linha.split("|")
+            feita_de[zh] = nota.partition(". ")[0]
     for linha in (AQUI / "significados.txt").read_text("utf8").splitlines():
-        if linha and linha[0] != "#":
+        if "=" in linha:
+            zh, pecas = linha.split("=")
+            feita_de[zh] = pecas
+        elif linha and linha[0] != "#":
             chave, sig = linha.split("|")
             if ">" in chave:
                 so_na_frase[tuple(chave.split(">"))] = sig
             else:
                 geral[chave] = sig
-    return geral, so_na_frase
+    return geral, so_na_frase, feita_de
+
+
+def pecas_de(zh, py, texto):
+    """'飞 voar + 机 máquina' -> [('飞', 'fēi', 'voar'), ('机', 'jī', 'máquina')]."""
+    sils, saida = silabas(py.replace(" ", ""), len(zh)), []
+    for p in texto.split(" + "):
+        c, sig = p.split(" ", 1)
+        saida.append((c, "".join(sils[:len(c)]), sig))
+        sils = sils[len(c):]
+    if "".join(c for c, *_ in saida) != zh:
+        raise SystemExit(f"a divisão não bate com {zh}: {texto}")
+    return saida
 
 
 def separa(zh, py):
@@ -54,7 +73,7 @@ def separa(zh, py):
 
 
 NOMES = {"中文", "英语", "英文", "中国", "北京", "巴西人", "支付宝", "微信"}  # pinyin com maiúscula
-GERAL, SO_NA_FRASE = le_significados()
+GERAL, SO_NA_FRASE, FEITA_DE = le_significados()
 
 
 def le(arquivo, prefixo):
@@ -73,14 +92,17 @@ def le(arquivo, prefixo):
             f["ess"] = 1
         if " + " in nota:  # "飞 voar + 机 máquina. Resto da nota"
             pecas, _, f["nota"] = nota.partition(". ")
-            sils = silabas(py.replace(" ", ""), len(zh))
+            f["forma"] = pecas_de(zh, py, pecas)
+        elif not prefixo:
+            partes = separa(zh, py)
             f["forma"] = []
-            for p in pecas.split(" + "):
-                c, sig = p.split(" ", 1)
-                f["forma"].append((c, "".join(sils[:len(c)]), sig))
-                sils = sils[len(c):]
-        elif not prefixo and len(partes := separa(zh, py)) > 1 and any(w in GERAL for w, _ in partes):
-            f["forma"] = [(c, w if c in NOMES else w.lower(), SO_NA_FRASE.get((zh, c)) or GERAL[c]) for c, w in partes]
+            for c, w in partes:
+                w = w if c in NOMES else w.lower()
+                dentro = pecas_de(c, w, FEITA_DE[c]) if c in FEITA_DE else []
+                if len(partes) > 1:
+                    f["forma"].append((c, w, SO_NA_FRASE.get((zh, c)) or GERAL[c], dentro))
+                else:  # frase de uma palavra só: mostra direto as peças
+                    f["forma"] = dentro
         temas[-1]["frases"].append(f)
         for m in "nl":
             k = f"{f['id']}-{m}"

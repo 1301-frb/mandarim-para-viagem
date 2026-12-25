@@ -13,7 +13,13 @@ self.addEventListener('fetch', e => {
   const chave = e.request.mode === 'navigate' ? './' : e.request;
   const nova = caches.open(CACHE).then(async c => {
     const r = await fetch(new Request(e.request.mode === 'navigate' ? './' : e.request.url, {cache: 'no-cache'}));
-    if (r.ok) await c.put(chave, r.clone());
+    if (r.ok) {
+      const velha = await c.match(chave);
+      const marca = x => x.headers.get('etag') || x.headers.get('last-modified');
+      await c.put(chave, r.clone());
+      if (chave === './' && velha && marca(velha) !== marca(r))
+        for (const j of await self.clients.matchAll({includeUncontrolled: true})) j.postMessage('versao-nova');
+    }
     return r;
   });
   e.waitUntil(nova.catch(() => {}));

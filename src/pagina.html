@@ -57,7 +57,9 @@ header #modos{display:flex;gap:6px;padding-block:0}
 #modos [aria-pressed=true]{background:var(--bg);color:var(--ink)}
 .forma{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
 .forma span{background:var(--soft);border-radius:8px;padding:5px 10px 6px;font-size:14px;line-height:1.35}
-.forma b{font-size:16px;font-weight:600;color:var(--link)}.forma i{font-style:normal;font-size:16px;margin-left:6px}
+.forma b{font-size:16px;font-weight:600;color:var(--link)}.forma small{display:block;font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:4px;padding-top:3px}.forma em{font-style:normal;font-weight:600;color:var(--link)}
+.forma i{font-style:normal;font-size:16px;margin-left:6px}
+#nova{position:fixed;z-index:3;left:16px;right:16px;bottom:16px;max-width:420px;margin:auto;min-height:52px;background:var(--sun);color:#241211;font-weight:650;box-shadow:0 4px 18px #0006}#nova[hidden]{display:none}
 .vazio{padding:40px 0;color:var(--mute)}
 .guia{background:var(--soft);margin-top:48px;padding-block:36px 44px}
 .guia h2+p{margin-top:8px;max-width:66ch}
@@ -121,6 +123,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 <p>Emergência na China: polícia 110, bombeiros 119, ambulância 120.</p>
 <p>O pinyin mostra bù e yī com o tom que se fala em cada frase. As vozes são geradas por computador. Tudo está dentro deste arquivo e funciona sem internet.</p>
 </div></footer>
+<button id="nova" hidden>Há uma versão nova. Toque para atualizar</button>
 <dialog id="grande" aria-label="Frase em tela cheia"><div id="gz"><div id="gt" lang="zh-CN"></div><div id="gp"></div></div>
 <div class="dlg"><button id="gn">Normal</button><button id="gl">Lento</button><button id="gx">Fechar</button></div></dialog>
 <script id="dados" type="application/json">__DADOS__</script>
@@ -173,7 +176,7 @@ const icone='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6
 const linha=f=>`<li data-id="${f.id}"><div><div class="pt">${esc(f.pt)}</div><div class="en" lang="en">${esc(f.en)}</div>
 <button class="zh" lang="zh-CN" title="Mostrar em tela cheia">${esc(f.zh)}</button><div class="py" lang="zh-Latn">${esc(f.py)}</div></div>
 <div class="ac"><button class="n" data-som="${f.id}-n" aria-label="Ouvir normal: ${esc(f.pt)}">${icone}Normal</button><button class="l" data-som="${f.id}-l" aria-label="Ouvir lento: ${esc(f.pt)}">${icone}Lento</button>
-<label><input type="checkbox" id="sei-${f.id}" ${sei.has(f.id)?'checked':''}>Já sei</label></div>${f.forma?`<div class="forma">${f.forma.map(([c,p,t])=>`<span><b lang="zh-Latn">${esc(p)}</b><i lang="zh-CN">${esc(c)}</i><br>${esc(t)}</span>`).join('')}</div>`:''}${f.nota?`<div class="nota">${esc(f.nota)}</div>`:''}</li>`;
+<label><input type="checkbox" id="sei-${f.id}" ${sei.has(f.id)?'checked':''}>Já sei</label></div>${f.forma?.length?`<div class="forma">${f.forma.map(([c,p,t,d])=>`<span><b lang="zh-Latn">${esc(p)}</b><i lang="zh-CN">${esc(c)}</i><br>${esc(t)}${d?.length?`<small>${d.map(([c,p,t])=>`<em lang="zh-Latn">${esc(p)}</em> ${esc(t)}`).join(' + ')}</small>`:''}</span>`).join('')}</div>`:''}${f.nota?`<div class="nota">${esc(f.nota)}</div>`:''}</li>`;
 const conta=fs=>`${fs.filter(f=>sei.has(f.id)).length} de ${fs.length} aprendidas`;
 const bloco=(t,fs)=>`<section><div class="top"><div><h2>${esc(t)}</h2><span>${conta(fs)}</span></div><button data-tudo>Ouvir tudo</button></div><ul>${fs.map(linha).join('')}</ul></section>`;
 
@@ -239,6 +242,8 @@ mostra();
 // Instalar como app: só na página publicada, não no arquivo baixado nem dentro de outra página.
 if(location.protocol==='https:'&&top===self&&'serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
+  navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='versao-nova')$('nova').hidden=false});
+  $('nova').onclick=()=>location.reload();
   let convite=null;
   const diz=t=>$('comoinstalar').textContent=t;
   $('app').hidden=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;

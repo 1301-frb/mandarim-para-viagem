@@ -12,7 +12,7 @@
 好意思|sentir-se à vontade
 没|não ter
 关系|importância
-的|de (eu + de = meu)
+的|de (eu + de: meu)
 好的。>的|(dá ênfase)
 有大一点的吗？>的|(um que seja)
 有小一点的吗？>的|(um que seja)
@@ -190,3 +190,80 @@
 行|dar certo, poder
 等|esperar
 一下|um instante
+
+# Palavras compostas das frases: do que são feitas. As que já estão em vocabulario.txt vêm de lá.
+对不起=对 encarar + 不 não + 起 conseguir
+客气=客 visita + 气 modos
+好意思=好 bom + 意思 sentido
+关系=关 ligar + 系 vínculo
+再见=再 de novo + 见 ver
+中文=中 China + 文 escrita
+英语=英 Inglaterra + 语 língua
+英文=英 Inglaterra + 文 escrita
+一点=一 um + 点 pontinho
+下来=下 descer + 来 vir
+翻译=翻 virar + 译 traduzir
+这个=这 este + 个 unidade
+哪个=哪 qual + 个 unidade
+多少=多 muito + 少 pouco
+只是=只 só + 是 ser
+看看=看 olhar + 看 olhar
+试试=试 testar + 试 testar
+支付宝=支付 pagar + 宝 tesouro
+微信=微 pequeno + 信 mensagem
+刷卡=刷 passar + 卡 cartão
+菜单=菜 prato + 单 lista
+推荐=推 empurrar + 荐 indicar
+花生=花 flor + 生 nascer
+过敏=过 em excesso + 敏 sensível
+米饭=米 arroz + 饭 comida
+面条=面 massa + 条 tira
+叉子=叉 garfo + 子 (objeto)
+买单=买 comprar + 单 conta
+打包=打 fazer + 包 pacote
+这里=这 este + 里 lugar
+哪里=哪 qual + 里 lugar
+火车站=火车 trem + 站 estação
+地铁站=地铁 metrô + 站 estação
+打表=打 acionar + 表 medidor
+停车=停 parar + 车 veículo
+时间=时 tempo + 间 intervalo
+北京=北 norte + 京 capital
+出发=出 sair + 发 partir
+站台=站 estação + 台 plataforma
+下车=下 descer + 车 veículo
+洗手间=洗 lavar + 手 mão + 间 cômodo
+地方=地 terra + 方 lado
+迷路=迷 perder-se + 路 caminho
+左边=左 esquerda + 边 lado
+右边=右 direita + 边 lado
+一直=一 um + 直 reto
+预订=预 antes + 订 reservar
+入住=入 entrar + 住 morar
+退房=退 devolver + 房 quarto
+寄存=寄 confiar + 存 guardar
+空调=空 ar + 调 regular
+无线网=无 sem + 线 fio + 网 rede
+密码=密 secreto + 码 código
+充电=充 encher + 电 eletricidade
+电话卡=电话 telefone + 卡 cartão
+巴西人=巴西 Brasil + 人 pessoa
+旅游=旅 viajar + 游 passear
+二十八=二 dois + 十 dez + 八 oito
+名字=名 nome + 字 letra
+高兴=高 alto + 兴 ânimo
+干杯=干 secar + 杯 copo
+帮帮=帮 ajudar + 帮 ajudar
+救命=救 salvar + 命 vida
+舒服=舒 à vontade + 服 adaptado
+头疼=头 cabeça + 疼 doer
+发烧=发 surgir + 烧 queimar
+救护车=救护 socorrer + 车 veículo
+报警=报 avisar + 警 polícia
+还是=还 ainda + 是 ser
+带走=带 levar + 走 ir embora
+袋子=袋 saco + 子 (objeto)
+扫码=扫 varrer + 码 código
+出示=出 para fora + 示 mostrar
+一下=一 um + 下 vez
+没有=没 não + 有 ter
