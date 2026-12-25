@@ -6,6 +6,9 @@
 <meta name="claude:search" content="Guia de frases de mandarim para viajar pela China, em português, inglês, caracteres chineses e pinyin. Cada frase tem áudio normal e lento, busca, marcação do que já foi aprendido e uma tela grande para mostrar o texto a alguém. Página vermelha e branca que funciona sem internet, como um phrasebook de bolso.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c8201a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/192.png">
+<link rel="apple-touch-icon" href="icones/192.png">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a0d0c);--ink:light-dark(#241211,#fbeeec);--mute:light-dark(#6d5552,#cbaaa6);--line:light-dark(#ecd9d6,#462926);--soft:light-dark(#fdefed,#2b1715);--red:#c8201a;--link:light-dark(#b81a15,#ff9d94);--sun:#ffd23f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -21,6 +24,9 @@ header{background:var(--red);color:#fff;overflow:hidden}
 header .w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 40px;align-items:center;padding-block:28px}
 h1{font-size:clamp(32px,6vw,52px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
 header p{margin:0;max-width:46ch}
+#app{margin-top:16px}#app[hidden],#instalar[hidden]{display:none}
+#instalar{background:var(--sun);color:#241211;font-weight:650;padding:0 18px}
+#app p:not(:empty){margin-top:10px}
 header .oi{font-size:clamp(84px,19vw,150px);line-height:1;font-weight:700;color:var(--sun);writing-mode:vertical-rl;margin-block:-10px}
 nav{position:sticky;top:0;z-index:2;background:var(--bg);border-bottom:1px solid var(--line);padding-block:10px}
 #q{width:100%;height:46px;padding:0 14px;border:2px solid var(--line);border-radius:10px;background:var(--soft);font-size:16px}
@@ -69,7 +75,8 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 <body>
 <header><div class="w">
 <div><h1>Mandarim para viagem</h1>
-<p>Comece pelas __ESS__ frases essenciais, ouvindo no lento e repetindo em voz alta. Depois, faça um tema por dia. Toque nos caracteres para mostrá-los em tela cheia a alguém.</p></div>
+<p>Comece pelas __ESS__ frases essenciais, ouvindo no lento e repetindo em voz alta. Depois, faça um tema por dia. Toque nos caracteres para mostrá-los em tela cheia a alguém.</p>
+<div id="app" hidden><button id="instalar">Instalar no celular</button><p id="comoinstalar" role="status"></p></div></div>
 <div class="oi" lang="zh-CN" aria-hidden="true">你好</div>
 </div></header>
 <nav aria-label="Frases"><div class="w">
@@ -209,6 +216,22 @@ $('gl').onclick=()=>{para();toca(atual.id+'-l')};
 $('gx').onclick=()=>$('grande').close();
 $('grande').addEventListener('close',para);
 mostra();
+
+// Instalar como app: só na página publicada, não no arquivo baixado nem dentro de outra página.
+if(location.protocol==='https:'&&top===self&&'serviceWorker' in navigator){
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
+  let convite=null;
+  const diz=t=>$('comoinstalar').textContent=t;
+  $('app').hidden=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();convite=e;$('instalar').hidden=false;diz('')});
+  addEventListener('appinstalled',()=>{convite=null;$('instalar').hidden=true;diz('Instalado. Abra pelo ícone vermelho “Mandarim” na tela do celular.')});
+  $('instalar').onclick=async()=>{
+    if(convite){const c=convite;convite=null;c.prompt();await c.userChoice;return}
+    diz(/iPhone|iPad|iPod/.test(navigator.userAgent)
+      ?'No Safari, toque em Compartilhar e depois em “Adicionar à Tela de Início”.'
+      :'Abra esta página no Chrome, toque no menu ⋮ e depois em “Adicionar à tela inicial” ou “Instalar app”. Se já instalou, procure o ícone “Mandarim”.');
+  };
+}
 }
 </script>
 </body>

@@ -2,7 +2,7 @@
 
 Guia de 140 frases do dia a dia para usar na China, em português, inglês, caracteres chineses e pinyin, com áudio normal e lento.
 
-**Para usar:** abra o `index.html`. Ele é um arquivo único, com os áudios dentro, e funciona sem internet. No celular, baixe o arquivo e abra com o Chrome.
+**Para usar:** abra o `index.html`. Ele é um arquivo único, com os áudios dentro, e funciona sem internet. No celular, abra a [página publicada](https://1301-frb.github.io/mandarim-para-viagem/) e toque em **Instalar no celular**, ou baixe o arquivo e abra com o Chrome.
 
 ## Mudar ou acrescentar frases
 
