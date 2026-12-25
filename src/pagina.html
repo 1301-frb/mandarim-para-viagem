@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mandarim para viagem</title>
-<meta name="claude:search" content="Guia de frases de mandarim para viajar pela China, em português, inglês, caracteres chineses e pinyin. Cada frase tem áudio normal e lento, busca, marcação do que já foi aprendido e uma tela grande para mostrar o texto a alguém. Página vermelha e branca que funciona sem internet, como um phrasebook de bolso.">
+<meta name="claude:search" content="Guia de frases e vocabulário de mandarim para viajar pela China, em português, inglês, caracteres chineses e pinyin, com a formação de cada palavra. Cada item tem áudio normal e lento, busca, marcação do que já foi aprendido e uma tela grande para mostrar o texto a alguém. Página vermelha e branca que funciona sem internet, como um phrasebook de bolso.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c8201a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -52,6 +52,12 @@ li{border-top:1px solid var(--line);padding:14px 0;display:grid;grid-template-co
 .ac svg{width:15px;height:15px;fill:currentColor;flex:none}
 .ac label{display:flex;gap:7px;align-items:center;justify-content:center;min-height:32px;font-size:14px;color:var(--mute);cursor:pointer}
 .ac input{width:18px;height:18px;accent-color:var(--red)}
+header #modos{display:flex;gap:6px;padding-block:0}
+#modos button{border-radius:12px 12px 0 0;min-height:50px;padding:0 22px;font-weight:650;font-size:17px;background:#a51812;color:#fff}
+#modos [aria-pressed=true]{background:var(--bg);color:var(--ink)}
+.forma{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 9px;align-items:center;margin:2px 0 0;color:var(--mute)}
+.forma span{background:var(--soft);border-radius:8px;padding:4px 10px;color:var(--ink);font-size:15px}
+.forma b{font-size:20px;font-weight:500;color:var(--link);margin-right:5px}
 .vazio{padding:40px 0;color:var(--mute)}
 .guia{background:var(--soft);margin-top:48px;padding-block:36px 44px}
 .guia h2+p{margin-top:8px;max-width:66ch}
@@ -75,12 +81,12 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 <body>
 <header><div class="w">
 <div><h1>Mandarim para viagem</h1>
-<p>Comece pelas __ESS__ frases essenciais, ouvindo no lento e repetindo em voz alta. Depois, faça um tema por dia. Toque nos caracteres para mostrá-los em tela cheia a alguém.</p>
+<p>Comece pelas __ESS__ frases essenciais, ouvindo no lento e repetindo em voz alta. Depois, faça um tema por dia e use o vocabulário para trocar as palavras. Toque nos caracteres para mostrá-los em tela cheia a alguém.</p>
 <div id="app" hidden><button id="instalar">Instalar no celular</button><p id="comoinstalar" role="status"></p></div></div>
 <div class="oi" lang="zh-CN" aria-hidden="true">你好</div>
-</div></header>
-<nav aria-label="Frases"><div class="w">
-<input id="q" type="search" placeholder="Buscar: banheiro, bill, duoshao…" aria-label="Buscar frase" autocomplete="off">
+</div><div class="w" id="modos"><button data-modo="frases">Frases</button><button data-modo="vocab">Vocabulário</button></div></header>
+<nav aria-label="Temas e busca"><div class="w">
+<input id="q" type="search" placeholder="Buscar: banheiro, avião, duoshao…" aria-label="Buscar frase ou palavra" autocomplete="off">
 <div id="temas"></div>
 </div></nav>
 <main class="w" id="lista"></main>
@@ -126,9 +132,9 @@ const D=JSON.parse($('dados').textContent);
 const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const lisa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const junta=s=>lisa(s).replace(/[^\p{L}\p{N}]/gu,'');
-const itens=D.flatMap(t=>t.frases);
+const todos=[...D.frases,...D.vocab],itens=todos.flatMap(t=>t.frases);
 const porId=Object.fromEntries(itens.map(f=>[f.id,f]));
-for(const f of itens){f.busca=lisa([f.pt,f.en,f.py].join(' '));f.junto=junta(f.py)+' '+junta(f.zh)}
+for(const f of itens){f.busca=lisa([f.pt,f.en,f.py,...(f.forma||[]).map(x=>x[1])].join(' '));f.junto=junta(f.py)+' '+junta(f.zh)}
 let sei=new Set();
 try{sei=new Set(JSON.parse(localStorage.getItem('mandarim-sei')||'[]'))}catch{}
 const guarda=()=>{try{localStorage.setItem('mandarim-sei',JSON.stringify([...sei]))}catch{}};
@@ -167,33 +173,45 @@ const icone='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6
 const linha=f=>`<li data-id="${f.id}"><div><div class="pt">${esc(f.pt)}</div><div class="en" lang="en">${esc(f.en)}</div>
 <button class="zh" lang="zh-CN" title="Mostrar em tela cheia">${esc(f.zh)}</button><div class="py" lang="zh-Latn">${esc(f.py)}</div></div>
 <div class="ac"><button class="n" data-som="${f.id}-n" aria-label="Ouvir normal: ${esc(f.pt)}">${icone}Normal</button><button class="l" data-som="${f.id}-l" aria-label="Ouvir lento: ${esc(f.pt)}">${icone}Lento</button>
-<label><input type="checkbox" id="sei-${f.id}" ${sei.has(f.id)?'checked':''}>Já sei</label></div>${f.nota?`<div class="nota">${esc(f.nota)}</div>`:''}</li>`;
+<label><input type="checkbox" id="sei-${f.id}" ${sei.has(f.id)?'checked':''}>Já sei</label></div>${f.forma?`<div class="forma">${f.forma.map(([c,t])=>`<span><b lang="zh-CN">${esc(c)}</b>${esc(t)}</span>`).join('+')}</div>`:''}${f.nota?`<div class="nota">${esc(f.nota)}</div>`:''}</li>`;
 const conta=fs=>`${fs.filter(f=>sei.has(f.id)).length} de ${fs.length} aprendidas`;
 const bloco=(t,fs)=>`<section><div class="top"><div><h2>${esc(t)}</h2><span>${conta(fs)}</span></div><button data-tudo>Ouvir tudo</button></div><ul>${fs.map(linha).join('')}</ul></section>`;
 
-const abas=[['ess','Essenciais'],['tudo','Todas'],['falta','Falta aprender'],...D.map(t=>[t.id,t.pt])];
-let aba='ess',vistos=[];
-$('temas').innerHTML=abas.map(([i,t])=>`<button data-aba="${i}">${esc(t)}</button>`).join('');
+const abas={
+  frases:[['ess','Essenciais'],['tudo','Todas'],['falta','Falta aprender'],...D.frases.map(t=>[t.id,t.pt])],
+  vocab:[...D.vocab.map(t=>[t.id,t.pt]),['tudo','Todas'],['falta','Falta aprender']],
+};
+const aba={frases:'ess',vocab:D.vocab[0].id};
+let modo='frases',vistos=[];
+function desenhaAbas(){
+  $('temas').innerHTML=abas[modo].map(([i,t])=>`<button data-aba="${i}">${esc(t)}</button>`).join('');
+  $('temas').scrollLeft=0;
+}
 function mostra(){
   para();
   const q=lisa($('q').value.trim()),qj=junta(q);
-  const temas=D.map(t=>[t.pt,t.frases]);
+  const temas=D[modo].map(t=>[t.pt,t.frases]),a=aba[modo];
   let r;
-  if(q)r=temas.map(([t,fs])=>[t,fs.filter(f=>q.split(/\s+/).every(p=>f.busca.includes(p))||(qj&&f.junto.includes(qj)))]);
-  else if(aba==='ess')r=[['Frases essenciais',itens.filter(f=>f.ess)]];
-  else if(aba==='tudo')r=temas;
-  else if(aba==='falta')r=temas.map(([t,fs])=>[t,fs.filter(f=>!sei.has(f.id))]);
-  else r=temas.filter((_,i)=>D[i].id===aba);
+  if(q)r=todos.map(t=>[(D.vocab.includes(t)?'Vocabulário: ':'Frases: ')+t.pt,t.frases.filter(f=>q.split(/\s+/).every(p=>f.busca.includes(p))||(qj&&f.junto.includes(qj)))]);
+  else if(a==='ess')r=[['Frases essenciais',itens.filter(f=>f.ess)]];
+  else if(a==='tudo')r=temas;
+  else if(a==='falta')r=temas.map(([t,fs])=>[t,fs.filter(f=>!sei.has(f.id))]);
+  else r=temas.filter((_,i)=>D[modo][i].id===a);
   vistos=r.filter(([,fs])=>fs.length);
-  $('lista').innerHTML=vistos.map(x=>bloco(...x)).join('')||`<p class="vazio">${q?'Nenhuma frase encontrada. Tente outra palavra, em português, inglês ou pinyin.':'Você já marcou todas as frases como aprendidas.'}</p>`;
-  document.querySelectorAll('[data-aba]').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.aba===aba));
+  $('lista').innerHTML=vistos.map(x=>bloco(...x)).join('')||`<p class="vazio">${q?'Nada encontrado. Tente outra palavra, em português, inglês ou pinyin.':'Você já marcou tudo aqui como aprendido.'}</p>`;
+  document.querySelectorAll('[data-aba]').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.aba===a));
+  document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===modo));
 }
 $('q').addEventListener('input',mostra);
 $('temas').addEventListener('click',e=>{
   const b=e.target.closest('[data-aba]');if(!b)return;
-  aba=b.dataset.aba;$('q').value='';mostra();
+  aba[modo]=b.dataset.aba;$('q').value='';mostra();
   const n=document.querySelector('nav');if(scrollY>n.offsetTop)scrollTo(0,$('lista').offsetTop-n.offsetHeight);
   b.scrollIntoView({block:'nearest',inline:'center'});
+});
+$('modos').addEventListener('click',e=>{
+  const b=e.target.closest('[data-modo]');if(!b)return;
+  modo=b.dataset.modo;$('q').value='';desenhaAbas();mostra();
 });
 let atual=null;
 $('lista').addEventListener('click',e=>{
@@ -215,6 +233,7 @@ $('gn').onclick=()=>{para();toca(atual.id+'-n')};
 $('gl').onclick=()=>{para();toca(atual.id+'-l')};
 $('gx').onclick=()=>$('grande').close();
 $('grande').addEventListener('close',para);
+desenhaAbas();
 mostra();
 
 // Instalar como app: só na página publicada, não no arquivo baixado nem dentro de outra página.

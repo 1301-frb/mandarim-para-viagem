@@ -1,0 +1,164 @@
+# Seções começam com "@": id | português | inglês
+# Palavras: mandarim | pinyin | português | inglês | como se forma (opcional)
+@pecas|Peças que se repetem|Building blocks
+机|jī|máquina|machine|Aparece em 飞机 avião, 机场 aeroporto e 手机 celular.
+车|chē|veículo|vehicle|Aparece em 火车 trem, 汽车 carro e 车站 estação.
+站|zhàn|estação, parada|station, stop|Aparece em 火车站 estação de trem e 地铁站 estação de metrô.
+店|diàn|loja|shop|Aparece em 商店 loja, 酒店 hotel e 药店 farmácia.
+电|diàn|eletricidade|electricity|Aparece em 电话 telefone, 电脑 computador e 电影 filme.
+水|shuǐ|água|water|Aparece em 水果 fruta, 热水 água quente e 冰水 água gelada.
+肉|ròu|carne|meat|Aparece em 牛肉 carne de boi, 鸡肉 frango e 猪肉 carne de porco.
+人|rén|pessoa|person|Aparece em 巴西人 brasileiro e 中国人 chinês.
+大|dà|grande|big|Aparece em 大学 universidade e 大人 adulto.
+小|xiǎo|pequeno|small|Aparece em 小吃 lanche e 小心 cuidado.
+@lugares|Lugares|Places
+机场|jīchǎng|aeroporto|airport|机 máquina + 场 campo
+车站|chēzhàn|estação, ponto|station, stop|车 veículo + 站 parada
+酒店|jiǔdiàn|hotel|hotel|酒 bebida alcoólica + 店 loja
+商店|shāngdiàn|loja|shop|商 comércio + 店 loja
+超市|chāoshì|supermercado|supermarket|超 super + 市 mercado
+市场|shìchǎng|mercado, feira|market|市 mercado + 场 campo
+商场|shāngchǎng|shopping|shopping mall|商 comércio + 场 campo
+饭馆|fànguǎn|restaurante|restaurant|饭 comida + 馆 estabelecimento
+咖啡馆|kāfēiguǎn|cafeteria|coffee shop|咖啡 café + 馆 estabelecimento
+银行|yínháng|banco|bank|银 prata + 行 casa comercial
+医院|yīyuàn|hospital|hospital|医 medicina + 院 instituição
+药店|yàodiàn|farmácia|pharmacy|药 remédio + 店 loja
+公园|gōngyuán|parque|park|公 público + 园 jardim
+博物馆|bówùguǎn|museu|museum|博 vasto + 物 coisas + 馆 estabelecimento
+长城|Chángchéng|Muralha da China|Great Wall|长 longo + 城 muralha
+厕所|cèsuǒ|banheiro|toilet|厕 latrina + 所 lugar
+@andar|Transporte|Transport
+飞机|fēijī|avião|airplane|飞 voar + 机 máquina
+火车|huǒchē|trem|train|火 fogo + 车 veículo
+高铁|gāotiě|trem-bala|high-speed train|高 alto (de alta velocidade) + 铁 ferro
+地铁|dìtiě|metrô|subway|地 terra + 铁 ferro
+汽车|qìchē|carro|car|汽 vapor + 车 veículo
+公交车|gōngjiāochē|ônibus|bus|公 público + 交 transporte + 车 veículo
+出租车|chūzūchē|táxi|taxi|出租 alugar + 车 veículo
+自行车|zìxíngchē|bicicleta|bicycle|自 por si + 行 andar + 车 veículo
+船|chuán|barco|boat|
+司机|sījī|motorista|driver|司 conduzir + 机 máquina
+车票|chēpiào|passagem|ticket|车 veículo + 票 bilhete
+地图|dìtú|mapa|map|地 terra + 图 desenho
+行李|xíngli|bagagem|luggage|
+护照|hùzhào|passaporte|passport|护 proteger + 照 documento
+入口|rùkǒu|entrada|entrance|入 entrar + 口 boca
+出口|chūkǒu|saída|exit|出 sair + 口 boca
+@comer|Comida|Food
+早饭|zǎofàn|café da manhã|breakfast|早 cedo + 饭 refeição
+午饭|wǔfàn|almoço|lunch|午 meio-dia + 饭 refeição
+晚饭|wǎnfàn|jantar|dinner|晚 noite + 饭 refeição
+牛肉|niúròu|carne de boi|beef|牛 boi + 肉 carne
+鸡肉|jīròu|frango|chicken|鸡 galinha + 肉 carne
+猪肉|zhūròu|carne de porco|pork|猪 porco + 肉 carne
+鱼|yú|peixe|fish|
+海鲜|hǎixiān|frutos do mar|seafood|海 mar + 鲜 fresco
+鸡蛋|jīdàn|ovo|egg|鸡 galinha + 蛋 ovo
+豆腐|dòufu|tofu|tofu|豆 soja + 腐 coalhado
+蔬菜|shūcài|legumes e verduras|vegetables|蔬 vegetal + 菜 verdura
+水果|shuǐguǒ|fruta|fruit|水 água + 果 fruto
+苹果|píngguǒ|maçã|apple|
+香蕉|xiāngjiāo|banana|banana|香 perfumado + 蕉 bananeira
+面包|miànbāo|pão|bread|面 farinha + 包 pacote
+饺子|jiǎozi|guioza chinês|dumplings|
+包子|bāozi|pãozinho recheado no vapor|steamed bun|包 embrulhar + 子 (terminação de objetos)
+火锅|huǒguō|hot pot (fondue chinês)|hot pot|火 fogo + 锅 panela
+汤|tāng|sopa|soup|
+盐|yán|sal|salt|
+糖|táng|açúcar|sugar|
+辣椒|làjiāo|pimenta|chili|辣 ardido + 椒 pimenta
+小吃|xiǎochī|lanche, comida de rua|snack, street food|小 pequeno + 吃 comer
+筷子|kuàizi|hashi|chopsticks|
+@beber|Bebidas|Drinks
+热水|rèshuǐ|água quente|hot water|热 quente + 水 água
+冰水|bīngshuǐ|água gelada|ice water|冰 gelo + 水 água
+茶|chá|chá|tea|
+绿茶|lǜchá|chá verde|green tea|绿 verde + 茶 chá
+咖啡|kāfēi|café|coffee|Imita o som de “coffee”.
+牛奶|niúnǎi|leite|milk|牛 vaca + 奶 leite
+果汁|guǒzhī|suco|juice|果 fruta + 汁 caldo
+可乐|kělè|Coca-Cola|cola|Imita o som de “cola”; 可乐 também lembra “dá alegria”.
+啤酒|píjiǔ|cerveja|beer|啤 (som de “beer”) + 酒 bebida alcoólica
+白酒|báijiǔ|destilado chinês|Chinese liquor|白 branco + 酒 bebida alcoólica
+红酒|hóngjiǔ|vinho tinto|red wine|红 vermelho + 酒 bebida alcoólica
+@objetos|Celular e objetos|Phone and objects
+手机|shǒujī|celular|cell phone|手 mão + 机 máquina
+电话|diànhuà|telefone|telephone|电 eletricidade + 话 fala
+电脑|diànnǎo|computador|computer|电 eletricidade + 脑 cérebro
+充电器|chōngdiànqì|carregador|charger|充电 carregar + 器 aparelho
+充电宝|chōngdiànbǎo|bateria portátil|power bank|充电 carregar + 宝 tesouro
+照片|zhàopiàn|foto|photo|照 fotografar + 片 folha
+钱|qián|dinheiro|money|
+现金|xiànjīn|dinheiro vivo|cash|现 à vista + 金 ouro
+信用卡|xìnyòngkǎ|cartão de crédito|credit card|信用 crédito + 卡 cartão
+钱包|qiánbāo|carteira|wallet|钱 dinheiro + 包 bolsa
+钥匙|yàoshi|chave|key|
+房卡|fángkǎ|cartão do quarto|room key card|房 quarto + 卡 cartão
+雨伞|yǔsǎn|guarda-chuva|umbrella|雨 chuva + 伞 guarda-chuva
+眼镜|yǎnjìng|óculos|glasses|眼 olho + 镜 lente
+衣服|yīfu|roupa|clothes|
+鞋子|xiézi|sapatos|shoes|鞋 sapato + 子 (terminação de objetos)
+卫生纸|wèishēngzhǐ|papel higiênico|toilet paper|卫生 higiene + 纸 papel
+毛巾|máojīn|toalha|towel|毛 felpa + 巾 pano
+@tempo|Dias e horas|Days and time
+今天|jīntiān|hoje|today|今 agora + 天 dia
+明天|míngtiān|amanhã|tomorrow|明 seguinte + 天 dia
+昨天|zuótiān|ontem|yesterday|昨 passado + 天 dia
+现在|xiànzài|agora|now|现 presente + 在 estar
+早上|zǎoshang|manhã|morning|早 cedo + 上 em
+中午|zhōngwǔ|meio-dia|noon|中 meio + 午 meio-dia
+下午|xiàwǔ|tarde|afternoon|下 depois + 午 meio-dia
+晚上|wǎnshang|noite|evening|晚 tarde + 上 em
+星期一|xīngqīyī|segunda-feira|Monday|星期 semana + 一 um. Terça é 星期二 (dois), até sábado, 星期六 (seis).
+星期天|xīngqītiān|domingo|Sunday|星期 semana + 天 dia
+小时|xiǎoshí|hora (duração)|hour|小 pequeno + 时 tempo
+分钟|fēnzhōng|minuto|minute|分 parte + 钟 relógio
+@pessoas|Pessoas e países|People and countries
+中国|Zhōngguó|China|China|中 centro + 国 país
+巴西|Bāxī|Brasil|Brazil|Imita o som de “Brasil”.
+中国人|Zhōngguórén|chinês, chinesa|Chinese person|中国 China + 人 pessoa
+外国人|wàiguórén|estrangeiro(a)|foreigner|外 fora + 国 país + 人 pessoa
+朋友|péngyou|amigo(a)|friend|
+老师|lǎoshī|professor(a)|teacher|老 (respeito) + 师 mestre
+医生|yīshēng|médico(a)|doctor|医 medicina + 生 pessoa de estudo
+警察|jǐngchá|polícia|police|警 alertar + 察 examinar
+服务员|fúwùyuán|garçom, garçonete, atendente|waiter, attendant|服务 servir + 员 membro da equipe
+孩子|háizi|criança, filho(a)|child|
+@descrever|Como é|Describing
+好|hǎo|bom|good|Junta 女 (mulher) e 子 (criança) no mesmo caractere.
+很好|hěn hǎo|muito bom|very good|很 muito + 好 bom
+不好|bù hǎo|ruim|not good|不 não + 好 bom
+好吃|hǎochī|gostoso (comida)|tasty|好 bom + 吃 comer
+好喝|hǎohē|gostoso (bebida)|tasty (drink)|好 bom + 喝 beber
+好看|hǎokàn|bonito|good-looking|好 bom + 看 olhar
+便宜|piányi|barato|cheap|
+贵|guì|caro|expensive|
+热|rè|quente|hot|
+冷|lěng|frio|cold|
+辣|là|apimentado|spicy|
+多|duō|muito|many, much|
+少|shǎo|pouco|few, little|
+快|kuài|rápido|fast|
+慢|màn|devagar|slow|
+红色|hóngsè|vermelho|red|红 vermelho + 色 cor
+白色|báisè|branco|white|白 branco + 色 cor
+黑色|hēisè|preto|black|黑 preto + 色 cor
+@acoes|Ações|Actions
+吃|chī|comer|to eat|A boca (口), à esquerda, dá a ideia.
+喝|hē|beber|to drink|A boca (口), à esquerda, dá a ideia.
+去|qù|ir|to go|
+来|lái|vir|to come|
+看|kàn|olhar, ver|to look, to see|Uma mão (手) acima do olho (目), como quem olha longe.
+买|mǎi|comprar|to buy|
+要|yào|querer|to want|
+有|yǒu|ter|to have|
+没有|méiyǒu|não ter|to not have|没 não + 有 ter
+喜欢|xǐhuan|gostar|to like|喜 alegria + 欢 contente
+知道|zhīdào|saber|to know|
+睡觉|shuìjiào|dormir|to sleep|睡 dormir + 觉 sono
+休息|xiūxi|descansar|to rest|休 parar + 息 respirar. 休 é uma pessoa (亻) encostada numa árvore (木).
+走路|zǒulù|andar a pé|to walk|走 andar + 路 caminho
+拍照|pāizhào|tirar foto|to take a photo|拍 bater + 照 foto
+帮忙|bāngmáng|ajudar|to help|帮 ajudar + 忙 ocupado
+小心|xiǎoxīn|cuidado|careful|小 pequeno + 心 coração
