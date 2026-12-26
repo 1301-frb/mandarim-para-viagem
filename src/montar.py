@@ -5,20 +5,9 @@ import re
 import unicodedata
 from pathlib import Path
 
+from pronuncia import pronuncia, silabas
+
 AQUI = Path(__file__).resolve().parent
-
-INICIAL = "zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw]"
-FINAL = "iang|iong|uang|ang|eng|ing|ong|ian|iao|uai|uan|ai|ei|ao|ou|an|en|in|un|ia|ie|iu|ua|uo|ui|ue|er|a|o|e|i|u"
-
-
-def silabas(palavra, n):
-    """Separa o pinyin de uma palavra em n sílabas: ('shǒujī', 2) -> ['shǒu', 'jī']."""
-    letras = [c for c in unicodedata.normalize("NFD", palavra) if not unicodedata.combining(c)]
-    padrao = f"((?:{INICIAL})?(?:{FINAL}))" + f"((?:{INICIAL})(?:{FINAL}))" * (n - 1)
-    m = re.fullmatch(padrao, "".join(letras).lower())
-    if not m:
-        raise SystemExit(f"não consegui separar {palavra} em {n}")
-    return [palavra[a:b] for a, b in (m.span(k + 1) for k in range(n))]
 
 
 def le_significados():
@@ -62,7 +51,7 @@ def separa(zh, py):
             try:
                 silabas(w, n)
                 break
-            except SystemExit:
+            except ValueError:
                 continue
         saida.append((letras[:n], w))
         letras = letras[n:]
@@ -86,7 +75,7 @@ def le(arquivo, prefixo):
             continue
         n += 1
         zh, py, pt, en, nota = linha.lstrip("*").split("|")
-        f = {"id": f"{prefixo}{n:03d}", "zh": zh, "py": py, "pt": pt, "en": en, "nota": nota}
+        f = {"id": f"{prefixo}{n:03d}", "zh": zh, "py": py, "som": pronuncia(py), "pt": pt, "en": en, "nota": nota}
         if linha[0] == "*":
             f["ess"] = 1
         if " + " in nota:  # "飞 voar + 机 máquina. Resto da nota"
@@ -134,7 +123,7 @@ def dados():
             if not som:
                 som = nome_do_som(w)
                 novos.setdefault(som, (c, w))
-            cards.append((c, w, sig, dentro[0] if dentro else [], som))
+            cards.append((c, w, sig, dentro[0] if dentro else [], som, pronuncia(w)))
         f["forma"] = cards
     return d, novos
 

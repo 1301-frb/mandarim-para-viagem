@@ -59,6 +59,7 @@ header #modos{display:flex;gap:6px;padding-block:0}
 .forma button{text-align:left;color:var(--ink);background:var(--soft);border-radius:8px;padding:5px 10px 6px;font-size:14px;line-height:1.35}
 .forma .toca,.forma .toca *{background:var(--sun);color:#241211}
 .py{background:none;padding:0;min-height:32px;text-align:left}
+.som{font-size:16px;color:var(--ink);font-style:italic}.forma .som{display:block;font-size:14px;color:var(--mute)}
 #ritmo{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:14px;color:var(--mute)}
 #ritmo span{flex:1}
 #ritmo button{min-height:40px;padding:0 16px;background:var(--soft);color:var(--ink);font-size:15px}
@@ -81,6 +82,7 @@ dialog{border:0;padding:20px;width:100%;height:100%;max-width:none;max-height:no
 dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 #gz{align-self:center;font-weight:700;line-height:1.25;overflow-wrap:anywhere}
 #gp{font-size:22px;color:#6d5552;font-weight:400;line-height:1.4;font-family:system-ui,sans-serif}
+#gs{font:italic 400 19px/1.4 system-ui,sans-serif;color:#6d5552}
 .dlg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:560px;width:100%;margin:auto}
 .dlg button{background:#fdefed;color:#241211;min-height:54px}.dlg #gn{background:var(--red);color:#fff}
 @media(max-width:600px){html{scroll-padding-top:172px}header .w{padding-block:20px;gap:12px}.zh{font-size:27px}}
@@ -108,6 +110,18 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 <div><svg viewBox="0 0 170 64" aria-hidden="true"><path d="M8 28Q70 84 98 48L162 18"/></svg><b>ǎ</b> desce e fica grave; sozinho, sobe no fim</div>
 <div><svg viewBox="0 0 170 64" aria-hidden="true"><path d="M8 10L162 54"/></svg><b>à</b> cai rápido, como uma ordem: “já!”</div>
 </div>
+<h2>Como ler a pronúncia em português</h2>
+<p>Embaixo do pinyin, em itálico, está o som escrito como um brasileiro leria. É uma aproximação e não mostra o tom, então ouça o áudio junto.</p>
+<dl class="sons" style="margin-bottom:36px">
+<div><dt>â</dt><dd>“a” fechado, como o primeiro de “cama”, sem som de nariz: kě é “kâ”</dd></div>
+<div><dt>d’i, t’i</dt><dd>“d” e “t” secos, sem virar “dji” nem “tchi”: dì é “d’i”</dd></div>
+<div><dt>ü</dt><dd>diga “i” com a boca de “u”: qù é “tchü”</dd></div>
+<div><dt>rr</dt><dd>como em “carro”: hǎo é “rrau”</dd></div>
+<div><dt>âr</dt><dd>termina com o “r” caipira de “porta”: shì é “shâr”</dd></div>
+<div><dt>ng</dt><dd>termina no nariz, sem soltar o “g”: máng é “mang”</dd></div>
+<div><dt>w</dt><dd>som de “u”: guì é “gwei”; já gěi é “guei”, como em “paguei”</dd></div>
+<div><dt>ch, sh</dt><dd>os dois lembram o “ch” de chuva; no “ch” a boca sorri, no “sh” a língua vai para trás</dd></div>
+</dl>
 <h2>Letras que enganam brasileiros</h2>
 <dl class="sons">
 <div><dt>q</dt><dd>“tch” com a boca em sorriso: qǐng soa como “tching”</dd></div>
@@ -131,7 +145,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 <p>O pinyin mostra bù e yī com o tom que se fala em cada frase. As vozes são geradas por computador. Tudo está dentro deste arquivo e funciona sem internet.</p>
 </div></footer>
 <button id="nova" hidden>Há uma versão nova. Toque para atualizar</button>
-<dialog id="grande" aria-label="Frase em tela cheia"><div id="gz"><div id="gt" lang="zh-CN"></div><div id="gp"></div></div>
+<dialog id="grande" aria-label="Frase em tela cheia"><div id="gz"><div id="gt" lang="zh-CN"></div><div id="gp"></div><div id="gs"></div></div>
 <div class="dlg"><button id="gn">Normal</button><button id="gl">Lento</button><button id="gx">Fechar</button></div></dialog>
 <script id="dados" type="application/json">__DADOS__</script>
 <script id="sons" type="application/json">__SONS__</script>
@@ -144,7 +158,7 @@ const lisa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const junta=s=>lisa(s).replace(/[^\p{L}\p{N}]/gu,'');
 const todos=[...D.frases,...D.vocab],itens=todos.flatMap(t=>t.frases);
 const porId=Object.fromEntries(itens.map(f=>[f.id,f]));
-for(const f of itens){f.busca=lisa([f.pt,f.en,f.py,...(f.id[0]==='v'?f.forma||[]:[]).map(x=>x[2])].join(' '));f.junto=junta(f.py)+' '+junta(f.zh)}
+for(const f of itens){f.busca=lisa([f.pt,f.en,f.py,...(f.id[0]==='v'?f.forma||[]:[]).map(x=>x[2])].join(' '));f.junto=junta(f.py)+' '+junta(f.zh)+' '+junta(f.som)}
 let sei=new Set();
 try{sei=new Set(JSON.parse(localStorage.getItem('mandarim-sei')||'[]'))}catch{}
 const guarda=()=>{try{localStorage.setItem('mandarim-sei',JSON.stringify([...sei]))}catch{}};
@@ -184,9 +198,9 @@ async function tocaTudo(b){
 
 const icone='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>';
 const linha=f=>`<li data-id="${f.id}"><div><div class="pt">${esc(f.pt)}</div><div class="en" lang="en">${esc(f.en)}</div>
-<button class="zh" lang="zh-CN" title="Mostrar em tela cheia">${esc(f.zh)}</button><br><button class="py" lang="zh-Latn" data-card="${f.id}">${esc(f.py)}</button></div>
+<button class="zh" lang="zh-CN" title="Mostrar em tela cheia">${esc(f.zh)}</button><br><button class="py" lang="zh-Latn" data-card="${f.id}">${esc(f.py)}</button><div class="som">${esc(f.som)}</div></div>
 <div class="ac"><button class="n" data-som="${f.id}-n" aria-label="Ouvir normal: ${esc(f.pt)}">${icone}Normal</button><button class="l" data-som="${f.id}-l" aria-label="Ouvir lento: ${esc(f.pt)}">${icone}Lento</button>
-<label><input type="checkbox" id="sei-${f.id}" ${sei.has(f.id)?'checked':''}>Já sei</label></div>${f.forma?.length?`<div class="forma">${f.forma.map(([c,p,t,d,som])=>`<button data-card="${som}" aria-label="Ouvir ${esc(p)}, ${esc(t)}"><b lang="zh-Latn">${esc(p)}</b><i lang="zh-CN">${esc(c)}</i><br>${esc(t)}${d?.length?`<small>${d.map(([c,p,t])=>`<em lang="zh-Latn">${esc(p)}</em> ${esc(t)}`).join(' + ')}</small>`:''}</button>`).join('')}</div>`:''}${f.nota?`<div class="nota">${esc(f.nota)}</div>`:''}</li>`;
+<label><input type="checkbox" id="sei-${f.id}" ${sei.has(f.id)?'checked':''}>Já sei</label></div>${f.forma?.length?`<div class="forma">${f.forma.map(([c,p,t,d,som,pt])=>`<button data-card="${som}" aria-label="Ouvir ${esc(p)}, ${esc(t)}"><b lang="zh-Latn">${esc(p)}</b><i lang="zh-CN">${esc(c)}</i><span class="som">${esc(pt)}</span>${esc(t)}${d?.length?`<small>${d.map(([c,p,t])=>`<em lang="zh-Latn">${esc(p)}</em> ${esc(t)}`).join(' + ')}</small>`:''}</button>`).join('')}</div>`:''}${f.nota?`<div class="nota">${esc(f.nota)}</div>`:''}</li>`;
 const conta=fs=>`${fs.filter(f=>sei.has(f.id)).length} de ${fs.length} aprendidas`;
 const bloco=(t,fs)=>`<section><div class="top"><div><h2>${esc(t)}</h2><span>${conta(fs)}</span></div><button data-tudo>Ouvir tudo</button></div><ul>${fs.map(linha).join('')}</ul></section>`;
 
@@ -242,7 +256,7 @@ $('lista').addEventListener('click',e=>{
   if(b.dataset.card){const mesmo=b.classList.contains('toca');para();if(!mesmo)toca(b.dataset.card+'-'+ritmo,b);return}
   if(b.dataset.som){const k=b.dataset.som,mesmo=b.classList.contains('toca');para();if(!mesmo)toca(k);return}
   atual=porId[b.closest('li').dataset.id];
-  $('gt').textContent=atual.zh;$('gp').textContent=atual.py;
+  $('gt').textContent=atual.zh;$('gp').textContent=atual.py;$('gs').textContent=atual.som;
   $('gt').style.fontSize=`clamp(40px,${Math.max(11,Math.min(38,88/Math.min(atual.zh.length,6)))}vw,190px)`;
   $('grande').showModal();
 });
