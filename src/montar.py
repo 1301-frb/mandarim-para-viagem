@@ -6,7 +6,6 @@ import unicodedata
 from pathlib import Path
 
 AQUI = Path(__file__).resolve().parent
-sons = {}
 
 INICIAL = "zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw]"
 FINAL = "iang|iong|uang|ang|eng|ing|ong|ian|iao|uai|uan|ai|ei|ao|ou|an|en|in|un|ia|ie|iu|ua|uo|ui|ue|er|a|o|e|i|u"
@@ -104,20 +103,57 @@ def le(arquivo, prefixo):
                 else:  # frase de uma palavra só: mostra direto as peças
                     f["forma"] = dentro
         temas[-1]["frases"].append(f)
-        for m in "nl":
-            k = f"{f['id']}-{m}"
-            sons[k] = base64.b64encode((AQUI.parent / f"audio/{k}.mp3").read_bytes()).decode()
-    print(arquivo, n)
     return temas
+
+
+TOM = {"\u0304": 1, "\u0301": 2, "\u030c": 3, "\u0300": 4}
+
+
+def nome_do_som(py):
+    """'shǒujī' -> 'p-sho3uji1': um nome de arquivo sem acentos para cada pronúncia."""
+    saida = ""
+    for c in unicodedata.normalize("NFD", py.lower()):
+        saida += str(TOM[c]) if c in TOM else "v" if c == "\u0308" else c
+    return "p-" + saida.replace("uv", "v")
+
+
+def dados():
+    """Devolve as listas prontas e as palavras dos cards que precisam de áudio próprio."""
+    d = {"frases": le("frases.txt", ""), "vocab": le("vocabulario.txt", "v")}
+    itens = [f for temas in d.values() for t in temas for f in t["frases"]]
+    ja_tem = {}
+    for f in itens:
+        ja_tem.setdefault(re.sub(r"\W", "", f["py"]).lower(), f["id"])
+    novos = {}
+    for f in itens:
+        if "forma" not in f:
+            continue
+        cards = []
+        for c, w, sig, *dentro in f["forma"]:
+            som = ja_tem.get(w.lower())
+            if not som:
+                som = nome_do_som(w)
+                novos.setdefault(som, (c, w))
+            cards.append((c, w, sig, dentro[0] if dentro else [], som))
+        f["forma"] = cards
+    return d, novos
 
 
 def seguro(x):
     return json.dumps(x, ensure_ascii=False).replace("</", "<\\/")
 
 
-dados = {"frases": le("frases.txt", ""), "vocab": le("vocabulario.txt", "v")}
-html = (AQUI / "pagina.html").read_text("utf8")
-html = html.replace("__ESS__", str(sum("ess" in f for t in dados["frases"] for f in t["frases"])))
-html = html.replace("__DADOS__", seguro(dados)).replace("__SONS__", seguro(sons))
-(AQUI.parent / "index.html").write_text(html, "utf8")
-print(len(sons), "áudios,", round(len(html) / 1e6, 1), "MB")
+def main():
+    d, novos = dados()
+    nomes = [f["id"] for temas in d.values() for t in temas for f in t["frases"]] + list(novos)
+    sons = {f"{n}-{m}": base64.b64encode((AQUI.parent / f"audio/{n}-{m}.mp3").read_bytes()).decode()
+            for n in nomes for m in "nl"}
+    html = (AQUI / "pagina.html").read_text("utf8")
+    html = html.replace("__ESS__", str(sum("ess" in f for t in d["frases"] for f in t["frases"])))
+    html = html.replace("__DADOS__", seguro(d)).replace("__SONS__", seguro(sons))
+    (AQUI.parent / "index.html").write_text(html, "utf8")
+    print(len(nomes), "itens,", len(sons), "áudios,", round(len(html) / 1e6, 1), "MB")
+
+
+if __name__ == "__main__":
+    main()

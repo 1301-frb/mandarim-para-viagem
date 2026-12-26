@@ -1,6 +1,7 @@
 """Gera os áudios que faltam: normal (-n) e lento (-l), a partir das listas em texto.
 
-frases.txt vira audio/001-n.mp3, audio/001-l.mp3...; vocabulario.txt vira audio/v001-n.mp3...
+frases.txt vira audio/001-n.mp3, audio/001-l.mp3...; vocabulario.txt vira audio/v001-n.mp3...;
+as palavras dos cards viram audio/p-<pinyin>-n.mp3.
 
 Voz: Kokoro v1.1-zh (licença Apache 2.0). A pronúncia vem direto do pinyin, então
 o tom falado é o tom escrito. Cada áudio é ouvido por um reconhecedor de voz
@@ -23,6 +24,8 @@ from pathlib import Path
 
 import numpy as np
 
+import montar
+
 AQUI = Path(__file__).resolve().parent
 TOM = {"\u0304": 1, "\u0301": 2, "\u030c": 3, "\u0300": 4}
 PONTO = ",.?!…"
@@ -39,6 +42,8 @@ def itens():
         linhas = [l for l in (AQUI / arq).read_text("utf8").splitlines() if l and l[0] not in "#@"]
         for n, linha in enumerate(linhas, 1):
             yield f"{prefixo}{n:03d}", linha.lstrip("*").split("|")
+    for nome, (zh, py) in montar.dados()[1].items():
+        yield nome, (zh, py)
 
 
 def roda_ffmpeg(a, *opcoes):
@@ -167,7 +172,7 @@ def main():
     voltas = [[[ids[x] for x in fonemas(q, fon)] for q in par] for par in (
         ("Tā shuō.", "Hǎo de."), ("Tā shuō.", "Duì."), ("Nǐ kàn.", "Bú duì."), ("Hǎo.", "Kěyǐ."))]
 
-    def som(cod, volta, ritmo, pausa, estica):
+    def som(cod, volta, ritmo, pausa, estica, curta):
         """Fala a frase no meio de outras duas e recorta só ela.
 
         Sozinha, uma frase curta faz o modelo inventar sons no começo e no fim.
@@ -180,6 +185,9 @@ def main():
         i = len(antes) + 1
         j = i + len(cod)
         d[i:j - 2] *= estica
+        if curta:  # uma sílaba sozinha sai rápida demais: alonga também o fim dela
+            d[i:j - 2] *= 1.6
+            d[j - 2] = max(d[j - 2], 4) * 1.6
         d[i - 1] = d[j - 1] = pausa
         d = np.maximum(1, np.round(d)).astype(np.int64)
         a = usa.run([usa.get_outputs()[0].name], ent | {"duracao": d.reshape(1, -1)})[0].ravel()
@@ -213,9 +221,13 @@ def main():
             if arq.exists():
                 continue
             melhor = None
+            if modo == "l" and nome.startswith("p-"):  # nos cards, o lento é o normal esticado
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(destino / f"{nome}-n.mp3"), "-af",
+                                "rubberband=tempo=0.62:formant=preserved", "-b:a", "48k", str(arq)], check=True)
+                continue
             for (ritmo, pausa), volta in product(((0.85, 8), (0.8, 10), (0.75, 8)), voltas):
-                bruto = som(cod, volta, ritmo, pausa, ESTICA[modo])
-                for folga in (0, 3):
+                bruto = som(cod, volta, ritmo, pausa, ESTICA[modo], len(f[0]) == 1 and nome.startswith("p-"))
+                for folga in (3, 0):
                     a = limpa_fim(bruto, folga)
                     if modo == "l" and normal:
                         razao = (len(a) - 3600) / normal  # desconta o silêncio das pontas
@@ -236,7 +248,7 @@ def main():
             roda_ffmpeg(melhor[2], "-b:a", "48k", str(arq))
 
     with ThreadPoolExecutor(4) as ex:
-        list(ex.map(gera, itens()))
+        list(ex.map(gera, list(itens())))
 
 
 if __name__ == "__main__":

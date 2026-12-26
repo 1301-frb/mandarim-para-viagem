@@ -10,7 +10,7 @@ Guia de 140 frases do dia a dia e 152 palavras de vocabulário para usar na Chin
 - `src/significados.txt`: o que significa cada palavra das frases
 - `src/vocabulario.txt`: as palavras, com a formação de cada uma
 - `src/pagina.html`: o visual da página
-- `audio/`: `001-n.mp3` é a frase 1 em ritmo normal e `001-l.mp3` é a lenta; `v001` é a palavra 1
+- `audio/`: `001-n.mp3` é a frase 1 em ritmo normal e `001-l.mp3` é a lenta; `v001` é a palavra 1 e `p-wo3` é o card wǒ
 - `src/gerar_audio.py`: gera os áudios que faltam
 - `python src/montar.py`: junta tudo de novo no `index.html`
 

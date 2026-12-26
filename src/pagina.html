@@ -13,7 +13,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a0d0c);--ink:light-dark(#241211,#fbeeec);--mute:light-dark(#6d5552,#cbaaa6);--line:light-dark(#ecd9d6,#462926);--soft:light-dark(#fdefed,#2b1715);--red:#c8201a;--link:light-dark(#b81a15,#ff9d94);--sun:#ffd23f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:128px}
+html{scroll-padding-top:176px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-x:clip}
 .w{max-width:1160px;margin:auto;padding-inline:max(16px,4vw)}
 button,input{font:inherit;color:inherit}
@@ -56,7 +56,13 @@ header #modos{display:flex;gap:6px;padding-block:0}
 #modos button{border-radius:12px 12px 0 0;min-height:50px;padding:0 22px;font-weight:650;font-size:17px;background:#a51812;color:#fff}
 #modos [aria-pressed=true]{background:var(--bg);color:var(--ink)}
 .forma{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 0}
-.forma span{background:var(--soft);border-radius:8px;padding:5px 10px 6px;font-size:14px;line-height:1.35}
+.forma button{text-align:left;color:var(--ink);background:var(--soft);border-radius:8px;padding:5px 10px 6px;font-size:14px;line-height:1.35}
+.forma .toca,.forma .toca *{background:var(--sun);color:#241211}
+.py{background:none;padding:0;min-height:32px;text-align:left}
+#ritmo{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:14px;color:var(--mute)}
+#ritmo span{flex:1}
+#ritmo button{min-height:40px;padding:0 16px;background:var(--soft);color:var(--ink);font-size:15px}
+#ritmo [aria-pressed=true]{background:var(--red);color:#fff}
 .forma b{font-size:16px;font-weight:600;color:var(--link)}.forma small{display:block;font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:4px;padding-top:3px}.forma em{font-style:normal;font-weight:600;color:var(--link)}
 .forma i{font-style:normal;font-size:16px;margin-left:6px}
 #nova{position:fixed;z-index:3;left:16px;right:16px;bottom:16px;max-width:420px;margin:auto;min-height:52px;background:var(--sun);color:#241211;font-weight:650;box-shadow:0 4px 18px #0006}#nova[hidden]{display:none}
@@ -77,7 +83,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 #gp{font-size:22px;color:#6d5552;font-weight:400;line-height:1.4;font-family:system-ui,sans-serif}
 .dlg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:560px;width:100%;margin:auto}
 .dlg button{background:#fdefed;color:#241211;min-height:54px}.dlg #gn{background:var(--red);color:#fff}
-@media(max-width:600px){html{scroll-padding-top:124px}header .w{padding-block:20px;gap:12px}.zh{font-size:27px}}
+@media(max-width:600px){html{scroll-padding-top:172px}header .w{padding-block:20px;gap:12px}.zh{font-size:27px}}
 </style>
 </head>
 <body>
@@ -90,6 +96,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 <nav aria-label="Temas e busca"><div class="w">
 <input id="q" type="search" placeholder="Buscar: banheiro, avião, duoshao…" aria-label="Buscar frase ou palavra" autocomplete="off">
 <div id="temas"></div>
+<div id="ritmo"><span>Som das palavras</span><button data-ritmo="n">Normal</button><button data-ritmo="l">Lento</button></div>
 </div></nav>
 <main class="w" id="lista"></main>
 <div class="guia"><div class="w">
@@ -149,10 +156,13 @@ const url=k=>{
   S??=JSON.parse($('sons').textContent);
   return urls[k]??=URL.createObjectURL(new Blob([Uint8Array.from(atob(S[k]),c=>c.charCodeAt(0))],{type:'audio/mpeg'}));
 };
-const pinta=k=>document.querySelectorAll('[data-som]').forEach(b=>b.classList.toggle('toca',b.dataset.som===k));
-const toca=k=>new Promise(ok=>{
+const pinta=(k,b)=>{
+  document.querySelectorAll('.toca').forEach(x=>x.classList.remove('toca'));
+  if(k)(b?[b]:document.querySelectorAll(`[data-som="${k}"]`)).forEach(x=>x.classList.add('toca'));
+};
+const toca=(k,b)=>new Promise(ok=>{
   fim?.();fim=ok;
-  player.src=url(k);pinta(k);
+  player.src=url(k);pinta(k,b);
   player.onended=player.onerror=()=>{pinta('');ok()};
   player.play().catch(()=>{if(fim===ok)pinta('');ok()});
 });
@@ -174,9 +184,9 @@ async function tocaTudo(b){
 
 const icone='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>';
 const linha=f=>`<li data-id="${f.id}"><div><div class="pt">${esc(f.pt)}</div><div class="en" lang="en">${esc(f.en)}</div>
-<button class="zh" lang="zh-CN" title="Mostrar em tela cheia">${esc(f.zh)}</button><div class="py" lang="zh-Latn">${esc(f.py)}</div></div>
+<button class="zh" lang="zh-CN" title="Mostrar em tela cheia">${esc(f.zh)}</button><br><button class="py" lang="zh-Latn" data-card="${f.id}">${esc(f.py)}</button></div>
 <div class="ac"><button class="n" data-som="${f.id}-n" aria-label="Ouvir normal: ${esc(f.pt)}">${icone}Normal</button><button class="l" data-som="${f.id}-l" aria-label="Ouvir lento: ${esc(f.pt)}">${icone}Lento</button>
-<label><input type="checkbox" id="sei-${f.id}" ${sei.has(f.id)?'checked':''}>Já sei</label></div>${f.forma?.length?`<div class="forma">${f.forma.map(([c,p,t,d])=>`<span><b lang="zh-Latn">${esc(p)}</b><i lang="zh-CN">${esc(c)}</i><br>${esc(t)}${d?.length?`<small>${d.map(([c,p,t])=>`<em lang="zh-Latn">${esc(p)}</em> ${esc(t)}`).join(' + ')}</small>`:''}</span>`).join('')}</div>`:''}${f.nota?`<div class="nota">${esc(f.nota)}</div>`:''}</li>`;
+<label><input type="checkbox" id="sei-${f.id}" ${sei.has(f.id)?'checked':''}>Já sei</label></div>${f.forma?.length?`<div class="forma">${f.forma.map(([c,p,t,d,som])=>`<button data-card="${som}" aria-label="Ouvir ${esc(p)}, ${esc(t)}"><b lang="zh-Latn">${esc(p)}</b><i lang="zh-CN">${esc(c)}</i><br>${esc(t)}${d?.length?`<small>${d.map(([c,p,t])=>`<em lang="zh-Latn">${esc(p)}</em> ${esc(t)}`).join(' + ')}</small>`:''}</button>`).join('')}</div>`:''}${f.nota?`<div class="nota">${esc(f.nota)}</div>`:''}</li>`;
 const conta=fs=>`${fs.filter(f=>sei.has(f.id)).length} de ${fs.length} aprendidas`;
 const bloco=(t,fs)=>`<section><div class="top"><div><h2>${esc(t)}</h2><span>${conta(fs)}</span></div><button data-tudo>Ouvir tudo</button></div><ul>${fs.map(linha).join('')}</ul></section>`;
 
@@ -216,10 +226,20 @@ $('modos').addEventListener('click',e=>{
   const b=e.target.closest('[data-modo]');if(!b)return;
   modo=b.dataset.modo;$('q').value='';desenhaAbas();mostra();
 });
+let ritmo='n';
+try{if(localStorage.getItem('mandarim-ritmo')==='l')ritmo='l'}catch{}
+const mostraRitmo=()=>document.querySelectorAll('[data-ritmo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.ritmo===ritmo));
+$('ritmo').addEventListener('click',e=>{
+  const b=e.target.closest('[data-ritmo]');if(!b)return;
+  ritmo=b.dataset.ritmo;mostraRitmo();
+  try{localStorage.setItem('mandarim-ritmo',ritmo)}catch{}
+});
+mostraRitmo();
 let atual=null;
 $('lista').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if('tudo' in b.dataset)return tocaTudo(b);
+  if(b.dataset.card){const mesmo=b.classList.contains('toca');para();if(!mesmo)toca(b.dataset.card+'-'+ritmo,b);return}
   if(b.dataset.som){const k=b.dataset.som,mesmo=b.classList.contains('toca');para();if(!mesmo)toca(k);return}
   atual=porId[b.closest('li').dataset.id];
   $('gt').textContent=atual.zh;$('gp').textContent=atual.py;
