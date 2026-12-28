@@ -1,4 +1,11 @@
 # O que mudou em cada versão. A primeira é a atual: @número|data
+@2.2|28/12/2026
+Guia Histórias: seis histórias curtas em presente, passado e futuro
+Guia Classes: verbos com as formas ao tocar, adjetivos com superlativo, “phrasal verbs” e mais oito classes
+De onde vêm os caracteres: toque em qualquer frase ou palavra para ver a origem
+Expressões, como “chover canivetes”, com a tradução ao pé da letra
+Mais 132 palavras e expressões no Vocabulário
+
 @2.1|28/12/2026
 Arraste a tela para os lados para trocar de tema, de situação ou de mapa.
 O tema aberto fica no centro da guia de cima.

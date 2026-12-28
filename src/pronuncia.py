@@ -51,12 +51,14 @@ def le_silaba(silaba):
     return ini + som
 
 
+def todas_as_silabas(palavra):
+    for n in range(1, 7):
+        try:
+            return silabas(palavra, n)
+        except ValueError:
+            continue
+    raise SystemExit(f"pinyin que não sei ler: {palavra}")
+
+
 def pronuncia(py):
-    def palavra(m):
-        for n in range(1, 7):
-            try:
-                return "-".join(le_silaba(s) for s in silabas(m[0], n))
-            except ValueError:
-                continue
-        raise SystemExit(f"pinyin que não sei ler: {m[0]}")
-    return re.sub(r"[^\s,.?!…]+", palavra, py)
+    return re.sub(r"[^\s,.?!…]+", lambda m: "-".join(le_silaba(s) for s in todas_as_silabas(m[0])), py)

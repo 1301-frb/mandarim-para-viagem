@@ -111,6 +111,7 @@ def carrega(pasta):
             p = pinyin(c, style=Style.TONE3, neutral_tone_with_five=True)[0][0]
             if p[:-1].isalpha() and p[-1] == t[-1]:
                 fon.setdefault(p[:-1].replace("ü", "v"), t[:-1])
+    fon.setdefault("shei", fon["shi"][:1] + fon["gei"][1:])  # 谁: o dicionário só traz shuí
     return ids, fon
 
 
@@ -223,7 +224,7 @@ def main():
             if arq.exists():
                 continue
             melhor = None
-            if modo == "l" and nome.startswith("p-"):  # nos cards, a página toca o normal mais devagar
+            if modo == "l" and nome[0] in montar.SEM_LENTO:  # a página toca o normal mais devagar
                 continue
             for (ritmo, pausa), volta in product(((0.85, 8), (0.8, 10), (0.75, 8)), voltas):
                 bruto = som(cod, voz, volta, ritmo, pausa, ESTICA[modo], len(zh) == 1 and nome.startswith("p-"))
@@ -245,7 +246,7 @@ def main():
                 print(f"{nome}-{modo} {zh} ouvido como {melhor[1]!r}", flush=True)
             if modo == "n":
                 normal = len(melhor[2]) - 3600
-            roda_ffmpeg(melhor[2], "-b:a", "40k", str(arq))
+            roda_ffmpeg(melhor[2], "-b:a", "32k", str(arq))
 
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(gera, list(itens())))

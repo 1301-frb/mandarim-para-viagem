@@ -1,0 +1,342 @@
+# De onde vem cada caractere. Quem não tem explicação confiável fica de fora.
+# Base: makemeahanzi (Unihan e CJKlib), revisada à mão.
+# "[partes]": pedaço que dá a ideia = nome em português, com artigo
+# "[som]": caractere, parte da ideia, parte do som e o pinyin dela; o texto é montado sozinho. * quando a pista só valia no chinês antigo
+# "[mão]": caractere|explicação escrita à mão. "Para lembrar" marca imagem útil que não é a origem certa.
+[partes]
+亻=pessoa
+冫=gelo
+刂=faca
+匕=colher
+口=boca
+囗=cerca
+土=terra
+女=mulher
+子=criança
+宀=teto
+巾=pano
+广=abrigo
+弓=arco
+彡=raios, traços
+彳=passo
+心=coração
+忄=coração
+扌=mão
+攵=ação da mão
+日=sol
+木=madeira, árvore
+氵=água
+水=água
+火=fogo
+灬=fogo
+牛=boi
+犭=animal
+王=jade
+瓦=cerâmica
+疒=doença
+目=olho
+矢=flecha
+石=pedra
+穴=buraco
+立=ficar de pé
+⺮=bambu
+米=arroz
+纟=fio de seda
+羽=asa
+耳=orelha
+⺼=corpo
+月=lua
+艹=planta
+衣=roupa
+衤=roupa
+见=ver
+言=fala
+讠=fala
+走=andar
+足=pé
+⻊=pé
+车=carro
+辶=caminho
+阝=morro ou cidade
+酉=jarro de bebida
+钅=metal
+雨=chuva
+革=couro
+页=cabeça
+饣=comida
+户=porta
+至=chegar
+[som]
+们亻门mén 候亻侯hóu 停亻亭tíng 冷冫令lìng 凉冫京jīng 到至刀dāo 匙匕是shì 吃口乞qǐ 吗口马mǎ 吧口巴bā
+呢口尼ní 咖口加jiā* 哪口那nà 啡口非fēi 啤口卑bēi* 喝口曷hé 园囗元yuán 城土成chéng 块土夬guài 奶女乃nǎi
+孩子亥hài 完宀元yuán 寄宀奇qí 店广占zhàn 张弓长zhǎng 影彡景jǐng 怎心乍zhà* 想心相xiāng 愉忄俞yú 慢忄曼màn
+懂忄董dǒng 快忄夬guài 忙忄亡wáng 房户方fāng 打扌丁dīng 担扌旦dàn 拍扌白bái 换扌奂huàn 排扌非fēi* 推扌隹zhuī
+提扌是shì 护扌户hù 放攵方fāng 敏攵每měi 救攵求qiú 星日生shēng 昨日乍zhà* 晚日免miǎn 期月其qí 杯木不bù
+样木羊yáng 桶木甬yǒng 梯木弟dì 椒木叔shū* 楼木娄lóu 机木几jǐ 汁氵十shí 池氵也yě* 地土也yě 河氵可kě
+泡氵包bāo 洗氵先xiān 海氵每měi* 淇氵其qí 淋氵林lín 滑氵骨gǔ* 漂氵票piào 汽氵气qì 游氵斿yóu 灯火丁dīng
+炒火少shǎo 点灬占zhàn 照灬昭zhāo 炸火乍zhà 物牛勿wù 猪犭者zhě 玩王元yuán 瓶瓦并bìng 疼疒冬dōng 眼目艮gěn*
+矿石广guǎng 码石马mǎ 空穴工gōng 站立占zhàn 笼⺮龙lóng 筷⺮快kuài 箱⺮相xiāng 糖米唐táng 粉米分fēn 红纟工gōng
+纸纟氏shì 绿纟录lù 给纟合hé* 翅羽支zhī 翻羽番fān 聊耳卯mǎo 肚⺼土tǔ 背⺼北běi 脱⺼兑duì* 腿⺼退tuì
+芒艹亡wáng 英艹央yāng 苹艹平píng 药艹约yuē* 菜艹采cǎi 菠艹波bō 蓝艹监jiān 蔬艹疏shū 蕉艹焦jiāo 花艹化huà
+袋衣代dài 裤衤库kù 视见示shì 警言敬jìng 订讠丁dīng 认讠人rén 识讠只zhī 试讠式shì 语讠吾wú 说讠兑duì*
+请讠青qīng 谁讠隹zhuī 调讠周zhōu* 谢讠射shè* 起走己jǐ 超走召zhào 趟走尚shàng 跟⻊艮gěn 路⻊各gè* 转车专zhuān
+辆车两liǎng 运辶云yún 近辶斤jīn 进辶井jǐng 远辶元yuán 迷辶米mǐ 遍辶扁biǎn 迎辶卬áng 都阝者zhě* 院阝完wán
+酱酉将jiāng 醒酉星xīng 钟钅中zhōng 钥钅月yuè* 银钅艮gěn* 锅钅呙guō 镜钅竟jìng 铁钅失shī* 问口门mén 零雨令lìng
+鞋革圭guī* 预页予yǔ 题页是shì 饭饣反fǎn 饺饣交jiāo 馆饣官guān 作亻乍zhà* 住亻主zhǔ 帮巾邦bāng 李木子zi
+知口矢shǐ
+[mão]
+一|Um traço para o número um.
+二|Dois traços para o número dois.
+三|Três traços para o número três.
+十|Para lembrar: dois traços cruzados, como o X romano do dez.
+八|Dois traços que se afastam. O sentido antigo era dividir; depois virou o número oito.
+百|一 (um) em cima de 白 (bái), que dá a pista do som.
+上|Um traço curto acima da linha: em cima.
+下|Um traço abaixo da linha: embaixo.
+中|Uma linha que passa bem no meio da caixa: meio.
+个|Para lembrar: uma pessoa (人) com um traço ao lado, contando uma unidade.
+串|Duas coisas atravessadas por um espeto. É o caractere dos espetinhos 串.
+人|Desenho de uma pessoa de lado, em pé. Hoje sobraram as duas pernas.
+从|Duas pessoas (人), uma seguindo a outra: a partir de, seguir.
+会|Forma simplificada. Para lembrar: pessoas (人) reunidas debaixo do mesmo teto.
+伞|Desenho de um guarda-chuva aberto.
+休|Uma pessoa (亻) encostada numa árvore (木).
+位|O lugar onde uma pessoa (亻) fica de pé (立).
+付|Uma mão (寸) que entrega algo a uma pessoa (亻).
+他|Tem 亻 (pessoa) à esquerda. Comparar com 她, que tem 女 (mulher).
+她|Tem 女 (mulher) à esquerda. Foi criado no século 20 para separar “ela” de “ele”.
+你|Tem 亻 (pessoa) à esquerda. 尔, à direita, já queria dizer “você” no chinês antigo.
+您|你 (você) em cima de 心 (coração): um “você” com respeito.
+信|Uma pessoa (亻) ao lado da sua palavra (言): confiar, e também carta.
+什|Uma pessoa (亻) e o número dez (十, shí), que dá a pista do som.
+光|Uma pessoa com fogo em cima da cabeça: luz.
+入|Desenho de uma ponta que entra.
+出|Um pé que sai de um buraco: sair.
+分|Uma faca (刀) embaixo de 八 (separar): dividir.
+利|Uma faca (刂) cortando o cereal (禾): afiado, proveito.
+冰|Água (水) com gelo (冫).
+加|Força (力) e boca (口): somar, acrescentar.
+包|Alguma coisa embrulhada dentro de 勹: embrulho, pacote.
+北|Duas pessoas de costas uma para a outra. O som foi emprestado para “norte”.
+卡|上 (em cima) e 下 (embaixo) colados: algo preso no meio. O som serve para “card”.
+友|Duas mãos (又) juntas: amigo.
+双|Duas mãos (又) lado a lado: um par.
+口|Desenho de uma boca aberta.
+右|Uma mão com a boca (口): a mão direita. Para lembrar: a mão que leva a comida à boca.
+左|Uma mão com a ferramenta (工): a mão esquerda.
+名|Noite (夕) e boca (口): no escuro, a pessoa precisa dizer o nome.
+命|Uma ordem (令) dada com a boca (口). Daí vêm “destino” e “vida”.
+喜|Um tambor (壴) e uma boca (口) cantando: alegria.
+器|Quatro vasilhas (口) com um cachorro (犬) no meio, tomando conta.
+合|Uma tampa que encaixa na abertura (口): juntar, combinar.
+回|Um círculo dentro do outro, como um redemoinho: dar a volta, voltar.
+国|O jade (玉), um tesouro, dentro da cerca (囗): país.
+图|Um desenho dentro da moldura (囗): mapa, figura.
+土|Um montinho de terra sobre o chão.
+坐|Duas pessoas (人) sentadas no chão (土).
+壶|Desenho de um bule antigo, com tampa.
+外|Noite (夕) e adivinhação (卜). Consultar a sorte à noite era fora do comum: fora.
+多|Dois 夕 empilhados: muito.
+大|Uma pessoa (人) de braços abertos: grande.
+天|Um traço acima da pessoa grande (大): o céu.
+太|大 (grande) com um ponto a mais: demais.
+女|Desenho antigo de uma mulher sentada, com os braços cruzados.
+好|Uma mulher (女) com uma criança (子): bom.
+子|Desenho de um bebê enrolado, com os braços de fora.
+字|Uma criança (子) debaixo do teto (宀). 子 (zǐ) também dá a pista do som.
+学|Uma criança (子) debaixo de uma cobertura: aprender.
+家|Um porco (豕) debaixo do teto (宀): a casa com sua criação.
+宝|Jade (玉) guardado debaixo do teto (宀): tesouro.
+客|Alguém que chega e fica sob o teto (宀): visita. 各 (gè) dá a pista do som.
+小|Três risquinhos, como grãos: pequeno.
+少|小 (pequeno) com um traço a mais: pouco.
+尾|Pelos (毛) atrás do corpo (尸): rabo, final.
+山|Desenho de uma montanha com três picos.
+工|Desenho de uma ferramenta: trabalho.
+巾|Desenho de um pano pendurado.
+带|Desenho de um cinto sobre o pano (巾): cinto, levar consigo.
+年|Antigamente, uma pessoa carregando a colheita. Uma colheita por ano.
+床|Um móvel de madeira (木) dentro do abrigo (广): cama.
+开|Duas mãos (廾) tirando a tranca da porta: abrir.
+关|Forma simplificada de 關, que tinha uma porta (門) trancada: fechar.
+心|Desenho de um coração.
+意|Som (音) em cima do coração (心): o que o coração diz, a intenção.
+息|Nariz (自) em cima do coração (心): respirar, descansar.
+思|A cabeça (hoje escrita 田) e o coração (心): pensar.
+手|Desenho de uma mão com os dedos abertos.
+拿|Juntar (合) a mão (手) na coisa: pegar.
+扫|Uma mão (扌) com uma vassoura (彐): varrer. Também se usa para “escanear”.
+找|Mão (扌) e lança (戈). Para lembrar: sair procurando com a lança na mão.
+支|Uma mão (又) segurando um galho: apoiar.
+文|Uma pessoa com desenhos no peito: traço, escrita.
+新|Um machado (斤) cortando lenha: madeira recém-cortada, nova. 亲 dá a pista do som.
+斤|Desenho de um machado. O som foi emprestado para a medida de peso.
+旅|Pessoas reunidas embaixo de uma bandeira: tropa em marcha, viagem.
+早|Para lembrar: o sol (日) logo acima do horizonte, cedo.
+时|O sol (日) marca as horas. Forma simplificada de 時.
+明|O sol (日) e a lua (月) juntos: claro.
+旧|Forma simplificada. Para lembrar: um dia (日) que já ficou para trás do traço.
+月|Desenho de uma lua crescente.
+有|Uma mão segurando carne (月): ter.
+朋|Duas fileiras iguais lado a lado, antes conchas usadas como dinheiro: companheiros.
+来|Desenho de um pé de trigo. O som foi emprestado para “vir”.
+果|Frutos em cima da árvore (木): fruta.
+条|Um galho fino da árvore (木): por isso conta coisas compridas.
+欢|Uma pessoa de boca aberta (欠): alegria.
+次|Uma pessoa de boca aberta (欠). Depois passou a significar “vez”.
+比|Duas pessoas lado a lado: comparar.
+毛|Desenho de pelos.
+气|Desenho do vapor subindo: ar.
+水|Desenho de um rio correndo.
+汉|O nome de um rio (氵), que depois virou o nome do povo Han.
+泉|Água (水) saindo da nascente.
+汤|Água (氵) quente: sopa. A parte da direita dá a pista do som.
+场|Um terreno (土) aberto. A parte da direita dá a pista do som.
+火|Desenho de uma chama.
+灭|Uma tampa em cima do fogo (火): apagar.
+热|Fogo (灬) embaixo: quente.
+烧|Fogo (火) à esquerda: assar, queimar. 尧 (yáo) dá a pista do som.
+片|Metade de um tronco cortado: fatia, lâmina.
+牛|Desenho da cabeça de um boi, com os chifres.
+现|Jade (王) e ver (见, jiàn), que também dá a pista do som: aparecer.
+生|Uma planta brotando da terra (土): nascer, vida.
+电|Desenho de um raio: eletricidade.
+白|Para lembrar: o sol (日) com um raio em cima, clareando.
+直|Um olho (目) olhando em linha reta.
+相|Um olho (目) observando uma árvore (木): olhar um para o outro.
+看|A mão (手) acima do olho (目), fazendo sombra para enxergar longe.
+睡|Olho (目) e pender (垂, chuí): as pálpebras caem, dormir.
+示|Desenho de um altar: mostrar.
+祝|Uma pessoa rezando diante do altar (礻): desejar o bem.
+租|O pagamento feito em cereal (禾): alugar. 且 (qiě) dá a pista do som.
+等|Tiras de bambu (⺮) postas em ordem: classe, igual. Depois virou “esperar”.
+米|Desenho de grãos de arroz.
+素|Seda (糸) ainda sem tingir: simples, sem carne.
+网|Desenho de uma rede de pesca.
+羊|Desenho da cabeça de uma ovelha, com os chifres.
+美|Uma pessoa (大) com um enfeite de chifres (羊) na cabeça: bonito.
+老|Uma pessoa curvada, de cabelo comprido e bengala: velho.
+耳|Desenho de uma orelha.
+肉|Desenho de um pedaço de carne, com as fibras.
+能|Desenho antigo de um urso, animal forte: ser capaz.
+自|Desenho de um nariz. Na China, a pessoa aponta para o nariz ao dizer “eu”.
+船|Um barco (舟) à esquerda.
+茶|Planta (艹) em cima, pessoa (人) no meio e árvore (木) embaixo.
+行|Desenho de um cruzamento de ruas: andar, ir.
+衣|Desenho de uma roupa, com gola e mangas.
+表|Roupa (衣) com pelo (毛) por fora: o lado de fora, a superfície.
+西|Desenho de um pássaro no ninho, na hora em que o sol se põe: oeste.
+要|Uma mulher com as mãos na cintura. O sentido antigo era “cintura”; depois virou “querer”.
+见|Um olho em cima de duas pernas: ver.
+角|Desenho de um chifre: ponta, canto.
+话|Fala (讠) e língua (舌): conversa.
+豆|Desenho de uma vasilha com pé. O som foi emprestado para “feijão”.
+贵|Tem 贝 (concha) embaixo. As conchas eram o dinheiro antigo: caro.
+走|Uma pessoa correndo e, embaixo, o pé (止): andar, ir embora.
+车|Desenho simplificado de uma carroça vista de cima.
+道|Cabeça (首) e caminho (辶): a via por onde se segue.
+酒|Água (氵) e jarro de bebida (酉, yǒu): bebida alcoólica.
+里|Campo (田) e terra (土): o povoado, e daí “dentro”.
+金|Pepitas de metal dentro da terra (土): ouro.
+长|Uma pessoa de cabelo comprido: longo, crescer.
+门|Desenho do vão de uma porta.
+间|O sol (日) entrando pelo vão da porta (门): espaço entre duas coisas.
+雨|Gotas caindo de uma nuvem: chuva.
+非|Duas asas viradas para lados opostos: não é.
+面|Desenho de um rosto dentro do contorno: face. Também é o 面 de macarrão, por simplificação.
+音|Um som saindo da boca (日): som.
+飞|Desenho de uma asa batendo: voar.
+香|Cereal (禾) em cima do que hoje se escreve 日, antes “doce”: cheiroso.
+马|Desenho simplificado de um cavalo.
+高|Desenho de uma torre alta.
+京|Desenho de um prédio no alto: a capital.
+亮|Tem 高 (alto) encurtado em cima: um lugar alto recebe luz.
+鱼|Desenho simplificado de um peixe, com cabeça, corpo e rabo.
+鲜|Peixe (鱼) e ovelha (羊), comidas boas quando frescas.
+鸡|Tem 鸟 (ave) à direita.
+黑|Fuligem de uma chaminé, com o fogo (灬) embaixo: preto.
+辣|Tem 辛 (picante) à esquerda.
+线|Fio (纟) à esquerda.
+钱|Metal (钅) à esquerda: moeda.
+用|Desenho de um balde ou barril: coisa de uso diário.
+叫|Boca (口) à esquerda: gritar, chamar-se.
+听|Boca (口) à esquerda. A forma antiga (聽) tinha uma orelha (耳).
+书|Forma simplificada de 書, uma mão com um pincel: escrever, livro.
+买|Forma simplificada de 買, que tinha uma concha (貝), o dinheiro antigo: comprar.
+卖|买 (comprar) com um sinal em cima: vender.
+去|Para lembrar: alguém saindo da terra (土). Quer dizer ir.
+两|Para lembrar: duas pessoas (人) dentro da mesma moldura: dois.
+我|Uma arma antiga com lâmina serrilhada. O som foi emprestado para “eu”.
+乐|Forma simplificada de 樂, um instrumento de cordas sobre madeira: música, alegria.
+或|Uma lança (戈) guardando um lugar (口). O sentido antigo era território; depois virou “ou”.
+动|Tem 力 (força) à direita: mover.
+脑|Corpo (⺼) à esquerda: cérebro.
+腐|Carne (肉) embaixo; 府 (fǔ), por cima, dá a pista do som: apodrecer. Em 豆腐, tofu.
+舒|Tem 舍 (casa, abrigo) à esquerda: à vontade.
+觉|Tem 见 (ver) embaixo: perceber, sentir.
+译|Fala (讠) à esquerda: traduzir.
+碗|Pedra (石), o material, dá a ideia; 宛 (wǎn) dá a pista do som.
+穿|Dente (牙) dentro do buraco (穴): furar, atravessar. Vestir é atravessar a roupa.
+医|Uma flecha (矢) dentro da caixa (匚): os instrumentos para tratar feridas.
+需|Chuva (雨) em cima: esperar a chuva passar, depender, precisar.
+经|Fio (纟) à esquerda: os fios compridos do tear, por onde tudo passa.
+盐|Tem 皿 (vasilha) embaixo: o sal que se guarda.
+和|Boca (口) à direita; 禾 (hé) dá a pista do som: em harmonia, junto.
+号|Boca (口) em cima: chamar, e daí nome, número.
+没|Água (氵) à esquerda: afundar, sumir. Daí “não ter”.
+流|Água (氵) à esquerda: correr como um rio.
+浆|Água (水) embaixo: líquido grosso, como em 豆浆, leite de soja.
+还|Caminho (辶): voltar, devolver. O sentido “ainda” veio depois.
+过|Caminho (辶): passar.
+退|Caminho (辶): recuar.
+边|Caminho (辶): beira, lado.
+随|Tem 辶 (caminho) no meio: seguir.
+厕|Abrigo (厂) por fora; 则 (zé) dava a pista do som no chinês antigo.
+坚|Terra (土) embaixo: terra dura, firme.
+堡|Terra (土) embaixo e 保 (bǎo, proteger) em cima: fortaleza. 保 também dá a pista do som.
+坏|Terra (土) à esquerda: desmoronar, estragar.
+在|Terra (土) à direita, embaixo: estar num lugar.
+存|Criança (子) embaixo: cuidar, guardar.
+刷|Faca (刂) à direita: raspar, escovar.
+前|Tem 刂 (faca) embaixo. O sentido antigo era cortar; o som foi emprestado para “frente”.
+别|Faca (刂) à direita: separar. Daí “outro” e “não faça”.
+系|Fios (糸) embaixo: amarrar, ligar.
+急|Coração (心) embaixo: aflito, com pressa.
+很|Passo (彳) à esquerda; 艮 (gěn) dá a pista do som. O sentido “muito” veio por empréstimo.
+得|Passo (彳) à esquerda e mão (寸) embaixo: ir e pegar, obter.
+拖|Mão (扌) à esquerda: puxar, arrastar.
+察|Teto (宀) em cima; embaixo, 祭 (cerimônia): examinar com cuidado.
+密|Montanha (山) embaixo: mata fechada, escondida. 宓 (mì) dá a pista do som.
+以|Desenho antigo de uma pessoa carregando algo: usar, por meio de.
+交|Desenho de uma pessoa de pernas cruzadas: cruzar, trocar.
+共|Duas mãos segurando a mesma coisa: juntos.
+兴|Forma simplificada de 興, quatro mãos levantando algo juntas: erguer, animar.
+事|Uma mão segurando um instrumento de trabalho: assunto, tarefa.
+对|Mão (寸) à direita. Para lembrar: duas mãos que se encaixam, certo.
+它|Desenho antigo de uma cobra. O som foi emprestado para “ele, ela” das coisas.
+无|Forma antiga do desenho de alguém dançando; o som foi emprestado para “não ter”.
+票|Fogo (示, antes 火) embaixo: faíscas voando. Depois virou papel leve, bilhete.
+蛋|Tem 虫 (bicho) embaixo: ovo de inseto ou de cobra, e daí ovo.
+黄|Desenho antigo de uma pessoa com um enfeite de jade. Virou o nome da cor amarela.
+己|Desenho de um fio. O som foi emprestado para “si mesmo”.
+四|Antigamente eram quatro traços. Esta forma foi emprestada depois.
+五|Antigamente, duas linhas com um X no meio.
+鸟|Desenho simplificado de um pássaro.
+石|Uma pedra (口) embaixo de um barranco: pedra.
+虎|Desenho antigo de um tigre, com a boca aberta e as listras.
+蛇|Bicho (虫) à esquerda; 它, à direita, já era o desenho antigo de uma cobra.
+足|Desenho de um pé com a perna.
+闻|Uma orelha (耳) na porta (门): ouvir.
+情|Coração (忄) dá a ideia; 青 (qīng) dá a pista do som.
+盆|Vasilha (皿) dá a ideia; 分 (fēn) dá a pista do som.
+碟|Pedra (石), o material, dá a ideia: pires.
+醋|Jarro de bebida (酉) dá a ideia: vinagre.
+鱿|Peixe (鱼) dá a ideia; 尤 (yóu) dá a pista do som.
+途|Caminho (辶) dá a ideia: trajeto.
+俗|Pessoa (亻) dá a ideia: costume do povo.
+添|Água (氵) à esquerda: acrescentar mais um pouco.
+琴|Em cima, as cordas de um instrumento; 今 (jīn) dá a pista do som.
+弹|Arco (弓) dá a ideia: disparar, dedilhar; 单 (dān) dá a pista do som.
+废|Abrigo (广) por fora: casa abandonada; 发 (fā) dá a pista do som.
+倾|Pessoa (亻) inclinada: virar, entornar. 顷 (qǐng) dá a pista do som.
+画|Um campo (田) dentro de uma moldura: desenhar.

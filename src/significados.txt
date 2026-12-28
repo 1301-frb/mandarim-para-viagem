@@ -312,6 +312,271 @@
 会一点。>会|saber (falar)
 请快一点。>快|rápido
 
+每天|todo dia
+昨天|ontem
+今天|hoje
+明天|amanhã
+现在|agora
+以前|antes, antigamente
+去年|ano passado
+明年|ano que vem
+年|ano
+每|cada, todo
+早|cedo
+中午|meio-dia
+星期六|sábado
+星期天|domingo
+时候|momento
+咖啡馆|cafeteria
+饭馆|restaurante
+市场|mercado
+长城|Muralha da China
+外面|lado de fora
+山|montanha
+高铁|trem-bala
+地铁|metrô
+朋友|amigo
+老师|professor(a)
+服务员|garçom, garçonete
+女孩|moça
+他|ele
+她|ela
+他们|eles
+跟|com
+比|do que
+和|e
+但是|mas
+也|também
+都|sempre, todos
+就|já, logo
+更|mais
+最|o mais
+已经|já
+聊天|conversar
+聊|conversar
+卖|vender
+觉得|achar
+回|voltar
+起床|levantar da cama
+睡|dormir
+拍|tirar (foto)
+学|estudar
+问|perguntar
+找|procurar
+过|(já fez alguma vez)
+呢|(devolve a pergunta)
+热|quente
+冷|frio
+高|alto
+近|perto
+新|novo
+漂亮|bonito
+面|macarrão
+碗|tigela
+米饭|arroz
+茶|chá
+水果|fruta
+苹果|maçã
+电影|filme
+音乐|música
+天气|tempo (clima)
+二十|vinte
+那个|aquele
+一样|igual
+门|porta
+鞋子|sapatos
+下|próximo
+上个星期六，我坐了高铁。>上|passado, anterior
+上个星期天，我去了市场。>上|passado, anterior
+起来|para cima
+坐下|sentar-se
+进来|entrar (para cá)
+进去|entrar (para lá)
+出去|sair
+回来|voltar (para cá)
+回去|voltar (para lá)
+上去|subir
+过来|vir até aqui
+拿走|levar embora
+带来|trazer
+看见|avistar
+听懂|entender ouvindo
+找到|encontrar
+吃完|terminar de comer
+打开|ligar, abrir
+关上|fechar
+放下|pôr no chão
+穿上|calçar, vestir
+脱下|tirar (roupa, sapato)
+停|parar
+醒来|acordar
+请下来。>下来|descer
+请停下来。>下来|até ficar parado
+我想起来了。>想|lembrar, pensar
+我想起来了。>起来|(vem à mente)
+上个星期六，我坐了高铁。>坐|ir de, andar de
+下个星期六，我会坐高铁。>会|(futuro)
+下个星期六，我会坐高铁。>坐|ir de, andar de
+下个星期天，我会去市场。>会|(futuro)
+他会给我便宜五块。>会|(futuro)
+他会给我便宜五块。>给|para
+他会说得很快。>会|(futuro)
+他给我便宜了五块。>给|para
+他给我便宜五块。>给|para
+你会喜欢茶。>会|(futuro)
+你住酒店吗？>住|ficar hospedado
+你坐地铁吗？>坐|ir de, andar de
+卖水果的人会说，二十块。>会|(futuro)
+卖水果的人会说，二十块。>说|dizer
+卖水果的人说，二十块。>说|dizer
+咖啡会很热。>会|(futuro)
+天气会很冷。>会|(futuro)
+太便宜了。>了|(reforça “demais”)
+太冷了。>了|(reforça “demais”)
+太大了。>了|(reforça “demais”)
+太好了。>了|(reforça “demais”)
+太好吃了。>了|(reforça “demais”)
+太小了。>了|(reforça “demais”)
+太快了。>了|(reforça “demais”)
+太慢了。>了|(reforça “demais”)
+太新了。>了|(reforça “demais”)
+太漂亮了。>了|(reforça “demais”)
+太热了。>了|(reforça “demais”)
+太贵了。>了|(reforça “demais”)
+太辣了。>了|(reforça “demais”)
+太近了。>了|(reforça “demais”)
+太远了。>了|(reforça “demais”)
+太高了。>了|(reforça “demais”)
+她会带我去地铁站。>会|(futuro)
+我不住酒店。>住|ficar hospedado
+我不坐地铁。>坐|ir de, andar de
+我中午会到北京。>会|(futuro)
+我中午会到北京。>到|chegar
+我中午到了北京。>到|chegar
+我中午到北京。>到|chegar
+我也喜欢茶。>也|também
+我们会很早起床。>会|(futuro)
+我们会拍很多照片。>会|(futuro)
+我们会拍很多照片。>多|muito
+我们会走三个小时。>会|(futuro)
+我们会走三个小时。>走|caminhar
+我们拍了很多照片。>多|muito
+我们拍很多照片。>多|muito
+我们走三个小时。>走|caminhar
+我们走了三个小时。>走|caminhar
+我们走吧。>走|ir embora
+我会买一张票。>会|(futuro)
+我会买一杯咖啡。>会|(futuro)
+我会买三个苹果。>会|(futuro)
+我会买票。>会|(futuro)
+我会付现金。>会|(futuro)
+我会住酒店。>会|(futuro)
+我会住酒店。>住|ficar hospedado
+我会做饭。>会|(futuro)
+我会去长城。>会|(futuro)
+我会吃米饭。>会|(futuro)
+我会听音乐。>会|(futuro)
+我会喝茶。>会|(futuro)
+我会坐地铁。>会|(futuro)
+我会坐地铁。>坐|ir de, andar de
+我会学中文。>会|(futuro)
+我会帮朋友。>会|(futuro)
+我会很开心。>会|(futuro)
+我会找酒店。>会|(futuro)
+我会来中国。>会|(futuro)
+我会点一碗牛肉面。>会|(futuro)
+我会点一碗牛肉面。>点|pedir
+我会用手机。>会|(futuro)
+我会用手机付钱。>会|(futuro)
+我会用手机付钱。>用|com, usando
+我会看外面的山。>会|(futuro)
+我会看手机地图。>会|(futuro)
+我会看电影。>会|(futuro)
+我会等朋友。>会|(futuro)
+我会觉得太贵了。>了|(reforça “demais”)
+我会觉得太贵了。>会|(futuro)
+我会说中文。>会|(futuro)
+我会说，不要辣。>会|(futuro)
+我会说，不要辣。>说|dizer
+我会说，谢谢你。>会|(futuro)
+我会说，谢谢你。>说|dizer
+我会跟朋友聊天。>会|(futuro)
+我会问一个女孩，地铁站在哪里？>会|(futuro)
+我会问老师。>会|(futuro)
+我会问，这个多少钱？>会|(futuro)
+我住了酒店。>住|ficar hospedado
+我住过酒店。>住|ficar hospedado
+我住酒店。>住|ficar hospedado
+我八点会到火车站。>会|(futuro)
+我八点会到火车站。>到|chegar
+我八点到了火车站。>到|chegar
+我八点到火车站。>到|chegar
+我十点会回酒店。>会|(futuro)
+我在买票。>在|(acontecendo agora)
+我在付现金。>在|(acontecendo agora)
+我在做饭。>在|(acontecendo agora)
+我在吃米饭。>在|(acontecendo agora)
+我在听音乐。>在|(acontecendo agora)
+我在喝茶。>在|(acontecendo agora)
+我在坐地铁。>在|(acontecendo agora)
+我在坐地铁。>坐|ir de, andar de
+我在学中文。>在|(acontecendo agora)
+我在帮朋友。>在|(acontecendo agora)
+我在找酒店。>在|(acontecendo agora)
+我在用手机。>在|(acontecendo agora)
+我在看电影。>在|(acontecendo agora)
+我在等朋友。>在|(acontecendo agora)
+我在说中文。>在|(acontecendo agora)
+我在酒店等你。>在|em
+我在问老师。>在|(acontecendo agora)
+我坐了地铁。>坐|ir de, andar de
+我坐地铁。>坐|ir de, andar de
+我坐过地铁。>坐|ir de, andar de
+我没买票。>没|não (passado)
+我没付现金。>没|não (passado)
+我没住酒店。>住|ficar hospedado
+我没住酒店。>没|não (passado)
+我没做饭。>没|não (passado)
+我没去长城。>没|não (passado)
+我没吃米饭。>没|não (passado)
+我没听音乐。>没|não (passado)
+我没喝茶。>没|não (passado)
+我没坐地铁。>坐|ir de, andar de
+我没坐地铁。>没|não (passado)
+我没学中文。>没|não (passado)
+我没帮朋友。>没|não (passado)
+我没找酒店。>没|não (passado)
+我没来中国。>没|não (passado)
+我没用手机。>没|não (passado)
+我没看电影。>没|não (passado)
+我没等朋友。>没|não (passado)
+我没说中文。>没|não (passado)
+我没问老师。>没|não (passado)
+我点一碗牛肉面。>点|pedir
+我点了一碗牛肉面。>点|pedir
+我用手机付了钱。>用|com, usando
+我用手机付钱。>用|com, usando
+我觉得太贵了。>了|(reforça “demais”)
+我说，不要辣。>说|dizer
+我说，谢谢你。>说|dizer
+明天我会有票。>会|(futuro)
+明天我会迷路。>会|(futuro)
+明天早上，我会去咖啡馆。>会|(futuro)
+明天晚上，我会去饭馆。>会|(futuro)
+明年，我们会去长城。>会|(futuro)
+晚上我们会睡得很好。>会|(futuro)
+服务员会给我菜单。>会|(futuro)
+每个星期六，我坐高铁。>坐|ir de, andar de
+车上会有很多人。>会|(futuro)
+车上会有很多人。>多|muito
+车上有很多人。>多|muito
+这个跟那个一样好。>跟|com, em relação a
+面会很好吃。>会|(futuro)
+倾盆|de virar bacia
+大雨|chuva forte
+人山|montanha de gente
+人海|mar de gente
+
 # Palavras compostas das frases: do que são feitas. As que já estão em vocabulario.txt vêm de lá.
 对不起=对 encarar + 不 não + 起 conseguir
 客气=客 visita + 气 modos
@@ -408,3 +673,22 @@
 开心=开 abrir + 心 coração
 马上=马 cavalo + 上 em cima
 小美=小 pequeno + 美 bonito
+以前=以 a partir de + 前 antes
+去年=去 passado + 年 ano
+明年=明 seguinte + 年 ano
+星期六=星期 semana + 六 seis
+外面=外 fora + 面 lado
+聊天=聊 conversar + 天 dia
+起床=起 levantar + 床 cama
+天气=天 céu + 气 ar
+音乐=音 som + 乐 música
+女孩=女 mulher + 孩 criança
+起来=起 levantar + 来 vir
+觉得=觉 sentir + 得 (completa o verbo)
+二十=二 dois + 十 dez
+那个=那 aquele + 个 unidade
+一样=一 um + 样 modo
+倾盆=倾 virar + 盆 bacia
+大雨=大 grande + 雨 chuva
+人山=人 pessoa + 山 montanha
+人海=人 pessoa + 海 mar

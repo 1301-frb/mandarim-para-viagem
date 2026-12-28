@@ -6,7 +6,7 @@ import re
 import unicodedata
 from pathlib import Path
 
-from pronuncia import pronuncia, silabas
+from pronuncia import pronuncia, silabas, todas_as_silabas
 
 AQUI = Path(__file__).resolve().parent
 
@@ -32,10 +32,10 @@ def le_significados():
 
 def pecas_de(zh, py, texto):
     """'飞 voar + 机 máquina' -> [('飞', 'fēi', 'voar'), ('机', 'jī', 'máquina')]."""
-    sils, saida = silabas(py.replace(" ", ""), len(zh)), []
+    sils, saida = [s for w in py.split() for s in todas_as_silabas(w)] if " " in py else silabas(py, len(zh)), []
     for p in texto.split(" + "):
         c, sig = p.split(" ", 1)
-        saida.append((c, "".join(sils[:len(c)]), sig))
+        saida.append((c, re.sub(r"(?<=\w)(?=[A-Z])", " ", "".join(sils[:len(c)])), sig))  # Cáo Cāo
         sils = sils[len(c):]
     if "".join(c for c, *_ in saida) != zh:
         raise SystemExit(f"a divisão não bate com {zh}: {texto}")
@@ -61,7 +61,7 @@ def separa(zh, py):
     return saida
 
 
-NOMES = {"中文", "英语", "英文", "中国", "北京", "巴西人", "支付宝", "微信", "小美"}  # pinyin com maiúscula
+NOMES = {"中文", "英语", "英文", "中国", "北京", "巴西人", "支付宝", "微信", "小美", "长城"}  # pinyin com maiúscula
 GERAL, SO_NA_FRASE, FEITA_DE = le_significados()
 
 
@@ -100,6 +100,7 @@ def le(arquivo, prefixo):
     return temas
 
 
+SEM_LENTO = "pvg"  # cards, vocabulário e gramática: a página toca o normal mais devagar
 TOM = {"\u0304": 1, "\u0301": 2, "\u030c": 3, "\u0300": 4}
 
 
@@ -111,17 +112,18 @@ def nome_do_som(py):
     return "p-" + saida.replace("uv", "v")
 
 
-def le_situacoes(ja_existe):
-    """Devolve as conversas e as falas novas; 'ja_existe' vai de mandarim para o id da frase do guia."""
-    cenas, falas, passo = [], {}, None
+def nova_fala(falas, campos, voz):
+    """Guarda a fala e devolve o id, que vem do texto: mudar a ordem das listas não troca os áudios."""
+    zh, py, pt, en = campos
+    i = f"{voz}-{hashlib.sha1((zh + py).encode()).hexdigest()[:8]}"
+    falas.setdefault(i, {"id": i, "zh": zh, "py": py, "som": pronuncia(py), "pt": pt, "en": en, "nota": "",
+                         "forma": cards_de(zh, py)})
+    return i
 
-    def fala(campos, voz):
-        """O id vem do texto, então mudar a ordem das conversas não troca os áudios."""
-        zh, py, pt, en = campos
-        i = f"{voz}-{hashlib.sha1((zh + py).encode()).hexdigest()[:8]}"
-        falas.setdefault(i, {"id": i, "zh": zh, "py": py, "som": pronuncia(py), "pt": pt, "en": en, "nota": "",
-                             "forma": cards_de(zh, py)})
-        return i
+
+def le_situacoes(ja_existe, falas):
+    """Devolve as conversas; 'ja_existe' vai de mandarim para o id da frase do guia."""
+    cenas, passo = [], None
 
     for linha in (AQUI / "situacoes.txt").read_text("utf8").splitlines():
         if linha[:2] == "# " or not linha:
@@ -134,17 +136,124 @@ def le_situacoes(ja_existe):
         else:
             campos = linha[2:].split("|")
             if linha[0] == ">":
-                passo["fala"] = fala(campos, "a")
+                passo["fala"] = nova_fala(falas, campos, "a")
                 continue
             *campos, destino = campos
             if len(campos) > 1:
-                ja_existe[campos[0]] = fala(campos, "s")
+                ja_existe[campos[0]] = nova_fala(falas, campos, "s")
             passo["respostas"].append([ja_existe[campos[0]], destino, int(linha[0] == "-")])
     for c in cenas:
         alvos = {d for p in c["passos"].values() for _, d, serve in p["respostas"] if serve}
         if alvos | {"1"} != set(c["passos"]):
             raise SystemExit(f"passos soltos em {c['id']}: {alvos ^ set(c['passos'])}")
-    return cenas, list(falas.values())
+    return cenas
+
+
+def com_audio(campos, ja_existe, falas):
+    """Usa a frase que já existe ou cria uma; a tradução vai junto, porque muda com o tempo da história."""
+    zh, _, pt, en = campos
+    if zh not in ja_existe:
+        ja_existe[zh] = nova_fala(falas, campos, "g")
+    return [ja_existe[zh], pt, en]
+
+
+def le_caracteres(usados):
+    """Explica de onde vem cada caractere; quem não tem explicação confiável fica de fora."""
+    partes, letras, parte = {}, {}, ""
+    for linha in (AQUI / "caracteres.txt").read_text("utf8").splitlines():
+        if linha[:1] == "[":
+            parte = linha
+        elif not linha or linha[0] == "#":
+            continue
+        elif parte == "[partes]":
+            c, nome = linha.split("=")
+            partes[c] = nome
+        elif parte == "[som]":
+            for c, ideia, som, *py in linha.split():
+                pista = "dava a pista do som no chinês antigo" if py[-1] == "*" else "dá a pista do som"
+                letras[c] = f"{ideia} ({partes[ideia]}) dá a ideia; {som} ({''.join(py).strip('*')}) {pista}."
+        else:
+            c, texto = linha.split("|")
+            letras[c] = texto
+    return {c: t for c, t in letras.items() if c in usados}
+
+
+def le_historias(ja_existe, falas):
+    historias = []
+    for linha in (AQUI / "historias.txt").read_text("utf8").splitlines():
+        if linha[:1] == "@":
+            i, pt, en, texto = linha[1:].split("|")
+            historias.append({"id": i, "pt": pt, "en": en, "texto": texto, "tempos": [[], [], []]})
+            vez = 0
+        elif linha and linha[0] != "#":
+            historias[-1]["tempos"][vez % 3].append(com_audio(linha.split("|"), ja_existe, falas))
+            vez += 1
+    return historias
+
+
+def antes_do_4(py):
+    """不 vira bú antes de sílaba de quarto tom."""
+    tons = [TOM[c] for c in unicodedata.normalize("NFD", py) if c in TOM]
+    return "bú" if tons[0] == 4 else "bù"
+
+
+def formas_do_verbo(linha):
+    v, py, obj, opy, pt, opt, en, oen, sem = linha.split("|")
+    p, pas, ja, ger, fut, voce = pt.split(",")
+    e, epas, epart, eger = en.split(",")
+    formas = [
+        ("Presente", f"我{v}{obj}。", f"Wǒ {py} {opy}.", f"Eu {p} {opt}.", f"I {e} {oen}."),
+        ("Agora mesmo", f"我在{v}{obj}。", f"Wǒ zài {py} {opy}.", f"Estou {ger} {opt}.", f"I am {eger} {oen}."),
+        ("Passado", f"我{v}了{obj}。", f"Wǒ {py} le {opy}.", f"Eu {pas} {opt}.", f"I {epas} {oen}."),
+        ("Já fiz alguma vez", f"我{v}过{obj}。", f"Wǒ {py} guo {opy}.", f"Eu já {ja} {opt} alguma vez.",
+         f"I have {epart} {oen} before."),
+        ("Futuro", f"我会{v}{obj}。", f"Wǒ huì {py} {opy}.", f"{fut} {opt}.", f"I will {e} {oen}."),
+        ("Não", f"我不{v}{obj}。", f"Wǒ {antes_do_4(py)} {py} {opy}.", f"Eu não {p} {opt}.", f"I don't {e} {oen}."),
+        ("Não, no passado", f"我没{v}{obj}。", f"Wǒ méi {py} {opy}.", f"Eu não {pas} {opt}.",
+         f"I didn't {e} {oen}."),
+        ("Pergunta", f"你{v}{obj}吗？", f"Nǐ {py} {opy} ma?", f"Você {voce} {opt}?",
+         f"Do you {e} {oen.replace('my', 'your')}?"),
+    ]
+    return [f for f in formas if not (sem == "agora" and f[0] == "Agora mesmo")]
+
+
+def graus_do_adjetivo(linha):
+    a, py, pt, mais, omais, en, comp, sup = linha.split("|")
+    return [
+        ("Muito", f"很{a}。", f"Hěn {py}.", f"Muito {pt}.", f"Very {en}."),
+        ("Mais", f"更{a}。", f"Gèng {py}.", f"{mais.capitalize()}.", f"{comp.capitalize()}."),
+        ("O mais", f"最{a}。", f"Zuì {py}.", f"{omais.capitalize()}.", f"{sup.capitalize()}."),
+        ("Demais", f"太{a}了。", f"Tài {py} le.", f"{pt.capitalize()} demais.", f"Too {en}."),
+        ("Não", f"不{a}。", f"{antes_do_4(py).capitalize()} {py}.", f"Não é {pt}.", f"Not {en}."),
+    ]
+
+
+def le_classes(ja_existe, palavras, falas):
+    """Cada item é [tipo, ...]: 'p' palavra, 'e' exemplo, 'v' verbo ou adjetivo com suas formas."""
+    classes, a_mao = [], None
+
+    def poe(formas):
+        return [[f[0], *com_audio(f[1:], ja_existe, falas)] for f in formas]
+
+    for linha in (AQUI / "classes.txt").read_text("utf8").splitlines():
+        tipo, resto = linha[:1], linha[2:]
+        if tipo == "@":
+            i, pt, en, texto = linha[1:].split("|")
+            itens = []
+            classes.append({"id": i, "pt": pt, "en": en, "texto": texto, "itens": itens})
+        elif tipo == "=":
+            itens += [["p", palavras[p]] for p in resto.split()]
+        elif tipo == ">":
+            itens.append(["e", *com_audio(resto.split("|"), ja_existe, falas)])
+        elif tipo in ("v", "a"):
+            formas = formas_do_verbo(resto) if tipo == "v" else graus_do_adjetivo(resto)
+            itens.append(["v", palavras[resto.split("|")[0]], poe(formas)])
+        elif tipo == "f":
+            a_mao = []
+            itens.append(["v", palavras[resto], a_mao])
+        elif tipo and tipo != "#":
+            a_mao += poe([linha.split("|")])
+    return classes
 
 
 def le_mapas(palavras):
@@ -173,11 +282,16 @@ def dados():
     d = {"frases": le("frases.txt", ""), "vocab": le("vocabulario.txt", "v")}
     itens = [f for temas in d.values() for t in temas for f in t["frases"]]
     palavras = {f["zh"]: f["id"] for m in ("frases", "vocab") for t in d[m] for f in t["frases"]}
-    d["cenas"], d["falas"] = le_situacoes({f["zh"]: f["id"] for f in reversed(itens)})
+    ja_existe, falas = {f["zh"]: f["id"] for f in reversed(itens)}, {}
+    d["cenas"] = le_situacoes(ja_existe, falas)
+    d["historias"] = le_historias(ja_existe, falas)
+    d["classes"] = le_classes(ja_existe, palavras, falas)
+    d["falas"] = list(falas.values())
     d["mapas"] = le_mapas(palavras)
     d["fotos"] = {palavras[zh]: f for zh, f in json.loads((AQUI / "fotos.json").read_text("utf8")).items()}
     d["versoes"] = le_novidades()
     itens += d["falas"]
+    d["letras"] = le_caracteres({c for f in itens for c in f["zh"]})
     ja_tem = {}
     for f in itens:
         if f["id"][0] == "a":  # a voz da outra pessoa não serve para os cards
@@ -211,7 +325,7 @@ def main():
     nomes = [f["id"] for m in ("frases", "vocab") for t in d[m] for f in t["frases"]]
     nomes += [f["id"] for f in d["falas"]] + list(novos)
     sons = {f"{n}-{m}": base64.b64encode((AQUI.parent / f"audio/{n}-{m}.mp3").read_bytes()).decode()
-            for n in nomes for m in ("n" if n[0] == "p" else "nl")}  # o lento dos cards é feito na página
+            for n in nomes for m in ("n" if n[0] in SEM_LENTO else "nl")}
     fotos = {f["arquivo"]: base64.b64encode((AQUI.parent / "fotos" / f["arquivo"]).read_bytes()).decode()
              for f in d["fotos"].values()}
     html = (AQUI / "pagina.html").read_text("utf8")

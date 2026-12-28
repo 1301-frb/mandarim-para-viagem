@@ -248,3 +248,146 @@
 河马|hémǎ|hipopótamo|hippo|河 rio + 马 cavalo
 马桶|mǎtǒng|vaso sanitário|toilet|马 cavalo + 桶 balde
 马车|mǎchē|carruagem|carriage|马 cavalo + 车 veículo
+@pronomes|Pronomes|Pronouns
+我|wǒ|eu, me, mim|I, me|
+你|nǐ|você|you|
+他|tā|ele|he, him|O som é igual ao de 她 e 它. Só a escrita muda.
+她|tā|ela|she, her|Tem 女 (mulher) à esquerda.
+它|tā|ele, ela (coisa ou animal)|it|
+我们|wǒmen|nós|we, us|我 eu + 们 (plural)
+你们|nǐmen|vocês|you (plural)|你 você + 们 (plural)
+他们|tāmen|eles, elas|they, them|他 ele + 们 (plural)
+自己|zìjǐ|si mesmo|oneself|自 próprio + 己 si
+大家|dàjiā|todo mundo|everyone|大 grande + 家 família
+@contadores|Contadores|Measure words
+个|gè|unidade (o mais usado)|unit (most common)|Na dúvida, use este. 三个苹果: três maçãs. Dentro da frase soa curto, “ge”.
+位|wèi|contador educado de pessoas|for people (polite)|两位老师: dois professores.
+杯|bēi|copo, xícara de|cup of, glass of|一杯茶: uma xícara de chá.
+瓶|píng|garrafa de|bottle of|一瓶水: uma garrafa de água.
+碗|wǎn|tigela de|bowl of|一碗米饭: uma tigela de arroz.
+张|zhāng|contador de coisas planas|for flat things|一张票: um bilhete. Serve também para mesa, foto e cartão.
+辆|liàng|contador de carros e bicicletas|for vehicles|一辆出租车: um táxi.
+件|jiàn|contador de roupas|for clothes|一件衣服: uma peça de roupa.
+双|shuāng|par de|pair of|一双鞋子: um par de sapatos.
+斤|jīn|meio quilo|half a kilo|一斤水果: meio quilo de frutas. Feiras costumam dar o preço por 斤.
+块|kuài|yuan (dinheiro), pedaço|yuan, piece|十块: dez yuans. É o jeito falado de dizer o preço.
+@adverbios|Advérbios|Adverbs
+很|hěn|muito|very|
+非常|fēicháng|extremamente|extremely|非 não + 常 comum
+太|tài|demais|too|Costuma vir com 了: 太贵了, caro demais.
+也|yě|também|also|Vem antes do verbo: 我也去, eu também vou.
+都|dōu|todos, tudo|all, both|我们都去: todos nós vamos.
+还|hái|ainda|still, also|
+只|zhǐ|só, apenas|only|
+不|bù|não|not|Nega o presente e o futuro. Antes de quarto tom, soa bú.
+没|méi|não (passado)|not (past)|Nega o passado e o verbo 有.
+已经|yǐjīng|já|already|
+常常|chángcháng|muitas vezes|often|
+每天|měitiān|todo dia|every day|每 cada + 天 dia
+一起|yìqǐ|junto(s)|together|
+马上|mǎshàng|já, agora mesmo|right away|马 cavalo + 上 em cima
+可能|kěnéng|talvez|maybe|
+@preposicoes|Preposições|Prepositions
+在|zài|em|at, in|我在酒店: estou no hotel.
+从|cóng|de (origem)|from|从巴西来: vir do Brasil.
+到|dào|até|to, until|
+跟|gēn|com (pessoa)|with|跟朋友: com um amigo.
+给|gěi|para, dar|to, for, give|
+对|duì|a, em relação a|to, towards|Sozinho, 对 quer dizer “certo”.
+用|yòng|com (instrumento), usar|with, using|用手机: com o celular.
+离|lí|distante de|away from|离这里远: longe daqui.
+比|bǐ|do que (comparação)|than|O que vem antes de 比 é o que ganha a comparação.
+@perguntas|Palavras de pergunta|Question words
+什么|shénme|o que, qual|what|
+谁|shéi|quem|who|
+哪里|nǎlǐ|onde|where|哪 qual + 里 lugar
+哪个|nǎge|qual|which|哪 qual + 个 unidade
+什么时候|shénme shíhou|quando|when|什么 que + 时候 momento
+怎么|zěnme|como|how|
+为什么|wèishénme|por que|why|为 por + 什么 que
+多少|duōshao|quanto(s)|how much, how many|多 muito + 少 pouco
+几|jǐ|quantos (até dez)|how many (up to ten)|
+@conectivos|Conectivos|Connectors
+和|hé|e (entre coisas)|and|Liga nomes, não frases: 茶和咖啡, chá e café.
+但是|dànshì|mas|but|
+因为|yīnwèi|porque|because|
+所以|suǒyǐ|por isso|so, therefore|
+如果|rúguǒ|se|if|
+或者|huòzhě|ou|or|Em perguntas, use 还是.
+然后|ránhòu|depois, então|then|
+@particulas|Partículas|Particles
+的|de|de (posse)|of, 's|我的手机: meu celular.
+了|le|(já aconteceu ou mudou)|(completed or changed)|Vem depois do verbo: 我吃了, eu comi.
+过|guo|(já fez alguma vez)|(experience)|我去过: já fui alguma vez.
+吗|ma|(faz a pergunta)|(question)|Vem no fim da frase e pede sim ou não.
+呢|ne|e…?|and…?|你呢: e você?
+吧|ba|(sugestão)|(suggestion)|我们走吧: vamos?
+得|de|(como se faz)|(how it is done)|说得很快: fala rápido.
+@verbos|Mais verbos|More verbs
+说|shuō|falar, dizer|to speak, to say|
+听|tīng|ouvir|to listen|
+坐|zuò|sentar, ir de (transporte)|to sit, to ride|
+问|wèn|perguntar|to ask|
+做|zuò|fazer|to do, to make|
+学|xué|estudar, aprender|to study, to learn|
+住|zhù|morar, hospedar-se|to live, to stay|
+等|děng|esperar|to wait|
+帮|bāng|ajudar|to help|
+找|zhǎo|procurar|to look for|
+付|fù|pagar|to pay|
+是|shì|ser|to be|
+想|xiǎng|querer, ter vontade, pensar|to want, to think|
+会|huì|saber (fazer), ir (futuro)|can, will|
+能|néng|conseguir, poder|can, to be able to|
+可以|kěyǐ|poder (permissão)|may, can|
+票|piào|bilhete, passagem|ticket|
+@complementos|Verbos com complemento|Phrasal verbs
+站起来|zhàn qǐlái|levantar-se|to stand up|站 ficar de pé + 起来 para cima
+坐下|zuòxià|sentar-se|to sit down|坐 sentar + 下 para baixo
+进来|jìnlái|entrar (para cá)|to come in|进 entrar + 来 vir
+进去|jìnqù|entrar (para lá)|to go in|进 entrar + 去 ir
+出去|chūqù|sair|to go out|出 sair + 去 ir
+回来|huílái|voltar (para cá)|to come back|回 voltar + 来 vir
+回去|huíqù|voltar (para lá)|to go back|回 voltar + 去 ir
+上去|shàngqù|subir|to go up|上 subir + 去 ir
+下来|xiàlái|descer|to come down|下 descer + 来 vir
+过来|guòlái|vir até aqui|to come over|过 passar + 来 vir
+拿走|názǒu|levar embora|to take away|拿 pegar + 走 ir embora
+带来|dàilái|trazer|to bring along|带 levar + 来 vir
+看见|kànjiàn|ver, avistar|to catch sight of|看 olhar + 见 perceber
+听懂|tīngdǒng|entender o que ouviu|to make out|听 ouvir + 懂 entender
+找到|zhǎodào|encontrar|to find|找 procurar + 到 chegar
+吃完|chīwán|terminar de comer|to eat up|吃 comer + 完 acabar
+打开|dǎkāi|abrir, ligar (aparelho)|to open, to turn on|打 acionar + 开 abrir
+关上|guānshàng|fechar|to shut|关 fechar + 上 encostar
+放下|fàngxià|largar, pôr no chão|to put down|放 pôr + 下 para baixo
+穿上|chuānshàng|vestir, calçar|to put on|穿 vestir + 上 sobre
+脱下|tuōxià|tirar (roupa, sapato)|to take off|脱 tirar + 下 para baixo
+想起来|xiǎng qǐlái|lembrar-se|to remember, to call to mind|想 pensar + 起来 para cima
+停下来|tíng xiàlái|parar|to pull over, to stop|停 parar + 下来 até ficar parado
+醒来|xǐnglái|acordar|to wake up|醒 despertar + 来 vir
+@adjetivos|Mais adjetivos|More adjectives
+高|gāo|alto|tall, high|
+远|yuǎn|longe|far|
+近|jìn|perto|near|
+新|xīn|novo|new|
+旧|jiù|velho, usado|old, used|
+漂亮|piàoliang|bonito|beautiful|
+高兴|gāoxìng|contente|happy|高 alto + 兴 ânimo
+@expressoes|Expressões|Idioms
+倾盆大雨|qīngpén dàyǔ|chover canivetes|raining cats and dogs|倾 virar + 盆 bacia + 大 grande + 雨 chuva. Ao pé da letra: chuva de virar bacia.
+人山人海|rénshān rénhǎi|um mar de gente|a sea of people|人 pessoa + 山 montanha + 人 pessoa + 海 mar. Bom para a Muralha no feriado.
+马马虎虎|mǎmǎhūhū|mais ou menos|so-so|马 cavalo + 马 cavalo + 虎 tigre + 虎 tigre. Resposta comum quando perguntam se vai tudo bem.
+小菜一碟|xiǎocài yì dié|moleza, mamão com açúcar|a piece of cake|小 pequeno + 菜 prato + 一 um + 碟 pires. Ao pé da letra: um pires de petisco.
+一石二鸟|yìshí èrniǎo|matar dois coelhos com uma cajadada só|to kill two birds with one stone|一 um + 石 pedra + 二 dois + 鸟 pássaro. Ao pé da letra: uma pedra, dois pássaros.
+入乡随俗|rùxiāng suísú|em Roma, faça como os romanos|when in Rome, do as the Romans do|入 entrar + 乡 aldeia + 随 seguir + 俗 costume. Ao pé da letra: ao entrar na aldeia, siga os costumes.
+对牛弹琴|duìniú tánqín|falar com as paredes|like talking to a brick wall|对 para + 牛 boi + 弹 tocar + 琴 cítara. Ao pé da letra: tocar cítara para um boi.
+画蛇添足|huàshé tiānzú|estragar por excesso|to gild the lily|画 desenhar + 蛇 cobra + 添 acrescentar + 足 pé. Ao pé da letra: desenhar uma cobra e pôr pés nela.
+九牛一毛|jiǔniú yìmáo|uma gota no oceano|a drop in the ocean|九 nove + 牛 boi + 一 um + 毛 pelo. Ao pé da letra: um pelo de nove bois.
+一见钟情|yíjiàn zhōngqíng|amor à primeira vista|love at first sight|一 um + 见 ver + 钟 concentrar + 情 sentimento
+半途而废|bàntú érfèi|desistir no meio do caminho|to give up halfway|半 metade + 途 caminho + 而 e + 废 abandonar
+百闻不如一见|bǎiwén bùrú yíjiàn|ver para crer|seeing is believing|百 cem + 闻 ouvir + 不如 não chega a + 一 um + 见 ver. Ao pé da letra: ouvir cem vezes não vale ver uma.
+说曹操曹操就到|shuō Cáo Cāo Cáo Cāo jiù dào|falando no diabo, ele aparece|speak of the devil|说 falar + 曹操 Cao Cao + 曹操 Cao Cao + 就 logo + 到 chegar. Cao Cao foi um chefe militar da China antiga.
+吃醋|chīcù|ter ciúme|to be jealous|吃 comer + 醋 vinagre. Usa-se para ciúme no amor.
+拍马屁|pāi mǎpì|puxar o saco|to butter someone up|拍 dar tapinhas + 马 cavalo + 屁 traseiro
+炒鱿鱼|chǎo yóuyú|demitir, mandar embora|to give someone the sack|炒 fritar + 鱿鱼 lula. Também é um prato de verdade no cardápio.

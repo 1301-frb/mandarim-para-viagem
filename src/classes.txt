@@ -1,0 +1,161 @@
+# Classes de palavras. "@" abre uma classe: id|português|inglês|explicação
+# "=" lista palavras que já estão em frases.txt ou vocabulario.txt; ">" é um exemplo com áudio: mandarim|pinyin|português|inglês.
+# "v" é um verbo de ação e suas formas são montadas sozinhas: verbo|pinyin|objeto|pinyin do objeto|
+#   português: presente,passado,particípio passado,gerúndio,futuro,você|objeto|inglês: presente,passado,particípio,gerúndio|objeto|formas que não se usam
+# "f" é um verbo com formas escritas à mão, uma por linha: nome da forma|mandarim|pinyin|português|inglês
+# "a" é um adjetivo: adjetivo|pinyin|português|mais|o mais|inglês|mais em inglês|o mais em inglês
+@verbos|Verbos|Verbs|O verbo chinês nunca muda: 吃 serve para eu, você, eles, ontem e amanhã. O tempo vem de palavras pequenas em volta. Toque em um verbo para ver as formas.
+v 吃|chī|米饭|mǐfàn|como,comi,comi,comendo,Vou comer,come|arroz|eat,ate,eaten,eating|rice|
+v 喝|hē|茶|chá|bebo,bebi,bebi,bebendo,Vou beber,bebe|chá|drink,drank,drunk,drinking|tea|
+v 去|qù|长城|Chángchéng|vou,fui,fui,indo,Irei,vai|à Muralha|go,went,been,going|to the Great Wall|agora
+v 来|lái|中国|Zhōngguó|venho,vim,vim,vindo,Virei,vem|à China|come,came,been,coming|to China|agora
+v 看|kàn|电影|diànyǐng|vejo,vi,vi,vendo,Vou ver,vê|filmes|watch,watched,watched,watching|movies|
+v 买|mǎi|票|piào|compro,comprei,comprei,comprando,Vou comprar,compra|passagem|buy,bought,bought,buying|tickets|
+v 说|shuō|中文|Zhōngwén|falo,falei,falei,falando,Vou falar,fala|chinês|speak,spoke,spoken,speaking|Chinese|
+v 听|tīng|音乐|yīnyuè|ouço,ouvi,ouvi,ouvindo,Vou ouvir,ouve|música|listen to,listened to,listened to,listening to|music|
+v 坐|zuò|地铁|dìtiě|ando,andei,andei,andando,Vou andar,anda|de metrô|take,took,taken,taking|the metro|
+v 问|wèn|老师|lǎoshī|pergunto,perguntei,perguntei,perguntando,Vou perguntar,pergunta|ao professor|ask,asked,asked,asking|the teacher|
+v 做|zuò|饭|fàn|faço,fiz,fiz,fazendo,Vou fazer,faz|comida|cook,cooked,cooked,cooking|food|
+v 学|xué|中文|Zhōngwén|estudo,estudei,estudei,estudando,Vou estudar,estuda|chinês|study,studied,studied,studying|Chinese|
+v 住|zhù|酒店|jiǔdiàn|fico,fiquei,fiquei,ficando,Vou ficar,fica|em hotel|stay,stayed,stayed,staying|at a hotel|agora
+v 用|yòng|手机|shǒujī|uso,usei,usei,usando,Vou usar,usa|o celular|use,used,used,using|my phone|
+v 等|děng|朋友|péngyou|espero,esperei,esperei,esperando,Vou esperar,espera|um amigo|wait for,waited for,waited for,waiting for|a friend|
+v 帮|bāng|朋友|péngyou|ajudo,ajudei,ajudei,ajudando,Vou ajudar,ajuda|um amigo|help,helped,helped,helping|a friend|
+v 找|zhǎo|酒店|jiǔdiàn|procuro,procurei,procurei,procurando,Vou procurar,procura|um hotel|look for,looked for,looked for,looking for|a hotel|
+v 付|fù|现金|xiànjīn|pago,paguei,paguei,pagando,Vou pagar,paga|em dinheiro|pay,paid,paid,paying|cash|
+f 是
+Presente|我是巴西人。|Wǒ shì Bāxīrén.|Sou brasileiro(a).|I am Brazilian.
+Passado|我以前是老师。|Wǒ yǐqián shì lǎoshī.|Eu era professor(a).|I used to be a teacher.
+Não|我不是老师。|Wǒ bú shì lǎoshī.|Não sou professor(a).|I am not a teacher.
+Pergunta|你是老师吗？|Nǐ shì lǎoshī ma?|Você é professor(a)?|Are you a teacher?
+f 有
+Presente|我有票。|Wǒ yǒu piào.|Tenho passagem.|I have a ticket.
+Passado|昨天我有票。|Zuótiān wǒ yǒu piào.|Ontem eu tinha passagem.|Yesterday I had a ticket.
+Futuro|明天我会有票。|Míngtiān wǒ huì yǒu piào.|Amanhã terei passagem.|Tomorrow I will have a ticket.
+Não|我没有票。|Wǒ méiyǒu piào.|Não tenho passagem.|I don't have a ticket.
+Pergunta|你有票吗？|Nǐ yǒu piào ma?|Você tem passagem?|Do you have a ticket?
+f 喜欢
+Presente|我喜欢茶。|Wǒ xǐhuan chá.|Gosto de chá.|I like tea.
+Passado|我以前喜欢茶。|Wǒ yǐqián xǐhuan chá.|Antes eu gostava de chá.|I used to like tea.
+Futuro|你会喜欢茶。|Nǐ huì xǐhuan chá.|Você vai gostar de chá.|You will like tea.
+Não|我不喜欢茶。|Wǒ bù xǐhuan chá.|Não gosto de chá.|I don't like tea.
+Pergunta|你喜欢茶吗？|Nǐ xǐhuan chá ma?|Você gosta de chá?|Do you like tea?
+f 知道
+Presente|我知道。|Wǒ zhīdào.|Eu sei.|I know.
+Passado|昨天我不知道。|Zuótiān wǒ bù zhīdào.|Ontem eu não sabia.|Yesterday I didn't know.
+Mudou|现在我知道了。|Xiànzài wǒ zhīdào le.|Agora eu sei.|Now I know.
+Não|我不知道。|Wǒ bù zhīdào.|Não sei.|I don't know.
+Pergunta|你知道吗？|Nǐ zhīdào ma?|Você sabe?|Do you know?
+f 想
+Presente|我想喝茶。|Wǒ xiǎng hē chá.|Quero beber chá.|I want to drink tea.
+Passado|昨天我想喝茶。|Zuótiān wǒ xiǎng hē chá.|Ontem eu queria beber chá.|Yesterday I wanted to drink tea.
+Não|我不想喝茶。|Wǒ bù xiǎng hē chá.|Não quero beber chá.|I don't want to drink tea.
+Pergunta|你想喝茶吗？|Nǐ xiǎng hē chá ma?|Você quer beber chá?|Do you want to drink tea?
+@complementos|“Phrasal verbs”|Phrasal verbs|Como em inglês, uma palavrinha depois do verbo muda o sentido: 坐 é sentar, 坐下 é sentar-se, 找 é procurar, 找到 é encontrar. 来 indica movimento para cá e 去, para lá.
+= 站起来
+> 请站起来。|Qǐng zhàn qǐlái.|Levante-se, por favor.|Please stand up.
+= 坐下
+> 请坐下。|Qǐng zuòxià.|Sente-se, por favor.|Please sit down.
+= 进来
+> 请进来。|Qǐng jìnlái.|Entre, por favor.|Please come in.
+= 进去
+> 我们进去吧。|Wǒmen jìnqù ba.|Vamos entrar.|Let's go in.
+= 出去
+> 我想出去。|Wǒ xiǎng chūqù.|Quero sair.|I want to go out.
+= 回来
+> 我八点回来。|Wǒ bā diǎn huílái.|Volto às oito.|I'll come back at eight.
+= 回去
+> 我想回去。|Wǒ xiǎng huíqù.|Quero voltar para lá.|I want to go back.
+= 上去
+> 我们上去吧。|Wǒmen shàngqù ba.|Vamos subir.|Let's go up.
+= 下来
+> 请下来。|Qǐng xiàlái.|Desça, por favor.|Please come down.
+= 过来
+> 请过来。|Qǐng guòlái.|Venha aqui, por favor.|Please come over.
+= 拿走
+> 请拿走。|Qǐng názǒu.|Pode levar embora, por favor.|Please take it away.
+= 带来
+> 我带来了水果。|Wǒ dàilái le shuǐguǒ.|Trouxe frutas.|I brought fruit along.
+= 看见
+> 我看见了地铁站。|Wǒ kànjiàn le dìtiězhàn.|Vi a estação de metrô.|I spotted the metro station.
+= 听懂
+> 我听懂了。|Wǒ tīngdǒng le.|Entendi.|I understood.
+= 找到
+> 我找到了手机。|Wǒ zhǎodào le shǒujī.|Encontrei o celular.|I found the phone.
+= 吃完
+> 我吃完了。|Wǒ chīwán le.|Terminei de comer.|I finished eating.
+= 打开
+> 请打开空调。|Qǐng dǎkāi kōngtiáo.|Ligue o ar-condicionado, por favor.|Please turn on the air conditioner.
+= 关上
+> 请关上门。|Qǐng guānshàng mén.|Feche a porta, por favor.|Please shut the door.
+= 放下
+> 请放下行李。|Qǐng fàngxià xíngli.|Ponha a mala no chão, por favor.|Please put down the luggage.
+= 穿上
+> 请穿上鞋子。|Qǐng chuānshàng xiézi.|Calce os sapatos, por favor.|Please put on your shoes.
+= 脱下
+> 请脱下鞋子。|Qǐng tuōxià xiézi.|Tire os sapatos, por favor.|Please take off your shoes.
+= 想起来
+> 我想起来了。|Wǒ xiǎng qǐlái le.|Lembrei.|I remembered.
+= 停下来
+> 请停下来。|Qǐng tíng xiàlái.|Pare, por favor.|Please stop.
+= 醒来
+> 我七点醒来。|Wǒ qī diǎn xǐnglái.|Acordo às sete.|I wake up at seven.
+@adjetivos|Adjetivos e superlativos|Adjectives and superlatives|Para comparar, ponha uma palavra antes do adjetivo: 更 é “mais”, 最 é “o mais”. O adjetivo não muda e não precisa do verbo ser. Toque em um adjetivo para ver os graus.
+a 贵|guì|caro|mais caro|o mais caro|expensive|more expensive|the most expensive
+a 便宜|piányi|barato|mais barato|o mais barato|cheap|cheaper|the cheapest
+a 好|hǎo|bom|melhor|o melhor|good|better|the best
+a 大|dà|grande|maior|o maior|big|bigger|the biggest
+a 小|xiǎo|pequeno|menor|o menor|small|smaller|the smallest
+a 热|rè|quente|mais quente|o mais quente|hot|hotter|the hottest
+a 冷|lěng|frio|mais frio|o mais frio|cold|colder|the coldest
+a 辣|là|apimentado|mais apimentado|o mais apimentado|spicy|spicier|the spiciest
+a 快|kuài|rápido|mais rápido|o mais rápido|fast|faster|the fastest
+a 慢|màn|devagar|mais devagar|o mais devagar|slow|slower|the slowest
+a 高|gāo|alto|mais alto|o mais alto|tall|taller|the tallest
+a 远|yuǎn|longe|mais longe|o mais longe|far|farther|the farthest
+a 近|jìn|perto|mais perto|o mais perto|near|nearer|the nearest
+a 新|xīn|novo|mais novo|o mais novo|new|newer|the newest
+a 漂亮|piàoliang|bonito|mais bonito|o mais bonito|beautiful|more beautiful|the most beautiful
+a 好吃|hǎochī|gostoso|mais gostoso|o mais gostoso|tasty|tastier|the tastiest
+> 地铁比出租车便宜。|Dìtiě bǐ chūzūchē piányi.|O metrô é mais barato que o táxi.|The metro is cheaper than a taxi.
+> 高铁比火车快。|Gāotiě bǐ huǒchē kuài.|O trem-bala é mais rápido que o trem comum.|The high-speed train is faster than the regular train.
+> 今天比昨天冷。|Jīntiān bǐ zuótiān lěng.|Hoje está mais frio que ontem.|Today is colder than yesterday.
+> 这个跟那个一样好。|Zhège gēn nàge yíyàng hǎo.|Este é tão bom quanto aquele.|This one is as good as that one.
+> 哪个最便宜？|Nǎge zuì piányi?|Qual é o mais barato?|Which one is the cheapest?
+> 这是最好吃的饭馆。|Zhè shì zuì hǎochī de fànguǎn.|Este é o restaurante mais gostoso.|This is the tastiest restaurant.
+@substantivos|Substantivos|Nouns|O nome não tem masculino, feminino nem plural: 苹果 é maçã ou maçãs. Também não existe “o” nem “a”. Os outros substantivos estão na guia Vocabulário.
+= 人 朋友 老师 孩子 手机 水 茶 票 钱 苹果 酒店 地铁
+> 一个苹果。|Yí ge píngguǒ.|Uma maçã.|One apple.
+> 三个苹果。|Sān ge píngguǒ.|Três maçãs.|Three apples.
+@pronomes|Pronomes|Pronouns|Junte 们 para fazer o plural e 的 para fazer a posse: 我 é eu, 我们 é nós, 我的 é meu.
+= 我 你 他 她 它 我们 你们 他们 自己 大家
+> 这是我的手机。|Zhè shì wǒ de shǒujī.|Este é o meu celular.|This is my phone.
+> 他们是我的朋友。|Tāmen shì wǒ de péngyou.|Eles são meus amigos.|They are my friends.
+@contadores|Contadores|Measure words|Entre o número e a coisa entra sempre uma palavra de contagem, como em “duas folhas de papel”. Na dúvida, use 个.
+= 个 位 杯 瓶 碗 张 辆 件 双 斤 块
+> 两杯咖啡。|Liǎng bēi kāfēi.|Dois cafés.|Two coffees.
+> 三张票。|Sān zhāng piào.|Três passagens.|Three tickets.
+@adverbios|Advérbios|Adverbs|Vêm antes do verbo ou do adjetivo, nunca no fim da frase.
+= 很 非常 太 也 都 还 只 不 没 已经 常常 每天 一起 马上 可能
+> 我也喜欢茶。|Wǒ yě xǐhuan chá.|Eu também gosto de chá.|I like tea too.
+> 我已经吃了。|Wǒ yǐjīng chī le.|Eu já comi.|I already ate.
+@preposicoes|Preposições|Prepositions|O lugar e a companhia vêm antes do verbo: “eu no hotel espero você”.
+= 在 从 到 跟 给 对 用 离 比
+> 我在酒店等你。|Wǒ zài jiǔdiàn děng nǐ.|Espero você no hotel.|I'll wait for you at the hotel.
+> 我从巴西来。|Wǒ cóng Bāxī lái.|Venho do Brasil.|I come from Brazil.
+@perguntas|Perguntas|Question words|A palavra de pergunta fica no lugar da resposta, sem mudar a ordem: “você come o quê?”.
+= 什么 谁 哪里 哪个 什么时候 怎么 为什么 多少 几
+> 你吃什么？|Nǐ chī shénme?|O que você vai comer?|What will you eat?
+> 你什么时候来？|Nǐ shénme shíhou lái?|Quando você vem?|When are you coming?
+@conectivos|Conectivos|Connectors|Ligam palavras e frases. 因为 e 所以 costumam andar juntos: “porque… por isso…”.
+= 和 但是 因为 所以 如果 或者 然后
+> 很好，但是太贵了。|Hěn hǎo, dànshì tài guì le.|É muito bom, mas é caro demais.|It's very good, but too expensive.
+> 我要茶和水。|Wǒ yào chá hé shuǐ.|Quero chá e água.|I want tea and water.
+@particulas|Partículas|Particles|Não têm tradução direta. Mostram posse, tempo, pergunta ou tom de conversa.
+= 的 了 过 吗 呢 吧 得
+> 你呢？|Nǐ ne?|E você?|And you?
+> 我们走吧。|Wǒmen zǒu ba.|Vamos.|Let's go.
+@expressoes|Expressões|Idioms|Frases prontas que não se entendem ao pé da letra, como “it is raining cats and dogs”. Muitas têm quatro caracteres e vêm de histórias antigas.
+= 倾盆大雨 人山人海 马马虎虎 小菜一碟 一石二鸟 入乡随俗 对牛弹琴 画蛇添足 九牛一毛 一见钟情 半途而废 百闻不如一见 说曹操曹操就到 吃醋 拍马屁 炒鱿鱼
+> 今天倾盆大雨！|Jīntiān qīngpén dàyǔ!|Hoje está chovendo canivetes!|It's raining cats and dogs today!
+> 长城上人山人海。|Chángchéng shàng rénshān rénhǎi.|A Muralha está um mar de gente.|The Great Wall is a sea of people.

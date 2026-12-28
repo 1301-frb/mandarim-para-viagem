@@ -1,0 +1,116 @@
+# Histórias em três tempos. "@" abre uma história: id|título em português|inglês|resumo
+# Cada bloco tem três linhas, na ordem presente, passado e futuro: mandarim|pinyin|português|inglês
+@cafe|O café da manhã|Morning coffee|Uma pessoa toma café e conversa com um amigo.
+每天早上，我去咖啡馆。|Měitiān zǎoshang, wǒ qù kāfēiguǎn.|Toda manhã, eu vou à cafeteria.|Every morning, I go to the coffee shop.
+昨天早上，我去了咖啡馆。|Zuótiān zǎoshang, wǒ qù le kāfēiguǎn.|Ontem de manhã, eu fui à cafeteria.|Yesterday morning, I went to the coffee shop.
+明天早上，我会去咖啡馆。|Míngtiān zǎoshang, wǒ huì qù kāfēiguǎn.|Amanhã de manhã, eu irei à cafeteria.|Tomorrow morning, I will go to the coffee shop.
+我买一杯咖啡。|Wǒ mǎi yì bēi kāfēi.|Compro um café.|I buy a coffee.
+我买了一杯咖啡。|Wǒ mǎi le yì bēi kāfēi.|Comprei um café.|I bought a coffee.
+我会买一杯咖啡。|Wǒ huì mǎi yì bēi kāfēi.|Vou comprar um café.|I will buy a coffee.
+咖啡很热。|Kāfēi hěn rè.|O café está quente.|The coffee is hot.
+咖啡很热。|Kāfēi hěn rè.|O café estava quente.|The coffee was hot.
+咖啡会很热。|Kāfēi huì hěn rè.|O café vai estar quente.|The coffee will be hot.
+我跟朋友聊天。|Wǒ gēn péngyou liáotiān.|Converso com um amigo.|I chat with a friend.
+我跟朋友聊了天。|Wǒ gēn péngyou liáo le tiān.|Conversei com um amigo.|I chatted with a friend.
+我会跟朋友聊天。|Wǒ huì gēn péngyou liáotiān.|Vou conversar com um amigo.|I will chat with a friend.
+他说得很快。|Tā shuō de hěn kuài.|Ele fala rápido.|He speaks fast.
+他说得很快。|Tā shuō de hěn kuài.|Ele falava rápido.|He spoke fast.
+他会说得很快。|Tā huì shuō de hěn kuài.|Ele vai falar rápido.|He will speak fast.
+我很开心。|Wǒ hěn kāixīn.|Eu fico feliz.|I am happy.
+我很开心。|Wǒ hěn kāixīn.|Eu fiquei feliz.|I was happy.
+我会很开心。|Wǒ huì hěn kāixīn.|Eu vou ficar feliz.|I will be happy.
+@jantar|O jantar no restaurante|Dinner at the restaurant|Alguém pede macarrão com carne, sem pimenta.
+每天晚上，我去饭馆。|Měitiān wǎnshang, wǒ qù fànguǎn.|Toda noite, eu vou ao restaurante.|Every night, I go to the restaurant.
+昨天晚上，我去了饭馆。|Zuótiān wǎnshang, wǒ qù le fànguǎn.|Ontem à noite, eu fui ao restaurante.|Last night, I went to the restaurant.
+明天晚上，我会去饭馆。|Míngtiān wǎnshang, wǒ huì qù fànguǎn.|Amanhã à noite, eu irei ao restaurante.|Tomorrow night, I will go to the restaurant.
+服务员给我菜单。|Fúwùyuán gěi wǒ càidān.|O garçom me dá o cardápio.|The waiter gives me the menu.
+服务员给了我菜单。|Fúwùyuán gěi le wǒ càidān.|O garçom me deu o cardápio.|The waiter gave me the menu.
+服务员会给我菜单。|Fúwùyuán huì gěi wǒ càidān.|O garçom vai me dar o cardápio.|The waiter will give me the menu.
+我点一碗牛肉面。|Wǒ diǎn yì wǎn niúròumiàn.|Peço uma tigela de macarrão com carne.|I order a bowl of beef noodles.
+我点了一碗牛肉面。|Wǒ diǎn le yì wǎn niúròumiàn.|Pedi uma tigela de macarrão com carne.|I ordered a bowl of beef noodles.
+我会点一碗牛肉面。|Wǒ huì diǎn yì wǎn niúròumiàn.|Vou pedir uma tigela de macarrão com carne.|I will order a bowl of beef noodles.
+我说，不要辣。|Wǒ shuō, bú yào là.|Eu digo: sem pimenta.|I say: not spicy.
+我说，不要辣。|Wǒ shuō, bú yào là.|Eu disse: sem pimenta.|I said: not spicy.
+我会说，不要辣。|Wǒ huì shuō, bú yào là.|Vou dizer: sem pimenta.|I will say: not spicy.
+面很好吃。|Miàn hěn hǎochī.|O macarrão é gostoso.|The noodles are tasty.
+面很好吃。|Miàn hěn hǎochī.|O macarrão estava gostoso.|The noodles were tasty.
+面会很好吃。|Miàn huì hěn hǎochī.|O macarrão vai estar gostoso.|The noodles will be tasty.
+我用手机付钱。|Wǒ yòng shǒujī fù qián.|Pago com o celular.|I pay with my phone.
+我用手机付了钱。|Wǒ yòng shǒujī fù le qián.|Paguei com o celular.|I paid with my phone.
+我会用手机付钱。|Wǒ huì yòng shǒujī fù qián.|Vou pagar com o celular.|I will pay with my phone.
+@trem|A viagem de trem-bala|The high-speed train trip|Um passeio de sábado até Pequim.
+每个星期六，我坐高铁。|Měi ge xīngqīliù, wǒ zuò gāotiě.|Todo sábado, eu ando de trem-bala.|Every Saturday, I take the high-speed train.
+上个星期六，我坐了高铁。|Shàng ge xīngqīliù, wǒ zuò le gāotiě.|Sábado passado, eu andei de trem-bala.|Last Saturday, I took the high-speed train.
+下个星期六，我会坐高铁。|Xià ge xīngqīliù, wǒ huì zuò gāotiě.|Sábado que vem, vou andar de trem-bala.|Next Saturday, I will take the high-speed train.
+我八点到火车站。|Wǒ bā diǎn dào huǒchēzhàn.|Chego à estação às oito.|I arrive at the station at eight.
+我八点到了火车站。|Wǒ bā diǎn dào le huǒchēzhàn.|Cheguei à estação às oito.|I arrived at the station at eight.
+我八点会到火车站。|Wǒ bā diǎn huì dào huǒchēzhàn.|Vou chegar à estação às oito.|I will arrive at the station at eight.
+我买一张票。|Wǒ mǎi yì zhāng piào.|Compro uma passagem.|I buy a ticket.
+我买了一张票。|Wǒ mǎi le yì zhāng piào.|Comprei uma passagem.|I bought a ticket.
+我会买一张票。|Wǒ huì mǎi yì zhāng piào.|Vou comprar uma passagem.|I will buy a ticket.
+车上有很多人。|Chē shang yǒu hěn duō rén.|Há muita gente no trem.|There are many people on the train.
+车上有很多人。|Chē shang yǒu hěn duō rén.|Havia muita gente no trem.|There were many people on the train.
+车上会有很多人。|Chē shang huì yǒu hěn duō rén.|Vai haver muita gente no trem.|There will be many people on the train.
+我看外面的山。|Wǒ kàn wàimiàn de shān.|Olho as montanhas lá fora.|I look at the mountains outside.
+我看了外面的山。|Wǒ kàn le wàimiàn de shān.|Olhei as montanhas lá fora.|I looked at the mountains outside.
+我会看外面的山。|Wǒ huì kàn wàimiàn de shān.|Vou olhar as montanhas lá fora.|I will look at the mountains outside.
+我中午到北京。|Wǒ zhōngwǔ dào Běijīng.|Chego a Pequim ao meio-dia.|I arrive in Beijing at noon.
+我中午到了北京。|Wǒ zhōngwǔ dào le Běijīng.|Cheguei a Pequim ao meio-dia.|I arrived in Beijing at noon.
+我中午会到北京。|Wǒ zhōngwǔ huì dào Běijīng.|Vou chegar a Pequim ao meio-dia.|I will arrive in Beijing at noon.
+@mercado|Pechincha no mercado|Bargaining at the market|Comprar maçãs e conseguir um desconto.
+每个星期天，我去市场。|Měi ge xīngqītiān, wǒ qù shìchǎng.|Todo domingo, eu vou ao mercado.|Every Sunday, I go to the market.
+上个星期天，我去了市场。|Shàng ge xīngqītiān, wǒ qù le shìchǎng.|Domingo passado, eu fui ao mercado.|Last Sunday, I went to the market.
+下个星期天，我会去市场。|Xià ge xīngqītiān, wǒ huì qù shìchǎng.|Domingo que vem, eu irei ao mercado.|Next Sunday, I will go to the market.
+我问，这个多少钱？|Wǒ wèn, zhège duōshao qián?|Pergunto: quanto custa isto?|I ask: how much is this?
+我问，这个多少钱？|Wǒ wèn, zhège duōshao qián?|Perguntei: quanto custa isto?|I asked: how much is this?
+我会问，这个多少钱？|Wǒ huì wèn, zhège duōshao qián?|Vou perguntar: quanto custa isto?|I will ask: how much is this?
+卖水果的人说，二十块。|Mài shuǐguǒ de rén shuō, èrshí kuài.|O vendedor de frutas diz: vinte yuans.|The fruit seller says: twenty yuan.
+卖水果的人说，二十块。|Mài shuǐguǒ de rén shuō, èrshí kuài.|O vendedor de frutas disse: vinte yuans.|The fruit seller said: twenty yuan.
+卖水果的人会说，二十块。|Mài shuǐguǒ de rén huì shuō, èrshí kuài.|O vendedor de frutas vai dizer: vinte yuans.|The fruit seller will say: twenty yuan.
+我觉得太贵了。|Wǒ juéde tài guì le.|Acho caro demais.|I think it's too expensive.
+我觉得太贵了。|Wǒ juéde tài guì le.|Achei caro demais.|I thought it was too expensive.
+我会觉得太贵了。|Wǒ huì juéde tài guì le.|Vou achar caro demais.|I will think it's too expensive.
+他给我便宜五块。|Tā gěi wǒ piányi wǔ kuài.|Ele me dá cinco yuans de desconto.|He gives me five yuan off.
+他给我便宜了五块。|Tā gěi wǒ piányi le wǔ kuài.|Ele me deu cinco yuans de desconto.|He gave me five yuan off.
+他会给我便宜五块。|Tā huì gěi wǒ piányi wǔ kuài.|Ele vai me dar cinco yuans de desconto.|He will give me five yuan off.
+我买三个苹果。|Wǒ mǎi sān ge píngguǒ.|Compro três maçãs.|I buy three apples.
+我买了三个苹果。|Wǒ mǎi le sān ge píngguǒ.|Comprei três maçãs.|I bought three apples.
+我会买三个苹果。|Wǒ huì mǎi sān ge píngguǒ.|Vou comprar três maçãs.|I will buy three apples.
+@perdido|Perdido na cidade|Lost in the city|Uma moça ajuda a achar o metrô.
+每天我都迷路。|Měitiān wǒ dōu mílù.|Todo dia eu me perco.|Every day I get lost.
+昨天我迷路了。|Zuótiān wǒ mílù le.|Ontem eu me perdi.|Yesterday I got lost.
+明天我会迷路。|Míngtiān wǒ huì mílù.|Amanhã eu vou me perder.|Tomorrow I will get lost.
+我看手机地图。|Wǒ kàn shǒujī dìtú.|Olho o mapa no celular.|I look at the map on my phone.
+我看了手机地图。|Wǒ kàn le shǒujī dìtú.|Olhei o mapa no celular.|I looked at the map on my phone.
+我会看手机地图。|Wǒ huì kàn shǒujī dìtú.|Vou olhar o mapa no celular.|I will look at the map on my phone.
+我问一个女孩，地铁站在哪里？|Wǒ wèn yí ge nǚhái, dìtiězhàn zài nǎlǐ?|Pergunto a uma moça: onde fica o metrô?|I ask a girl: where is the metro station?
+我问了一个女孩，地铁站在哪里？|Wǒ wèn le yí ge nǚhái, dìtiězhàn zài nǎlǐ?|Perguntei a uma moça: onde fica o metrô?|I asked a girl: where is the metro station?
+我会问一个女孩，地铁站在哪里？|Wǒ huì wèn yí ge nǚhái, dìtiězhàn zài nǎlǐ?|Vou perguntar a uma moça: onde fica o metrô?|I will ask a girl: where is the metro station?
+她带我去地铁站。|Tā dài wǒ qù dìtiězhàn.|Ela me leva até a estação.|She takes me to the station.
+她带我去了地铁站。|Tā dài wǒ qù le dìtiězhàn.|Ela me levou até a estação.|She took me to the station.
+她会带我去地铁站。|Tā huì dài wǒ qù dìtiězhàn.|Ela vai me levar até a estação.|She will take me to the station.
+我说，谢谢你。|Wǒ shuō, xièxie nǐ.|Eu digo: obrigado(a).|I say: thank you.
+我说，谢谢你。|Wǒ shuō, xièxie nǐ.|Eu disse: obrigado(a).|I said: thank you.
+我会说，谢谢你。|Wǒ huì shuō, xièxie nǐ.|Vou dizer: obrigado(a).|I will say: thank you.
+我十点回酒店。|Wǒ shí diǎn huí jiǔdiàn.|Volto ao hotel às dez.|I return to the hotel at ten.
+我十点回了酒店。|Wǒ shí diǎn huí le jiǔdiàn.|Voltei ao hotel às dez.|I returned to the hotel at ten.
+我十点会回酒店。|Wǒ shí diǎn huì huí jiǔdiàn.|Vou voltar ao hotel às dez.|I will return to the hotel at ten.
+@muralha|Um dia na Muralha|A day at the Great Wall|Um grupo de amigos passeia no frio.
+每年，我们去长城。|Měi nián, wǒmen qù Chángchéng.|Todo ano, nós vamos à Muralha.|Every year, we go to the Great Wall.
+去年，我们去了长城。|Qùnián, wǒmen qù le Chángchéng.|No ano passado, nós fomos à Muralha.|Last year, we went to the Great Wall.
+明年，我们会去长城。|Míngnián, wǒmen huì qù Chángchéng.|No ano que vem, nós iremos à Muralha.|Next year, we will go to the Great Wall.
+我们很早起床。|Wǒmen hěn zǎo qǐchuáng.|Levantamos bem cedo.|We get up very early.
+我们很早就起床了。|Wǒmen hěn zǎo jiù qǐchuáng le.|Nós nos levantamos bem cedo naquele dia.|We got up very early.
+我们会很早起床。|Wǒmen huì hěn zǎo qǐchuáng.|Vamos levantar bem cedo.|We will get up very early.
+我们走三个小时。|Wǒmen zǒu sān ge xiǎoshí.|Caminhamos três horas.|We walk for three hours.
+我们走了三个小时。|Wǒmen zǒu le sān ge xiǎoshí.|Caminhamos três horas naquele dia.|We walked for three hours.
+我们会走三个小时。|Wǒmen huì zǒu sān ge xiǎoshí.|Vamos caminhar três horas.|We will walk for three hours.
+天气很冷。|Tiānqì hěn lěng.|O tempo está frio.|The weather is cold.
+天气很冷。|Tiānqì hěn lěng.|O tempo estava frio.|The weather was cold.
+天气会很冷。|Tiānqì huì hěn lěng.|O tempo vai estar frio.|The weather will be cold.
+我们拍很多照片。|Wǒmen pāi hěn duō zhàopiàn.|Tiramos muitas fotos.|We take many photos.
+我们拍了很多照片。|Wǒmen pāi le hěn duō zhàopiàn.|Tiramos muitas fotos naquele dia.|We took many photos.
+我们会拍很多照片。|Wǒmen huì pāi hěn duō zhàopiàn.|Vamos tirar muitas fotos.|We will take many photos.
+晚上我们睡得很好。|Wǎnshang wǒmen shuì de hěn hǎo.|À noite, dormimos muito bem.|At night, we sleep very well.
+晚上我们睡得很好。|Wǎnshang wǒmen shuì de hěn hǎo.|À noite, dormimos muito bem (passado).|At night, we slept very well.
+晚上我们会睡得很好。|Wǎnshang wǒmen huì shuì de hěn hǎo.|À noite, vamos dormir muito bem.|At night, we will sleep very well.
