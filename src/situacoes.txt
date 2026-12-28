@@ -1,0 +1,425 @@
+# Conversas. "@" abre uma situação: id | português | inglês | contexto
+# "#n" abre um passo. ">" é o que a outra pessoa diz; "-" é uma resposta e o passo para onde ela leva;
+# "x" é uma resposta que não serve, com o motivo. Passo sem resposta termina a conversa.
+# Falas: mandarim|pinyin|português|inglês. Quando a frase já está em frases.txt ou vocabulario.txt, basta o mandarim.
+@taxi|Chegada e táxi|Arrival and taxi|Você saiu do aeroporto e entrou na fila do táxi.
+#1
+> 你好，去哪里？|Nǐ hǎo, qù nǎlǐ?|Olá, para onde vai?|Hello, where to?
+- 去酒店。|Qù jiǔdiàn.|Para o hotel.|To the hotel.|2
+- 去火车站。|3
+x 我不吃猪肉。|Você disse que não come porco. O motorista perguntou o destino.
+#2
+> 哪个酒店？|Nǎge jiǔdiàn?|Qual hotel?|Which hotel?
+- 请带我去这里。|4
+- 这个酒店。|Zhège jiǔdiàn.|Este hotel. (mostre no celular)|This hotel.|4
+x 微辣。|Isso é “pouca pimenta”. Ele quer saber qual é o hotel.
+#3
+> 几点的火车？|Jǐ diǎn de huǒchē?|O trem é a que horas?|What time is your train?
+- 三点。|Sān diǎn.|Às três.|Three o'clock.|4
+- 我不知道。|Wǒ bù zhīdào.|Não sei.|I don't know.|4
+#4
+> 好的。有行李吗？|Hǎo de. Yǒu xíngli ma?|Certo. Tem bagagem?|Okay. Any luggage?
+- 有，一个。|Yǒu, yí ge.|Tenho, uma mala.|Yes, one.|5
+- 没有。|5
+x 我吃素。|Você disse que é vegetariano. Ele perguntou da bagagem.
+#5
+> 好，请上车。|Hǎo, qǐng shàngchē.|Certo, pode entrar.|Okay, please get in.
+- 请打表。|6
+- 要多长时间？|7
+#6
+> 好的，没问题。|Hǎo de, méi wèntí.|Está bem, sem problema.|Okay, no problem.
+- 要多长时间？|7
+- 谢谢。|8
+#7
+> 三十分钟。|Sānshí fēnzhōng.|Trinta minutos.|Thirty minutes.
+- 好的。|8
+- 请快一点。|Qǐng kuài yìdiǎn.|Mais rápido, por favor.|A bit faster, please.|8
+#8
+> 到了。五十块。|Dào le. Wǔshí kuài.|Chegamos. Cinquenta yuans.|We're here. Fifty yuan.
+- 可以用支付宝吗？|9
+- 可以付现金吗？|9
+x 你叫什么名字？|Isso pergunta o nome dele. Agora é hora de pagar.
+#9
+> 可以。慢走！|Kěyǐ. Mànzǒu!|Pode. Vá com calma!|Sure. Take care!
+@hotel|Hotel|Hotel|Você chegou à recepção com a mala.
+#1
+> 您好，有预订吗？|Nín hǎo, yǒu yùdìng ma?|Olá, tem reserva?|Hello, do you have a reservation?
+- 我有预订。|2
+- 没有预订。|Méiyǒu yùdìng.|Não tenho reserva.|No reservation.|3
+x 不要辣。|Isso é “sem pimenta”. A recepção perguntou da reserva.
+#2
+> 请出示护照。|Qǐng chūshì hùzhào.|Mostre o passaporte, por favor.|Please show your passport.
+- 这是我的护照。|4
+- 请等一下。|5
+x 我迷路了。|Você disse que está perdido. Ela pediu o passaporte.
+#3
+> 您住几天？|Nín zhù jǐ tiān?|Vai ficar quantos dias?|How many days will you stay?
+- 三天。|Sān tiān.|Três dias.|Three days.|2
+- 一个星期。|Yí ge xīngqī.|Uma semana.|One week.|2
+#4
+> 谢谢。这是您的房卡，八楼。|Xièxie. Zhè shì nín de fángkǎ, bā lóu.|Obrigada. Este é o cartão do quarto, oitavo andar.|Thank you. Here is your room card, eighth floor.
+- 有无线网吗？|6
+- 几点吃早饭？|7
+#5
+> 没关系，不着急。|Méi guānxi, bù zháojí.|Tudo bem, sem pressa.|It's okay, no hurry.
+- 这是我的护照。|4
+x 买单。|Isso pede a conta. Ela ainda espera o passaporte.
+#6
+> 有，密码在房卡上。|Yǒu, mìmǎ zài fángkǎ shang.|Tem, a senha está no cartão.|Yes, the password is on the card.
+- 几点吃早饭？|7
+- 好的，谢谢。|Hǎo de, xièxie.|Está bem, obrigado(a).|Okay, thank you.|8
+#7
+> 早上七点到十点。|Zǎoshang qī diǎn dào shí diǎn.|Das sete às dez da manhã.|From seven to ten in the morning.
+- 好的，谢谢。|8
+- 电梯在哪里？|Diàntī zài nǎlǐ?|Onde fica o elevador?|Where is the elevator?|9
+#8
+> 祝您愉快！|Zhù nín yúkuài!|Tenha uma ótima estadia!|Enjoy your stay!
+#9
+> 在那边。|Zài nàbiān.|Fica ali.|Over there.
+- 谢谢。|8
+x 两位。|Isso é “duas pessoas”. Basta agradecer.
+@restaurante|Restaurante|Restaurant|Você entra em um restaurante na hora do jantar.
+#1
+> 欢迎光临！几位？|Huānyíng guānglín! Jǐ wèi?|Bem-vindo! Quantas pessoas?|Welcome! How many people?
+- 一位。|Yí wèi.|Uma pessoa.|One person.|2
+- 两位。|2
+x 我要退房。|Isso é para sair do hotel. O garçom perguntou quantas pessoas.
+#2
+> 请坐。喝什么？|Qǐng zuò. Hē shénme?|Sente-se. O que vai beber?|Please sit. What would you like to drink?
+- 请给我一瓶水。|3
+- 一瓶啤酒。|4
+x 三天。|Isso é “três dias”. Ele perguntou a bebida.
+#3
+> 要冰的吗？|Yào bīng de ma?|Quer gelada?|Do you want it cold?
+- 要冰的。|4
+- 不要冰的。|Bú yào bīng de.|Não quero gelada.|Not cold.|4
+#4
+> 好的。吃什么？|Hǎo de. Chī shénme?|Certo. O que vai comer?|Okay. What would you like to eat?
+- 有英文菜单吗？|5
+- 有什么推荐的？|6
+x 请在这里停车。|Isso é para o táxi parar. Ele quer anotar o pedido.
+#5
+> 没有，有照片。|Méiyǒu, yǒu zhàopiàn.|Não tem, mas tem fotos.|No, but there are photos.
+- 我要这个。|7
+- 有什么推荐的？|6
+#6
+> 牛肉面很好吃。|Niúròumiàn hěn hǎochī.|O macarrão com carne é muito bom.|The beef noodles are delicious.
+- 我要这个。|7
+- 我吃素。|8
+#7
+> 要辣吗？|Yào là ma?|Quer com pimenta?|Do you want it spicy?
+- 不要辣。|9
+- 微辣。|9
+x 一位。|Isso é “uma pessoa”. Ele perguntou da pimenta.
+#8
+> 豆腐可以吗？|Dòufu kěyǐ ma?|Pode ser tofu?|Is tofu okay?
+- 可以，谢谢。|Kěyǐ, xièxie.|Pode, obrigado(a).|Yes, thank you.|7
+- 好的。|7
+#9
+> 菜来了。好吃吗？|Cài lái le. Hǎochī ma?|A comida chegou. Está gostosa?|Here's your food. Is it good?
+- 很好吃！|10
+- 太辣了。|Tài là le.|Está ardido demais.|It's too spicy.|10
+#10
+> 还要别的吗？|Hái yào biéde ma?|Quer mais alguma coisa?|Anything else?
+- 买单。|11
+- 不要，谢谢。|11
+#11
+> 一共六十八块。|Yígòng liùshíbā kuài.|Sessenta e oito yuans ao todo.|Sixty-eight yuan in total.
+- 可以用微信支付吗？|12
+- 可以用支付宝吗？|12
+#12
+> 可以，请扫码。|Kěyǐ, qǐng sǎomǎ.|Pode, escaneie o código.|Yes, please scan the code.
+@loja|Loja|Shop|Você entra em uma loja de roupas.
+#1
+> 你好，想买什么？|Nǐ hǎo, xiǎng mǎi shénme?|Olá, o que quer comprar?|Hello, what would you like to buy?
+- 我只是看看。|2
+- 我想买衣服。|Wǒ xiǎng mǎi yīfu.|Quero comprar roupa.|I'd like to buy clothes.|3
+x 我头疼。|Você disse que está com dor de cabeça. Isso serve na farmácia.
+#2
+> 好的，随便看。|Hǎo de, suíbiàn kàn.|Está bem, fique à vontade.|Okay, feel free to look around.
+- 多少钱？|4
+- 可以试试吗？|5
+#3
+> 这个怎么样？|Zhège zěnmeyàng?|Que tal este?|How about this one?
+- 可以试试吗？|5
+- 有红色的吗？|Yǒu hóngsè de ma?|Tem vermelho?|Do you have it in red?|6
+#4
+> 两百块。|Liǎngbǎi kuài.|Duzentos yuans.|Two hundred yuan.
+- 太贵了。|8
+- 可以便宜一点吗？|8
+- 我要这个。|9
+#5
+> 可以。大小怎么样？|Kěyǐ. Dàxiǎo zěnmeyàng?|Pode. E o tamanho?|Sure. How's the size?
+- 有大一点的吗？|7
+- 有小一点的吗？|7
+- 很好。多少钱？|Hěn hǎo. Duōshao qián?|Muito bom. Quanto custa?|Very good. How much is it?|4
+#6
+> 有，给你。|Yǒu, gěi nǐ.|Tem, aqui está.|Yes, here you are.
+- 可以试试吗？|5
+- 多少钱？|4
+#7
+> 有。这个合适。|Yǒu. Zhège héshì.|Tem. Este serve bem.|Yes. This one fits.
+- 多少钱？|4
+x 我要下车。|Isso é para descer do ônibus. Pergunte o preço.
+#8
+> 好吧，一百五。|Hǎo ba, yìbǎi wǔ.|Tudo bem, cento e cinquenta.|All right, one hundred and fifty.
+- 我要这个。|9
+- 不要，谢谢。|10
+#9
+> 要袋子吗？|Yào dàizi ma?|Quer sacola?|Do you need a bag?
+- 要，谢谢。|Yào, xièxie.|Quero, obrigado(a).|Yes, please.|11
+- 不要，谢谢。|11
+#10
+> 没关系，再见。|Méi guānxi, zàijiàn.|Não tem problema, tchau.|That's fine, goodbye.
+#11
+> 谢谢，再见！|Xièxie, zàijiàn!|Obrigada, tchau!|Thank you, goodbye!
+@metro|Metrô|Metro|Você está no balcão de informações do metrô.
+#1
+> 你好，要帮忙吗？|Nǐ hǎo, yào bāngmáng ma?|Olá, precisa de ajuda?|Hello, do you need help?
+- 我要买一张票。|2
+- 我迷路了。|3
+x 很好吃！|Você disse que está delicioso. Diga do que precisa.
+#2
+> 去哪一站？|Qù nǎ yí zhàn?|Para qual estação?|To which station?
+- 去机场。|4
+- 去火车站。|5
+x 三点。|Isso é um horário. Ela perguntou a estação.
+#3
+> 你去哪里？|Nǐ qù nǎlǐ?|Para onde você vai?|Where are you going?
+- 去机场。|4
+- 去火车站。|5
+#4
+> 坐二号线。|Zuò èr hào xiàn.|Pegue a linha dois.|Take line two.
+- 要换车吗？|Yào huànchē ma?|Preciso trocar de trem?|Do I need to change trains?|6
+- 请再说一遍。|7
+#5
+> 坐一号线。|Zuò yī hào xiàn.|Pegue a linha um.|Take line one.
+- 要换车吗？|6
+- 请再说一遍。|7
+#6
+> 不用换车。|Bú yòng huànchē.|Não precisa trocar.|No need to change.
+- 几站？|Jǐ zhàn?|Quantas estações?|How many stops?|9
+- 多少钱？|10
+#7
+> 没关系，请看地图。|Méi guānxi, qǐng kàn dìtú.|Tudo bem, olhe o mapa.|That's okay, look at the map.
+- 要换车吗？|6
+- 谢谢。|8
+#8
+> 不客气，慢走！|Bú kèqi, mànzǒu!|De nada, vá com calma!|You're welcome, take care!
+#9
+> 五站。|Wǔ zhàn.|Cinco estações.|Five stops.
+- 多少钱？|10
+x 我发烧了。|Você disse que está com febre. Falta perguntar o preço.
+#10
+> 四块。请扫码。|Sì kuài. Qǐng sǎomǎ.|Quatro yuans. Escaneie o código.|Four yuan. Please scan the code.
+- 好的。|8
+- 可以刷卡吗？|11
+#11
+> 可以，没问题。|Kěyǐ, méi wèntí.|Pode, sem problema.|Sure, no problem.
+- 谢谢。|8
+x 不要辣。|Isso é “sem pimenta”. Basta agradecer.
+@direcao|Pedir direção|Asking for directions|Você para alguém na rua.
+#1
+> 你好！有事吗？|Nǐ hǎo! Yǒu shì ma?|Olá! Precisa de algo?|Hi! Do you need something?
+- 洗手间在哪里？|2
+- 地铁站在哪里？|3
+x 干杯！|Isso é um brinde. Diga o que você procura.
+#2
+> 一直走，在左边。|Yìzhí zǒu, zài zuǒbian.|Siga em frente, fica à esquerda.|Go straight, it's on the left.
+- 离这里远吗？|4
+- 请慢一点说。|5
+#3
+> 前面右转。|Qiánmiàn yòu zhuǎn.|Ali na frente, vire à direita.|Turn right up ahead.
+- 离这里远吗？|4
+- 请再说一遍。|6
+#4
+> 不远，走路五分钟。|Bù yuǎn, zǒulù wǔ fēnzhōng.|Não é longe, cinco minutos a pé.|Not far, a five-minute walk.
+- 谢谢。|7
+- 可以帮我看地图吗？|Kěyǐ bāng wǒ kàn dìtú ma?|Pode me ajudar com o mapa?|Can you help me with the map?|8
+#5
+> 一直走。左边。|Yìzhí zǒu. Zuǒbian.|Siga em frente. Esquerda.|Straight ahead. Left.
+- 离这里远吗？|4
+- 谢谢。|7
+#6
+> 前面，右边。|Qiánmiàn, yòubian.|Ali na frente, à direita.|Up ahead, on the right.
+- 离这里远吗？|4
+- 谢谢。|7
+#7
+> 不客气，再见。|Bú kèqi, zàijiàn.|De nada, tchau.|You're welcome, goodbye.
+#8
+> 可以，我们在这里。|Kěyǐ, wǒmen zài zhèlǐ.|Claro, estamos aqui.|Sure, we are here.
+- 谢谢。|7
+x 一瓶啤酒。|Você pediu uma cerveja. Basta agradecer.
+@farmacia|Farmácia|Pharmacy|Você não está bem e entrou na farmácia.
+#1
+> 你好，哪里不舒服？|Nǐ hǎo, nǎlǐ bù shūfu?|Olá, o que está sentindo?|Hello, what's bothering you?
+- 我头疼。|2
+- 我肚子疼。|2
+- 我发烧了。|3
+x 我要退房。|Isso é para sair do hotel. Diga o que você sente.
+#2
+> 几天了？|Jǐ tiān le?|Há quantos dias?|For how many days?
+- 一天。|Yì tiān.|Um dia.|One day.|4
+- 两天。|Liǎng tiān.|Dois dias.|Two days.|4
+x 三点。|Isso é um horário, “três horas”. Ela perguntou há quantos dias.
+#3
+> 多少度？|Duōshao dù?|Quantos graus?|What temperature?
+- 三十八度。|Sānshíbā dù.|Trinta e oito graus.|Thirty-eight degrees.|2
+- 我不知道。|2
+#4
+> 对什么过敏吗？|Duì shénme guòmǐn ma?|Tem alergia a alguma coisa?|Are you allergic to anything?
+- 没有。|5
+- 我对花生过敏。|5
+#5
+> 吃这个药。|Chī zhège yào.|Tome este remédio.|Take this medicine.
+- 一天几次？|Yì tiān jǐ cì?|Quantas vezes por dia?|How many times a day?|6
+- 请写下来。|7
+#6
+> 一天三次，饭后吃。|Yì tiān sān cì, fàn hòu chī.|Três vezes por dia, depois de comer.|Three times a day, after meals.
+- 请写下来。|7
+- 多少钱？|8
+#7
+> 好的，写好了。|Hǎo de, xiě hǎo le.|Pronto, está escrito.|Okay, it's written down.
+- 多少钱？|8
+- 谢谢。|9
+#8
+> 三十块。|Sānshí kuài.|Trinta yuans.|Thirty yuan.
+- 可以付现金吗？|9
+- 可以用支付宝吗？|9
+#9
+> 好的。多喝水，多休息。|Hǎo de. Duō hē shuǐ, duō xiūxi.|Está bem. Beba bastante água e descanse.|Okay. Drink plenty of water and rest.
+@celular|Celular e chip|Phone and SIM card|Você precisa de internet no celular.
+#1
+> 你好，需要什么？|Nǐ hǎo, xūyào shénme?|Olá, do que precisa?|Hello, what do you need?
+- 我想买电话卡。|2
+- 有充电宝吗？|3
+x 请叫救护车。|Você pediu uma ambulância. Diga do que precisa na loja.
+#2
+> 用几天？|Yòng jǐ tiān?|Vai usar por quantos dias?|For how many days?
+- 二十八天。|Èrshíbā tiān.|Vinte e oito dias.|Twenty-eight days.|4
+- 一个月。|Yí ge yuè.|Um mês.|One month.|4
+x 微辣。|Isso é “pouca pimenta”. Ele perguntou quantos dias.
+#3
+> 有，一小时三块。|Yǒu, yì xiǎoshí sān kuài.|Tem, três yuans por hora.|Yes, three yuan an hour.
+- 好的。|11
+- 我想买电话卡。|2
+#4
+> 要多少流量？|Yào duōshao liúliàng?|Quanto de internet você quer?|How much data do you want?
+- 多一点。|Duō yìdiǎn.|Um pouco mais.|A bit more.|5
+- 有什么推荐的？|5
+#5
+> 这个好，一百块。|Zhège hǎo, yìbǎi kuài.|Este é bom, cem yuans.|This one is good, one hundred yuan.
+- 我要这个。|6
+- 可以便宜一点吗？|7
+#6
+> 请出示护照。|Qǐng chūshì hùzhào.|Mostre o passaporte, por favor.|Please show your passport.
+- 这是我的护照。|8
+x 两位。|Isso é “duas pessoas”. Ele pediu o passaporte.
+#7
+> 不行，不好意思。|Bù xíng, bù hǎoyìsi.|Não dá, desculpe.|No, sorry.
+- 我要这个。|6
+- 不要，谢谢。|9
+#8
+> 好了，可以上网了。|Hǎo le, kěyǐ shàngwǎng le.|Pronto, já tem internet.|Done, you can go online now.
+- 谢谢。|9
+- 密码是多少？|10
+#9
+> 不客气，再见。|Bú kèqi, zàijiàn.|De nada, tchau.|You're welcome, goodbye.
+#10
+> 没有密码。|Méiyǒu mìmǎ.|Não tem senha.|There's no password.
+- 谢谢。|9
+x 去机场。|Isso é para o táxi. Basta agradecer.
+#11
+> 请扫码。|Qǐng sǎomǎ.|Escaneie o código.|Please scan the code.
+- 好的，谢谢。|9
+- 我想买电话卡。|2
+@amizade|Fazer amizade|Making friends|Alguém puxa conversa com você no trem.
+#1
+> 你好！你是哪国人？|Nǐ hǎo! Nǐ shì nǎ guó rén?|Oi! De que país você é?|Hi! What country are you from?
+- 我是巴西人。|3
+- 请再说一遍。|2
+x 两位。|Isso é “duas pessoas”. A pergunta foi o seu país.
+#2
+> 你从哪里来？|Nǐ cóng nǎlǐ lái?|De onde você vem?|Where do you come from?
+- 我是巴西人。|3
+- 巴西|3
+#3
+> 巴西！你叫什么名字？|Bāxī! Nǐ jiào shénme míngzi?|Brasil! Qual é o seu nome?|Brazil! What's your name?
+- 我叫……|4
+x 多少钱？|Você perguntou o preço. A pergunta foi o seu nome.
+#4
+> 我叫小美。很高兴认识你。|Wǒ jiào Xiǎoměi. Hěn gāoxìng rènshi nǐ.|Eu me chamo Xiaomei. Prazer em conhecer você.|I'm Xiaomei. Nice to meet you.
+- 很高兴认识你。|6
+- 你好吗？|5
+#5
+> 我很好，谢谢。你来中国做什么？|Wǒ hěn hǎo, xièxie. Nǐ lái Zhōngguó zuò shénme?|Estou bem, obrigada. O que veio fazer na China?|I'm fine, thanks. What brings you to China?
+- 我来旅游。|7
+- 我来工作。|Wǒ lái gōngzuò.|Vim a trabalho.|I'm here for work.|7
+#6
+> 你来中国做什么？|Nǐ lái Zhōngguó zuò shénme?|O que veio fazer na China?|What brings you to China?
+- 我来旅游。|7
+- 我来工作。|7
+x 要冰的。|Isso é “quero gelada”. Diga por que você veio.
+#7
+> 你喜欢中国吗？|Nǐ xǐhuan Zhōngguó ma?|Você gosta da China?|Do you like China?
+- 我喜欢中国。|8
+- 很喜欢！|Hěn xǐhuan!|Gosto muito!|I like it a lot!|8
+#8
+> 太好了！要拍照吗？|Tài hǎo le! Yào pāizhào ma?|Que bom! Quer tirar foto?|Great! Want to take a photo?
+- 可以帮我拍照吗？|9
+- 可以加你微信吗？|10
+#9
+> 可以！一，二，三！|Kěyǐ! Yī, èr, sān!|Claro! Um, dois, três!|Sure! One, two, three!
+- 谢谢。|11
+- 可以加你微信吗？|10
+#10
+> 可以，请扫码。|Kěyǐ, qǐng sǎomǎ.|Pode, escaneie o código.|Sure, scan the code.
+- 好的，谢谢。|11
+x 我要退房。|Isso é para sair do hotel. Aceite e agradeça.
+#11
+> 再见，玩得开心！|Zàijiàn, wán de kāixīn!|Tchau, divirta-se!|Goodbye, have fun!
+@emergencia|Emergência|Emergency|Algo deu errado e uma pessoa se aproxima para ajudar.
+#1
+> 你怎么了？|Nǐ zěnme le?|O que aconteceu?|What's wrong?
+- 我不舒服。|2
+- 我的护照丢了。|3
+- 我的手机丢了。|3
+x 干杯！|Isso é um brinde. Diga o que aconteceu.
+#2
+> 要去医院吗？|Yào qù yīyuàn ma?|Quer ir ao hospital?|Do you want to go to the hospital?
+- 请叫救护车。|4
+- 请带我去医院。|Qǐng dài wǒ qù yīyuàn.|Leve-me ao hospital, por favor.|Please take me to the hospital.|5
+x 太贵了。|Você disse que está caro. Responda se quer ir ao hospital.
+#3
+> 在哪里丢的？|Zài nǎlǐ diū de?|Onde você perdeu?|Where did you lose it?
+- 在地铁站。|Zài dìtiězhàn.|Na estação de metrô.|At the metro station.|8
+- 我不知道。|8
+x 一位。|Isso é “uma pessoa”. A pergunta foi o lugar.
+#4
+> 好，救护车马上来。|Hǎo, jiùhùchē mǎshàng lái.|Certo, a ambulância já vem.|Okay, the ambulance is coming right away.
+- 请帮帮我。|6
+- 谢谢。|6
+#5
+> 好，我叫出租车。|Hǎo, wǒ jiào chūzūchē.|Certo, vou chamar um táxi.|Okay, I'll call a taxi.
+- 谢谢。|6
+- 离这里远吗？|7
+#6
+> 别担心，我帮你。|Bié dānxīn, wǒ bāng nǐ.|Não se preocupe, eu ajudo você.|Don't worry, I'll help you.
+#7
+> 不远，十分钟。|Bù yuǎn, shí fēnzhōng.|Não é longe, dez minutos.|Not far, ten minutes.
+- 谢谢。|6
+x 我只是看看。|Isso é “só estou olhando”, para lojas. Basta agradecer.
+#8
+> 要报警吗？|Yào bàojǐng ma?|Quer chamar a polícia?|Do you want to call the police?
+- 请报警。|9
+- 请帮帮我。|9
+#9
+> 警察来了。你叫什么名字？|Jǐngchá lái le. Nǐ jiào shénme míngzi?|A polícia chegou. Qual é o seu nome?|The police are here. What's your name?
+- 我叫……|10
+- 你会说英语吗？|11
+#10
+> 别担心，我们帮你。|Bié dānxīn, wǒmen bāng nǐ.|Não se preocupe, vamos ajudar você.|Don't worry, we'll help you.
+#11
+> 会一点。|Huì yìdiǎn.|Falo um pouco.|A little.
+- 我叫……|10
+- 请慢一点说。|10

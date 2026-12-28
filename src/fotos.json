@@ -1,0 +1,345 @@
+{
+ "火车": {
+  "arquivo": "b36d49859827948b.webp",
+  "autor": "nhayashida",
+  "titulo": "DSC00006",
+  "origem": "https://www.flickr.com/photos/nhayashida/287882883",
+  "licenca": "CC BY 2.0"
+ },
+ "汽车": {
+  "arquivo": "96f4ba862a6158a1.webp",
+  "autor": "Dimitar Chilov",
+  "titulo": "Opel Cascada",
+  "origem": "https://www.flickr.com/photos/123798245@N06/18896795179",
+  "licenca": "CC BY 2.0"
+ },
+ "出租车": {
+  "arquivo": "904afafe49ad954c.webp",
+  "autor": "Krystal T",
+  "titulo": "DSC_0216",
+  "origem": "https://www.flickr.com/photos/krystalt/7994994877",
+  "licenca": "CC BY 2.0"
+ },
+ "公交车": {
+  "arquivo": "d54601527bb3c2c4.webp",
+  "autor": "Terry Whalebone",
+  "titulo": "Designline Olymbus in Newcastle",
+  "origem": "https://www.flickr.com/photos/terry_wha/2401188531",
+  "licenca": "CC BY 2.0"
+ },
+ "自行车": {
+  "arquivo": "d88472febc8e49ce.webp",
+  "autor": "Moritz Barcelona",
+  "titulo": "Brompton by Moritz",
+  "origem": "https://www.flickr.com/photos/moritzbarcelona/9501606008",
+  "licenca": "CC BY 2.0"
+ },
+ "车站": {
+  "arquivo": "c993ceaaa7da397e.webp",
+  "autor": "Rob Faulkner",
+  "titulo": "Maglev!",
+  "origem": "https://www.flickr.com/photos/robef/12224995366",
+  "licenca": "CC BY 2.0"
+ },
+ "飞机": {
+  "arquivo": "bf100b30b3c44636.webp",
+  "autor": "Smabs Sputzer",
+  "titulo": "Coming Into Land",
+  "origem": "https://www.flickr.com/photos/10413717@N08/20829736743",
+  "licenca": "CC BY 2.0"
+ },
+ "机场": {
+  "arquivo": "b60d9b7c3b8e7f5c.webp",
+  "autor": "George Parrilla",
+  "titulo": "Iloilo Airport",
+  "origem": "https://www.flickr.com/photos/georgeparrilla/2884802030",
+  "licenca": "CC BY 2.0"
+ },
+ "手机": {
+  "arquivo": "821ef4fb4ecc71cf.webp",
+  "autor": "Enrique Dans",
+  "titulo": "BlackBerry Z10",
+  "origem": "https://www.flickr.com/photos/edans/8430496082",
+  "licenca": "CC BY 2.0"
+ },
+ "照相机": {
+  "arquivo": "4ef6c5ee6a8d6864.webp",
+  "autor": "terrencechin",
+  "titulo": "Nikon AF-S DX 17-55mm f/2.8G IF-ED",
+  "origem": "https://www.flickr.com/photos/terrencechin/3266032446",
+  "licenca": "CC BY 2.0"
+ },
+ "耳机": {
+  "arquivo": "f69353547a79cac3.webp",
+  "autor": "Aidan",
+  "titulo": "Samsung Bluetooth Stereo headset",
+  "origem": "https://www.flickr.com/photos/aidanwojtas/3827932797",
+  "licenca": "CC BY 2.0"
+ },
+ "洗衣机": {
+  "arquivo": "32ad9a324aeedcef.webp",
+  "autor": "andreas_fischler",
+  "titulo": "Waschmaschine mit Lochkarten-Steuerung",
+  "origem": "https://www.flickr.com/photos/fischler/1559345847",
+  "licenca": "CC BY 2.0"
+ },
+ "司机": {
+  "arquivo": "5f1710f208e121bf.webp",
+  "autor": "Harry Heng",
+  "titulo": "03022007362",
+  "origem": "https://www.flickr.com/photos/harry525/411484269",
+  "licenca": "CC BY 2.0"
+ },
+ "矿泉水": {
+  "arquivo": "6f14ec453234b66f.webp",
+  "autor": "PUMP AID",
+  "titulo": "Plastic bottle",
+  "origem": "https://www.flickr.com/photos/worldwaterday/8534578744",
+  "licenca": "CC BY 2.0"
+ },
+ "热水": {
+  "arquivo": "06f62b0d01414fb5.webp",
+  "autor": "Perry Goh",
+  "titulo": "4.boil water",
+  "origem": "https://www.flickr.com/photos/perrygoh/11186838955",
+  "licenca": "CC BY 2.0"
+ },
+ "冰水": {
+  "arquivo": "7f212e5a4d381dcd.webp",
+  "autor": "Maxime MARAIS",
+  "titulo": "Verre d'eau gazeuse",
+  "origem": "https://www.flickr.com/photos/maxlemans/3492604798",
+  "licenca": "CC BY 2.0"
+ },
+ "水果": {
+  "arquivo": "0415b6a36f3381ed.webp",
+  "autor": "Matteo X",
+  "titulo": "Viktuellenmarkt - Munich",
+  "origem": "https://www.flickr.com/photos/49873808@N00/2095768709",
+  "licenca": "CC BY 2.0"
+ },
+ "水饺": {
+  "arquivo": "a0c3d4f28a35d6f0.webp",
+  "autor": "Saad Faruque",
+  "titulo": "Momo",
+  "origem": "https://www.flickr.com/photos/cblue98/6908289313",
+  "licenca": "CC BY 2.0"
+ },
+ "水杯": {
+  "arquivo": "a3ae2825b0799f10.webp",
+  "autor": "Katie Lips",
+  "titulo": "Vodka",
+  "origem": "https://www.flickr.com/photos/katielips/3367534869",
+  "licenca": "CC BY 2.0"
+ },
+ "商店": {
+  "arquivo": "687839f08e2eaac7.webp",
+  "autor": "CBE Ventoux",
+  "titulo": "centre-ville (CARPENTRAS;FR84)",
+  "origem": "https://www.flickr.com/photos/cbeventoux/16890798026",
+  "licenca": "CC BY 2.0"
+ },
+ "饭店": {
+  "arquivo": "7d10f6937af900ab.webp",
+  "autor": "See-ming Lee",
+  "titulo": "The 雪影叉燒飽 @ 點一龍 = Best in #HK—better than #LungKingHeen + #TimHoWan. Highly recommended! #smlrec #hongkong #cn #food #smllove #cantonese #dimsum #restaurants",
+  "origem": "https://www.flickr.com/photos/seeminglee/8181566634",
+  "licenca": "CC BY 2.0"
+ },
+ "酒店": {
+  "arquivo": "81fbd892908aa293.webp",
+  "autor": "John O&#x27;Nolan",
+  "titulo": "BlogTripF1 Day 3",
+  "origem": "https://www.flickr.com/photos/johnonolan/4735712457",
+  "licenca": "CC BY 2.0"
+ },
+ "书店": {
+  "arquivo": "bb10f3e84b54bfc7.webp",
+  "autor": "Olga Berrios",
+  "titulo": "Librería Desnivel de Madrid",
+  "origem": "https://www.flickr.com/photos/ofernandezberrios/7899374124",
+  "licenca": "CC BY 2.0"
+ },
+ "花店": {
+  "arquivo": "cc0c7df620b92eff.webp",
+  "autor": "satanoid",
+  "titulo": "DSC03681",
+  "origem": "https://www.flickr.com/photos/satanoid/130618338",
+  "licenca": "CC BY 2.0"
+ },
+ "药店": {
+  "arquivo": "cde903c976f2975f.webp",
+  "autor": "Prefeitura Municipal Itanhaém",
+  "titulo": "Medicamentos gratuitos nas unidades de saúde",
+  "origem": "https://www.flickr.com/photos/governomunicipaldeitanhaem/8076689260",
+  "licenca": "CC BY 2.0"
+ },
+ "便利店": {
+  "arquivo": "93cc30e919f2ed47.webp",
+  "autor": "Eric Bréchemier",
+  "titulo": "Tokyo Shop",
+  "origem": "https://www.flickr.com/photos/eric_brechemier/3108754140",
+  "licenca": "CC BY 2.0"
+ },
+ "电话": {
+  "arquivo": "66840604618b8b56.webp",
+  "autor": "Manuel Iglesias",
+  "titulo": "Avaya phone",
+  "origem": "https://www.flickr.com/photos/michperu/3240981194",
+  "licenca": "CC BY 2.0"
+ },
+ "电脑": {
+  "arquivo": "2b73260fcddd14d9.webp",
+  "autor": "inboundpass",
+  "titulo": "Samsung NF210",
+  "origem": "https://www.flickr.com/photos/inboundpass/5147875905",
+  "licenca": "CC BY 2.0"
+ },
+ "电影": {
+  "arquivo": "2faa47ab8c78175d.webp",
+  "autor": "Timothy Tolle",
+  "titulo": "The Screen",
+  "origem": "https://www.flickr.com/photos/angstdei/573884646",
+  "licenca": "CC BY 2.0"
+ },
+ "电视": {
+  "arquivo": "84a1048891bb636c.webp",
+  "autor": "Steve Nagata",
+  "titulo": "Japanese TV",
+  "origem": "https://www.flickr.com/photos/stevenagata/3914072741",
+  "licenca": "CC BY 2.0"
+ },
+ "电梯": {
+  "arquivo": "c4fd3a4c10a63e01.webp",
+  "autor": "TheChanel",
+  "titulo": "elevator 2",
+  "origem": "https://www.flickr.com/photos/thechanel/249417485",
+  "licenca": "CC BY 2.0"
+ },
+ "充电器": {
+  "arquivo": "1c68b68d116f4659.webp",
+  "autor": "Emilian Robert Vicol",
+  "titulo": "Universal-USB-Charger_5V-DC-1000mA__IMG_3492",
+  "origem": "https://www.flickr.com/photos/free-stock/8425195809",
+  "licenca": "CC BY 2.0"
+ },
+ "电池": {
+  "arquivo": "b0df845d2d8a9a4a.webp",
+  "autor": "Demion",
+  "titulo": "...and runs and runs and....",
+  "origem": "https://www.flickr.com/photos/7989285@N07/2184022784",
+  "licenca": "CC BY 2.0"
+ },
+ "牛肉": {
+  "arquivo": "45c7b17f2ababd78.webp",
+  "autor": "Gloria Cabada-Leman",
+  "titulo": "Grilled grass-fed ribeye steak",
+  "origem": "https://www.flickr.com/photos/67238971@N04/6893013551",
+  "licenca": "CC BY 2.0"
+ },
+ "猪肉": {
+  "arquivo": "ef153c5ff9c694cd.webp",
+  "autor": "D11xzj",
+  "titulo": "红烧肉",
+  "origem": "https://www.flickr.com/photos/76958594@N04/7495785630",
+  "licenca": "CC BY 2.0"
+ },
+ "鸡肉": {
+  "arquivo": "5ef8b8beab6e1174.webp",
+  "autor": "Daniel Hanson",
+  "titulo": "Dino Wings (unsauced)",
+  "origem": "https://www.flickr.com/photos/marntzu/8517954244",
+  "licenca": "CC BY 2.0"
+ },
+ "羊肉串": {
+  "arquivo": "f7f4f84c45c0110b.webp",
+  "autor": "vanclark",
+  "titulo": "IMG_1452",
+  "origem": "https://www.flickr.com/photos/van_clark/7809512760",
+  "licenca": "CC BY 2.0"
+ },
+ "牛肉面": {
+  "arquivo": "308c7f5492db6000.webp",
+  "autor": "Sendai Blog",
+  "titulo": "ホンカマド２",
+  "origem": "https://www.flickr.com/photos/sendaiblog/5372272459",
+  "licenca": "CC BY 2.0"
+ },
+ "面包": {
+  "arquivo": "873b37509854d37f.webp",
+  "autor": "Denis Miroshin",
+  "titulo": "первый хлеб",
+  "origem": "https://www.flickr.com/photos/znids/5494326278",
+  "licenca": "CC BY 2.0"
+ },
+ "包子": {
+  "arquivo": "964efa46e7fd6e89.webp",
+  "autor": "Yuya Tamai",
+  "titulo": "Family Mart imuraya nikuman 肉まん 井村屋",
+  "origem": "https://www.flickr.com/photos/tamaiyuya/3973866569",
+  "licenca": "CC BY 2.0"
+ },
+ "汉堡包": {
+  "arquivo": "3f3a69141e70f9ce.webp",
+  "autor": "senov",
+  "titulo": "3 Dec 2009",
+  "origem": "https://www.flickr.com/photos/busbong/4155106258",
+  "licenca": "CC BY 2.0"
+ },
+ "钱包": {
+  "arquivo": "f5a4928046255049.webp",
+  "autor": "Queen Bee",
+  "titulo": "GUCCI MENS WALLET BLACK LEATHER &quot;G&quot; 252080",
+  "origem": "https://www.flickr.com/photos/queenbeebh/6495886121",
+  "licenca": "CC BY 2.0"
+ },
+ "背包": {
+  "arquivo": "1c6cef0118791af9.webp",
+  "autor": "Luis Pérez",
+  "titulo": "Chocó, mañana les caigo!",
+  "origem": "https://www.flickr.com/photos/pe5pe/8332893057",
+  "licenca": "CC BY 2.0"
+ },
+ "红色": {
+  "arquivo": "5a99c380afcaf4de.webp",
+  "autor": "Antoine Bertier",
+  "titulo": "Strawberries !",
+  "origem": "https://www.flickr.com/photos/antoine_bertier/2642864617",
+  "licenca": "CC BY 2.0"
+ },
+ "黄色": {
+  "arquivo": "93b6e625952f21b0.webp",
+  "autor": "peachberry98",
+  "titulo": "French sunflowers",
+  "origem": "https://www.flickr.com/photos/24334583@N06/2328808401",
+  "licenca": "CC BY 2.0"
+ },
+ "蓝色": {
+  "arquivo": "a641b7d3b952daf8.webp",
+  "autor": "Jeremy Segrott",
+  "titulo": "DSCN1208[1]",
+  "origem": "https://www.flickr.com/photos/126337928@N05/15139081475",
+  "licenca": "CC BY 2.0"
+ },
+ "绿色": {
+  "arquivo": "1d04cb90d0a73962.webp",
+  "autor": "jeici1",
+  "titulo": "Eco-Logic-BeTogether",
+  "origem": "https://www.flickr.com/photos/jeicy-1/5173323430",
+  "licenca": "CC BY 2.0"
+ },
+ "黑色": {
+  "arquivo": "7497c74324998e8f.webp",
+  "autor": "Upsilon Andromedae",
+  "titulo": "Upside down",
+  "origem": "https://www.flickr.com/photos/upsand/16141694436",
+  "licenca": "CC BY 2.0"
+ },
+ "白色": {
+  "arquivo": "1519e58e67084d02.webp",
+  "autor": "Sarah_Ackerman",
+  "titulo": "My Balcony",
+  "origem": "https://www.flickr.com/photos/sackerman519/4347559130",
+  "licenca": "CC BY 2.0"
+ }
+}

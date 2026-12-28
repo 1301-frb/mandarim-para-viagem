@@ -190,6 +190,127 @@
 行|dar certo, poder
 等|esperar
 一下|um instante
+三|três
+二|dois
+四|quatro
+五|cinco
+七|sete
+八|oito
+十|dez
+三十|trinta
+五十|cinquenta
+三十八|trinta e oito
+六十八|sessenta e oito
+一百|cem
+两百|duzentos
+酒店|hotel
+火车|trem
+医院|hospital
+巴西|Brasil
+警察|polícia
+衣服|roupa
+照片|foto
+地图|mapa
+电梯|elevador
+房卡|cartão do quarto
+豆腐|tofu
+牛肉面|macarrão com carne
+红色|vermelho
+知道|saber
+上车|entrar no veículo
+问题|problema
+分钟|minuto
+小时|hora
+星期|semana
+月|mês
+快|rápido
+到|chegar
+早上七点到十点。>到|até
+块|yuan (dinheiro)
+慢走|vá com calma
+住|ficar hospedado
+楼|andar
+着急|ter pressa
+上|em, sobre
+祝|desejar
+愉快|agradável
+那边|ali, aquele lado
+欢迎|boas-vindas
+光临|sua visita
+坐|sentar
+坐二号线。>坐|ir de, pegar
+坐一号线。>坐|ir de, pegar
+喝|beber
+菜|prato, comida
+还|ainda, mais
+别的|outra coisa
+一共|ao todo
+随便|à vontade
+看|olhar
+怎么样|que tal
+大小|tamanho
+合适|servir bem
+吧|(suaviza a frase)
+再见|tchau
+帮忙|ajudar
+站|estação
+号|número
+线|linha
+换车|trocar de trem
+事|assunto
+前面|ali na frente
+左边|esquerda
+右边|direita
+右|direita
+转|virar
+走路|andar a pé
+我们|nós
+度|grau
+药|remédio
+次|vez
+饭|refeição
+后|depois
+休息|descansar
+流量|dados de internet
+上网|usar a internet
+从|de, a partir de
+小美|(um nome)
+做|fazer
+工作|trabalho, trabalhar
+玩|divertir-se
+得|(liga ao resultado)
+开心|feliz
+马上|agora mesmo
+别|não (faça)
+担心|preocupar-se
+几点的火车？>的|(liga hora e trem)
+要冰的吗？>的|(um que seja)
+不要冰的。>的|(um que seja)
+有红色的吗？>的|(um que seja)
+在哪里丢的？>的|(dá ênfase)
+对什么过敏吗？>什么|alguma coisa
+你好！有事吗？>事|algo a tratar
+电梯在哪里？>在|estar em
+在那边。>在|estar em
+一直走，在左边。>在|estar em
+可以，我们在这里。>在|estar em
+有，密码在房卡上。>在|estar em
+有，密码在房卡上。>上|em cima
+好的。多喝水，多休息。>多|mais, bastante
+多一点。>多|mais
+不用换车。>用|precisar
+要换车吗？>要|precisar
+要换车吗？>换车|trocar de trem
+好的，写好了。>好|pronto
+好了，可以上网了。>好|pronto
+巴西！你叫什么名字？>叫|chamar-se
+警察来了。你叫什么名字？>叫|chamar-se
+我叫小美。很高兴认识你。>叫|chamar-se
+你怎么了？>怎么|o que houve
+太辣了。>了|(reforça “demais”)
+太好了！要拍照吗？>了|(reforça “demais”)
+会一点。>会|saber (falar)
+请快一点。>快|rápido
 
 # Palavras compostas das frases: do que são feitas. As que já estão em vocabulario.txt vêm de lá.
 对不起=对 encarar + 不 não + 起 conseguir
@@ -267,3 +388,23 @@
 出示=出 para fora + 示 mostrar
 一下=一 um + 下 vez
 没有=没 não + 有 ter
+两百=两 dois + 百 cem
+三十=三 três + 十 dez
+五十=五 cinco + 十 dez
+三十八=三 três + 十 dez + 八 oito
+六十八=六 seis + 十 dez + 八 oito
+一百=一 um + 百 cem
+上车=上 subir + 车 veículo
+问题=问 perguntar + 题 tema
+慢走=慢 devagar + 走 ir
+那边=那 aquele + 边 lado
+欢迎=欢 alegria + 迎 receber
+大小=大 grande + 小 pequeno
+换车=换 trocar + 车 veículo
+前面=前 frente + 面 lado
+我们=我 eu + 们 (plural)
+上网=上 subir + 网 rede
+流量=流 fluxo + 量 quantidade
+开心=开 abrir + 心 coração
+马上=马 cavalo + 上 em cima
+小美=小 pequeno + 美 bonito

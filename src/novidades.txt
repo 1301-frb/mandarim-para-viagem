@@ -1,0 +1,15 @@
+# O que mudou em cada versão. A primeira é a atual: @número|data
+@2.0|28/12/2026
+Situações: dez conversas em que você ouve a pessoa e escolhe a resposta.
+Mapas: oito mapas mentais com fotos reais, cada um em volta de um caractere.
+Revisão: cinco minutos por dia, repetindo mais o que você erra.
+Mais 23 palavras no vocabulário.
+@1.3|26/12/2026
+Toque em cada palavra para ouvir só ela, no normal ou no lento.
+Pronúncia escrita com a fonética do português.
+@1.2|25/12/2026
+Vocabulário e divisão das palavras em partes.
+@1.1|25/12/2026
+Botão para instalar no celular.
+@1.0|25/12/2026
+140 frases em 12 temas, com áudio normal e lento.

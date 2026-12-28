@@ -1,5 +1,6 @@
-"""Junta as listas, pagina.html e audio/*.mp3 em um único index.html que funciona sem internet."""
+"""Junta as listas, pagina.html, audio/*.mp3 e fotos/ em um único index.html que funciona sem internet."""
 import base64
+import hashlib
 import json
 import re
 import unicodedata
@@ -60,8 +61,20 @@ def separa(zh, py):
     return saida
 
 
-NOMES = {"中文", "英语", "英文", "中国", "北京", "巴西人", "支付宝", "微信"}  # pinyin com maiúscula
+NOMES = {"中文", "英语", "英文", "中国", "北京", "巴西人", "支付宝", "微信", "小美"}  # pinyin com maiúscula
 GERAL, SO_NA_FRASE, FEITA_DE = le_significados()
+
+
+def cards_de(zh, py):
+    """As palavras da frase, cada uma com significado e peças."""
+    partes, saida = separa(zh, py), []
+    for c, w in partes:
+        w = w if c in NOMES else w.lower()
+        dentro = pecas_de(c, w, FEITA_DE[c]) if c in FEITA_DE else []
+        if len(partes) == 1:  # frase de uma palavra só: mostra direto as peças
+            return dentro
+        saida.append((c, w, SO_NA_FRASE.get((zh, c)) or GERAL[c], dentro))
+    return saida
 
 
 def le(arquivo, prefixo):
@@ -82,15 +95,7 @@ def le(arquivo, prefixo):
             pecas, _, f["nota"] = nota.partition(". ")
             f["forma"] = pecas_de(zh, py, pecas)
         elif not prefixo:
-            partes = separa(zh, py)
-            f["forma"] = []
-            for c, w in partes:
-                w = w if c in NOMES else w.lower()
-                dentro = pecas_de(c, w, FEITA_DE[c]) if c in FEITA_DE else []
-                if len(partes) > 1:
-                    f["forma"].append((c, w, SO_NA_FRASE.get((zh, c)) or GERAL[c], dentro))
-                else:  # frase de uma palavra só: mostra direto as peças
-                    f["forma"] = dentro
+            f["forma"] = cards_de(zh, py)
         temas[-1]["frases"].append(f)
     return temas
 
@@ -106,12 +111,77 @@ def nome_do_som(py):
     return "p-" + saida.replace("uv", "v")
 
 
+def le_situacoes(ja_existe):
+    """Devolve as conversas e as falas novas; 'ja_existe' vai de mandarim para o id da frase do guia."""
+    cenas, falas, passo = [], {}, None
+
+    def fala(campos, voz):
+        """O id vem do texto, então mudar a ordem das conversas não troca os áudios."""
+        zh, py, pt, en = campos
+        i = f"{voz}-{hashlib.sha1((zh + py).encode()).hexdigest()[:8]}"
+        falas.setdefault(i, {"id": i, "zh": zh, "py": py, "som": pronuncia(py), "pt": pt, "en": en, "nota": "",
+                             "forma": cards_de(zh, py)})
+        return i
+
+    for linha in (AQUI / "situacoes.txt").read_text("utf8").splitlines():
+        if linha[:2] == "# " or not linha:
+            continue
+        if linha[0] == "@":
+            i, pt, en, texto = linha[1:].split("|")
+            cenas.append({"id": i, "pt": pt, "en": en, "texto": texto, "passos": {}})
+        elif linha[0] == "#":
+            passo = cenas[-1]["passos"][linha[1:]] = {"fala": None, "respostas": []}
+        else:
+            campos = linha[2:].split("|")
+            if linha[0] == ">":
+                passo["fala"] = fala(campos, "a")
+                continue
+            *campos, destino = campos
+            if len(campos) > 1:
+                ja_existe[campos[0]] = fala(campos, "s")
+            passo["respostas"].append([ja_existe[campos[0]], destino, int(linha[0] == "-")])
+    for c in cenas:
+        alvos = {d for p in c["passos"].values() for _, d, serve in p["respostas"] if serve}
+        if alvos | {"1"} != set(c["passos"]):
+            raise SystemExit(f"passos soltos em {c['id']}: {alvos ^ set(c['passos'])}")
+    return cenas, list(falas.values())
+
+
+def le_mapas(palavras):
+    """Cada palavra do mapa aponta para o item do vocabulário, que tem o áudio e a formação."""
+    mapas = []
+    for linha in (AQUI / "mapas.txt").read_text("utf8").splitlines():
+        if linha and linha[0] != "#":
+            zh, py, pt, en, dica, lista = linha.split("|")
+            mapas.append({"id": palavras[zh], "zh": zh, "py": py, "som": pronuncia(py), "pt": pt, "en": en,
+                          "dica": dica, "itens": [palavras[p] for p in lista.split()]})
+    return mapas
+
+
+def le_novidades():
+    versoes = []
+    for linha in (AQUI / "novidades.txt").read_text("utf8").splitlines():
+        if linha[:1] == "@":
+            versoes.append([*linha[1:].split("|"), []])
+        elif linha and linha[0] != "#":
+            versoes[-1][2].append(linha)
+    return versoes
+
+
 def dados():
     """Devolve as listas prontas e as palavras dos cards que precisam de áudio próprio."""
     d = {"frases": le("frases.txt", ""), "vocab": le("vocabulario.txt", "v")}
     itens = [f for temas in d.values() for t in temas for f in t["frases"]]
+    palavras = {f["zh"]: f["id"] for t in d["vocab"] for f in t["frases"]}
+    d["cenas"], d["falas"] = le_situacoes({f["zh"]: f["id"] for f in reversed(itens)})
+    d["mapas"] = le_mapas(palavras)
+    d["fotos"] = {palavras[zh]: f for zh, f in json.loads((AQUI / "fotos.json").read_text("utf8")).items()}
+    d["versoes"] = le_novidades()
+    itens += d["falas"]
     ja_tem = {}
     for f in itens:
+        if f["id"][0] == "a":  # a voz da outra pessoa não serve para os cards
+            continue
         ja_tem.setdefault(re.sub(r"\W", "", f["py"]).lower(), f["id"])
     novos = {}
     for f in itens:
@@ -134,14 +204,19 @@ def seguro(x):
 
 def main():
     d, novos = dados()
-    nomes = [f["id"] for temas in d.values() for t in temas for f in t["frases"]] + list(novos)
+    nomes = [f["id"] for m in ("frases", "vocab") for t in d[m] for f in t["frases"]]
+    nomes += [f["id"] for f in d["falas"]] + list(novos)
     sons = {f"{n}-{m}": base64.b64encode((AQUI.parent / f"audio/{n}-{m}.mp3").read_bytes()).decode()
             for n in nomes for m in "nl"}
+    fotos = {f["arquivo"]: base64.b64encode((AQUI.parent / "fotos" / f["arquivo"]).read_bytes()).decode()
+             for f in d["fotos"].values()}
     html = (AQUI / "pagina.html").read_text("utf8")
     html = html.replace("__ESS__", str(sum("ess" in f for t in d["frases"] for f in t["frases"])))
     html = html.replace("__DADOS__", seguro(d)).replace("__SONS__", seguro(sons))
+    html = html.replace("__FOTOS__", seguro(fotos)).replace("__VERSAO__", d["versoes"][0][0])
+    html = html.replace("__DATA__", d["versoes"][0][1][:5])
     (AQUI.parent / "index.html").write_text(html, "utf8")
-    print(len(nomes), "itens,", len(sons), "áudios,", round(len(html) / 1e6, 1), "MB")
+    print(len(nomes), "itens,", len(sons), "áudios,", len(fotos), "fotos,", round(len(html) / 1e6, 1), "MB")
 
 
 if __name__ == "__main__":

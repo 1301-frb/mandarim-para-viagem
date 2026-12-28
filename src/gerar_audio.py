@@ -1,6 +1,7 @@
 """Gera os áudios que faltam: normal (-n) e lento (-l), a partir das listas em texto.
 
 frases.txt vira audio/001-n.mp3, audio/001-l.mp3...; vocabulario.txt vira audio/v001-n.mp3...;
+as falas novas de situacoes.txt viram audio/s-<código> (você) e audio/a-<código> (a outra pessoa);
 as palavras dos cards viram audio/p-<pinyin>-n.mp3.
 
 Voz: Kokoro v1.1-zh (licença Apache 2.0). A pronúncia vem direto do pinyin, então
@@ -29,7 +30,8 @@ import montar
 AQUI = Path(__file__).resolve().parent
 TOM = {"\u0304": 1, "\u0301": 2, "\u030c": 3, "\u0300": 4}
 PONTO = ",.?!…"
-VOZ = 59  # masculina
+VOZ = 59  # masculina, a do guia
+VOZ_OUTRA = 20  # feminina, a da outra pessoa nas conversas
 TAXA = 24000
 PASSO = 120
 QUADRO = 600  # amostras por unidade de duração do modelo
@@ -38,12 +40,12 @@ DUR = "/Cast_3_output_0"  # duração de cada fonema, dentro do modelo
 
 
 def itens():
-    for prefixo, arq in (("", "frases.txt"), ("v", "vocabulario.txt")):
-        linhas = [l for l in (AQUI / arq).read_text("utf8").splitlines() if l and l[0] not in "#@"]
-        for n, linha in enumerate(linhas, 1):
-            yield f"{prefixo}{n:03d}", linha.lstrip("*").split("|")
-    for nome, (zh, py) in montar.dados()[1].items():
-        yield nome, (zh, py)
+    """Devolve (nome do arquivo, mandarim, pinyin, voz)."""
+    d, cards = montar.dados()
+    for f in [f for m in ("frases", "vocab") for t in d[m] for f in t["frases"]] + d["falas"]:
+        yield f["id"], f["zh"], f["py"], VOZ_OUTRA if f["id"][0] == "a" else VOZ
+    for nome, (zh, py) in cards.items():
+        yield nome, zh, py, VOZ
 
 
 def roda_ffmpeg(a, *opcoes):
@@ -172,14 +174,14 @@ def main():
     voltas = [[[ids[x] for x in fonemas(q, fon)] for q in par] for par in (
         ("Tā shuō.", "Hǎo de."), ("Tā shuō.", "Duì."), ("Nǐ kàn.", "Bú duì."), ("Hǎo.", "Kěyǐ."))]
 
-    def som(cod, volta, ritmo, pausa, estica, curta):
+    def som(cod, voz, volta, ritmo, pausa, estica, curta):
         """Fala a frase no meio de outras duas e recorta só ela.
 
         Sozinha, uma frase curta faz o modelo inventar sons no começo e no fim.
         """
         antes, depois = volta
         tudo = antes + cod + depois
-        ent = {"tokens": np.array([[0, *tudo, 0]], np.int64), "style": estilos[VOZ][len(tudo) - 1],
+        ent = {"tokens": np.array([[0, *tudo, 0]], np.int64), "style": estilos[voz][len(tudo) - 1],
                "speed": np.array([ritmo], np.float32)}
         d = le.run([DUR], ent)[0].ravel().astype(float)
         i = len(antes) + 1
@@ -213,9 +215,9 @@ def main():
         return difflib.SequenceMatcher(None, lazy_pinyin(texto), lazy_pinyin(lido)).ratio(), lido
 
     def gera(tarefa):
-        nome, f = tarefa
-        cod = [ids[x] for x in fonemas(f[1], fon)]
-        texto, normal = re.sub(r"\W", "", f[0]), None
+        nome, zh, py, voz = tarefa
+        cod = [ids[x] for x in fonemas(py, fon)]
+        texto, normal = re.sub(r"\W", "", zh), None
         for modo in "nl":
             arq = destino / f"{nome}-{modo}.mp3"
             if arq.exists():
@@ -223,10 +225,10 @@ def main():
             melhor = None
             if modo == "l" and nome.startswith("p-"):  # nos cards, o lento é o normal esticado
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(destino / f"{nome}-n.mp3"), "-af",
-                                "rubberband=tempo=0.62:formant=preserved", "-b:a", "48k", str(arq)], check=True)
+                                "rubberband=tempo=0.62:formant=preserved", "-b:a", "40k", str(arq)], check=True)
                 continue
             for (ritmo, pausa), volta in product(((0.85, 8), (0.8, 10), (0.75, 8)), voltas):
-                bruto = som(cod, volta, ritmo, pausa, ESTICA[modo], len(f[0]) == 1 and nome.startswith("p-"))
+                bruto = som(cod, voz, volta, ritmo, pausa, ESTICA[modo], len(zh) == 1 and nome.startswith("p-"))
                 for folga in (3, 0):
                     a = limpa_fim(bruto, folga)
                     if modo == "l" and normal:
@@ -242,10 +244,10 @@ def main():
                 if melhor[0] == 1:
                     break
             if melhor[0] < 1:
-                print(f"{nome}-{modo} {f[0]} ouvido como {melhor[1]!r}", flush=True)
+                print(f"{nome}-{modo} {zh} ouvido como {melhor[1]!r}", flush=True)
             if modo == "n":
                 normal = len(melhor[2]) - 3600
-            roda_ffmpeg(melhor[2], "-b:a", "48k", str(arq))
+            roda_ffmpeg(melhor[2], "-b:a", "40k", str(arq))
 
     with ThreadPoolExecutor(4) as ex:
         list(ex.map(gera, list(itens())))

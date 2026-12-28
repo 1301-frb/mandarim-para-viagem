@@ -162,3 +162,27 @@
 拍照|pāizhào|tirar foto|to take a photo|拍 bater + 照 foto
 帮忙|bāngmáng|ajudar|to help|帮 ajudar + 忙 ocupado
 小心|xiǎoxīn|cuidado|careful|小 pequeno + 心 coração
+@mapas|Mais palavras dos mapas|More words from the maps
+照相机|zhàoxiàngjī|câmera fotográfica|camera|照相 tirar foto + 机 máquina
+耳机|ěrjī|fone de ouvido|earphones|耳 orelha + 机 máquina
+洗衣机|xǐyījī|máquina de lavar|washing machine|洗 lavar + 衣 roupa + 机 máquina
+矿泉水|kuàngquánshuǐ|água mineral|mineral water|矿泉 fonte mineral + 水 água
+水饺|shuǐjiǎo|guioza cozido na água|boiled dumplings|水 água + 饺 guioza
+水杯|shuǐbēi|copo de água|water glass|水 água + 杯 copo
+饭店|fàndiàn|restaurante|restaurant|饭 comida + 店 loja. Em nomes próprios, também pode ser um hotel.
+书店|shūdiàn|livraria|bookstore|书 livro + 店 loja
+花店|huādiàn|floricultura|flower shop|花 flor + 店 loja
+便利店|biànlìdiàn|loja de conveniência|convenience store|便利 prático + 店 loja
+电影|diànyǐng|filme|movie|电 eletricidade + 影 sombra
+电视|diànshì|televisão|television|电 eletricidade + 视 ver
+电梯|diàntī|elevador|elevator|电 eletricidade + 梯 escada
+电池|diànchí|pilha, bateria|battery|电 eletricidade + 池 reservatório
+羊肉串|yángròuchuàn|espetinho de carneiro|lamb skewers|羊肉 carne de carneiro + 串 espeto
+牛肉面|niúròumiàn|macarrão com carne|beef noodles|牛肉 carne de boi + 面 macarrão
+汉堡包|hànbǎobāo|hambúrguer|hamburger|汉堡 (som de “hambur”) + 包 pão
+背包|bēibāo|mochila|backpack|背 levar nas costas + 包 bolsa
+黄色|huángsè|amarelo|yellow|黄 amarelo + 色 cor
+蓝色|lánsè|azul|blue|蓝 azul + 色 cor
+绿色|lǜsè|verde|green|绿 verde + 色 cor
+包|bāo|pacote, bolsa|bag, package|Aparece em 面包 pão, 钱包 carteira e 背包 mochila.
+色|sè|cor|color|Aparece em 红色 vermelho, 黑色 preto e 白色 branco.

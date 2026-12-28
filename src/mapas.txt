@@ -1,0 +1,10 @@
+# Um mapa por linha: caractere|pinyin|português|inglês|dica|palavras (no máximo 7)
+# As palavras precisam estar em vocabulario.txt e ter foto em fotos.json.
+车|chē|veículo|vehicle|Se termina em 车, anda sobre rodas.|火车 汽车 出租车 公交车 自行车 车站
+机|jī|máquina|machine|A primeira parte diz o que a máquina faz: voar, lavar, tirar foto.|飞机 机场 手机 照相机 耳机 洗衣机 司机
+水|shuǐ|água|water|Antes de 水 vem o tipo de água. Quando 水 vem primeiro, a palavra é de algo com água.|矿泉水 热水 冰水 水杯 水果 水饺
+店|diàn|loja|shop|A primeira parte diz o que se vende ali.|商店 饭店 酒店 药店 便利店 书店 花店
+电|diàn|eletricidade|electricity|Se começa com 电, funciona com eletricidade: “fala elétrica” é telefone, “cérebro elétrico” é computador.|电话 电脑 电视 电影 电梯 电池 充电器
+肉|ròu|carne|meat|O animal vem antes de 肉. Assim você reconhece o prato no cardápio.|牛肉 猪肉 鸡肉 羊肉串 牛肉面
+包|bāo|pacote, bolsa, pão|bag, bun|包 é algo que embrulha: pode ser um pão com recheio ou uma bolsa.|面包 包子 汉堡包 钱包 背包
+色|sè|cor|color|Troque a primeira parte para trocar a cor. Serve para comprar roupa.|红色 黄色 蓝色 绿色 黑色 白色
