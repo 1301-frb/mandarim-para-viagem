@@ -1,4 +1,8 @@
 # O que mudou em cada versão. A primeira é a atual: @número|data
+@2.1|28/12/2026
+Arraste a tela para os lados para trocar de tema, de situação ou de mapa.
+O tema aberto fica no centro da guia de cima.
+Mais 15 mapas mentais, com 60 palavras novas no vocabulário.
 @2.0|28/12/2026
 Situações: dez conversas em que você ouve a pessoa e escolhe a resposta.
 Mapas: oito mapas mentais com fotos reais, cada um em volta de um caractere.

@@ -72,6 +72,7 @@ header #modos{display:flex;gap:6px;padding-block:0}
 #versao summary::-webkit-details-marker{display:none}
 #versao h3{margin:14px 0 2px;font-size:15px;color:var(--sun)}#versao ul{display:block;list-style:disc;padding-left:20px}#versao li{display:list-item;border:0;padding:1px 0}
 .top h2 span{color:var(--link)}
+@media(max-width:600px){#temas::before,#temas::after{content:"";flex:none;width:calc(50% - 44px)}}
 .sub{color:var(--mute);margin:0 0 16px;max-width:62ch}
 .chave{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer}.chave input{width:20px;height:20px;accent-color:var(--red)}
 .cenas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:12px}
@@ -233,11 +234,14 @@ const pinta=(k,b)=>{
 };
 const toca=(k,b)=>new Promise(ok=>{
   fim?.();fim=ok;
-  player.src=url(k);pinta(k,b);
+  // Os cards não têm áudio lento próprio: tocam o normal mais devagar, sem mudar o tom.
+  const devagar=/^p-.*-l$/.test(k);
+  player.src=url(devagar?k.slice(0,-1)+'n':k);player.playbackRate=devagar?.62:1;pinta(k,b);
   player.onended=player.onerror=()=>{pinta('');ok()};
   player.play().catch(()=>{if(fim===ok)pinta('');ok()});
 });
 const para=()=>{fila++;player.pause();pinta('');fim?.();document.querySelectorAll('[data-tudo]').forEach(b=>b.textContent='Ouvir tudo')};
+const semMovimento=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 const espera=ms=>new Promise(r=>setTimeout(r,ms));
 async function tocaTudo(b){
   const rodando=b.textContent==='Parar';para();if(rodando)return;
@@ -245,7 +249,7 @@ async function tocaTudo(b){
   for(const li of [...b.closest('section').querySelectorAll('li')]){
     for(const m of 'nl'){
       if(eu!==fila)return;
-      if(m==='n')li.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+      if(m==='n')li.scrollIntoView({block:'center',behavior:semMovimento()?'auto':'smooth'});
       await toca(li.dataset.id+'-'+m);
       if(eu===fila)await espera(m==='n'?500:1300);
     }
@@ -271,9 +275,16 @@ const abas={
 };
 const aba={frases:'ess',vocab:D.vocab[0].id,cenas:'',mapas:D.mapas[0].id};
 let modo='frases',vistos=[];
+let novas=true;
 function desenhaAbas(){
+  novas=true;
   $('temas').innerHTML=abas[modo].map(([i,t])=>`<button data-aba="${i}">${esc(t)}</button>`).join('');
-  $('temas').scrollLeft=0;
+}
+// A guia ativa fica no centro da faixa de cima.
+function centra(suave){
+  const faixa=$('temas'),b=faixa.querySelector('[aria-pressed=true]');if(!b)return faixa.scrollTo(0,0);
+  const f=faixa.getBoundingClientRect(),r=b.getBoundingClientRect();
+  faixa.scrollTo({left:faixa.scrollLeft+r.left+r.width/2-f.left-f.width/2,behavior:suave&&!semMovimento()?'smooth':'auto'});
 }
 const telas={cenas:mostraCena,mapas:mostraMapa,revisao:mostraRevisao};
 function mostra(){
@@ -282,7 +293,7 @@ function mostra(){
   $('q').hidden=!lista;$('temas').hidden=modo==='revisao';
   document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===modo));
   document.querySelectorAll('[data-aba]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.aba===aba[modo]));
-  vistos=[];
+  vistos=[];centra(!novas);novas=false;
   if(!lista)return telas[modo]();
   const q=lisa($('q').value.trim()),qj=junta(q);
   const temas=D[modo].map(t=>[t.pt,t.frases]),a=aba[modo];
@@ -294,7 +305,7 @@ function mostra(){
   else r=temas.filter((_,i)=>D[modo][i].id===a);
   vistos=r.filter(([,fs])=>fs.length);
   $('lista').innerHTML=vistos.map(x=>bloco(...x)).join('')||`<p class="vazio">${q?'Nada encontrado. Tente outra palavra, em português, inglês ou pinyin.':'Você já marcou tudo aqui como aprendido.'}</p>`;
-  document.querySelectorAll('[data-aba]').forEach(b=>b.setAttribute('aria-pressed',!q&&b.dataset.aba===a));
+  if(q)document.querySelectorAll('[data-aba]').forEach(b=>b.setAttribute('aria-pressed',false));
 }
 
 const topo=()=>{const n=document.querySelector('nav');if(scrollY>n.offsetTop)scrollTo(0,$('lista').offsetTop-n.offsetHeight)};
@@ -305,7 +316,9 @@ const porPalavra=f=>f.forma?.length?`<details><summary>Palavra por palavra</summ
 const mistura=l=>{l=[...l];for(let i=l.length;i>1;){const j=Math.floor(Math.random()*i--);[l[i],l[j]]=[l[j],l[i]]}return l};
 
 // Situações: a outra pessoa fala, você escolhe a resposta e a conversa segue por ela.
-let cena=null,semAjuda=lembra('mandarim-sem-ajuda',false);
+let cena=null;
+const papos={}; // cada conversa continua de onde parou ao trocar de tema
+let semAjuda=lembra('mandarim-sem-ajuda',false);
 const feitas=lembra('mandarim-cenas',{});
 const abrePasso=n=>{const p=cena.c.passos[n];cena.falas.push({id:p.fala});cena.respostas=mistura(p.respostas).map(([id,vai,serve])=>({id,vai,serve}))};
 function mostraCena(){
@@ -314,7 +327,8 @@ function mostraCena(){
     $('lista').innerHTML=`<section><div class="top"><h2>Situações reais</h2></div><p class="sub">Escolha uma cena. Você ouve a outra pessoa, escolhe o que responder e a conversa segue conforme a sua resposta.</p><div class="cenas">${D.cenas.map(c=>`<button data-faz="abre" data-cena="${c.id}"><b>${esc(c.pt)}</b><span>${esc(c.texto)}</span>${feitas[c.id]?'<i>Já treinada</i>':''}</button>`).join('')}</div></section>`;
     return;
   }
-  if(cena?.c!==c){cena={c,falas:[],respostas:[],comecou:false};abrePasso('1')}
+  cena=papos[c.id];
+  if(!cena){cena=papos[c.id]={c,falas:[],respostas:[],comecou:false};abrePasso('1')}
   pintaCena();
 }
 function pintaCena(){
@@ -332,11 +346,11 @@ function pintaCena(){
   }).join('')}`:`<h3 role="status">Conversa completa!</h3><p class="sub">As frases que você usou entram primeiro na revisão diária.</p><div class="acoes"><button class="forte" data-faz="refaz">Refazer com outras respostas</button><button data-faz="abre" data-cena="${proxima(c).id}">Próxima: ${esc(proxima(c).pt)}</button></div>`}</section>`;
 }
 const proxima=c=>D.cenas[(D.cenas.indexOf(c)+1)%D.cenas.length];
-const vaiPara=i=>document.querySelector(`.fala[data-i="${i}"]`)?.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const vaiPara=i=>document.querySelector(`.fala[data-i="${i}"]`)?.scrollIntoView({block:'start',behavior:semMovimento()?'auto':'smooth'});
 const faz={
-  abre(b){aba.cenas=b.dataset.cena;cena=null;mostra();topo();document.querySelector(`[data-aba="${aba.cenas}"]`)?.scrollIntoView({block:'nearest',inline:'center'})},
+  abre(b){const p=papos[b.dataset.cena];if(p&&!p.respostas.length)delete papos[b.dataset.cena];vaiAba(b.dataset.cena)},
   comeca(){cena.comecou=true;pintaCena();sobe();toca(cena.falas[0].id+'-'+ritmo)},
-  refaz(){cena=null;mostraCena();faz.comeca()},
+  refaz(){delete papos[cena.c.id];mostraCena();faz.comeca()},
   revela(b){cena.falas[b.dataset.i].aberta=true;pintaCena()},
   async responde(b){
     const r=cena.respostas[b.dataset.i];para();
@@ -365,7 +379,7 @@ function mostraMapa(){
   const no=id=>{const f=porId[id];return `<button class="no${esconde?' oculto':''}" data-faz="vira" data-id="${id}"><img src="${foto(id)}" alt="${esconde?'Foto':esc(f.pt)}"><b lang="zh-CN">${[...f.zh].map(c=>c===m.zh?`<em>${c}</em>`:c).join('')}</b><span class="p" lang="zh-Latn">${esc(f.py)}</span><span class="som">${esc(f.som)}</span><span class="t">${esc(f.pt)}</span><span class="en" lang="en">${esc(f.en)}</span>${f.forma?.length?`<small>${f.forma.map(x=>`${esc(x[0])} ${esc(x[2])}`).join(' + ')}</small>`:''}<span class="que">Toque para ver</span></button>`};
   const metade=Math.ceil(m.itens.length/2);
   $('lista').innerHTML=`<section><div class="top"><h2><span lang="zh-CN">${m.zh}</span> ${esc(m.pt)}</h2><label class="chave"><input type="checkbox" id="esconde" ${esconde?'checked':''}>Esconder as palavras</label></div><p class="sub">${esc(m.dica)} ${esconde?'Diga a palavra olhando a foto e toque para conferir.':'Toque em cada foto para ouvir.'}</p>
-<div class="mapa"><svg aria-hidden="true"></svg><div class="lado">${m.itens.slice(0,metade).map(no).join('')}</div><button class="meio" data-card="${m.id}" aria-label="Ouvir ${esc(m.py)}, ${esc(m.pt)}"><b lang="zh-CN">${m.zh}</b><span lang="zh-Latn">${esc(m.py)}</span><span>${esc(m.som)}</span></button><div class="lado">${m.itens.slice(metade).map(no).join('')}</div></div>
+<div class="mapa"><svg aria-hidden="true"></svg><div class="lado">${m.itens.slice(0,metade).map(no).join('')}</div><button class="meio" data-card="${m.audio}" aria-label="Ouvir ${esc(m.py)}, ${esc(m.pt)}"><b lang="zh-CN">${m.zh}</b><span lang="zh-Latn">${esc(m.py)}</span><span>${esc(m.som)}</span></button><div class="lado">${m.itens.slice(metade).map(no).join('')}</div></div>
 <details class="cred"><summary>Autores das fotos</summary>${m.itens.map(id=>{const f=D.fotos[id];return `<p>${esc(porId[id].pt)}: <a href="${esc(f.origem)}" target="_blank" rel="noopener">${esc(f.titulo.length>70?f.titulo.slice(0,70)+'…':f.titulo)}</a>, de ${esc(f.autor)}, ${f.licenca}, recortada.</p>`}).join('')}</details></section>`;
   ligaMapa();
 }
@@ -424,14 +438,50 @@ ${rev.aberta?`${texto(f)}<br><span class="en" lang="en">${esc(f.en)}</span>${ouv
 }
 $('q').addEventListener('input',mostra);
 $('temas').addEventListener('click',e=>{
-  const b=e.target.closest('[data-aba]');if(!b)return;
-  aba[modo]=b.dataset.aba;$('q').value='';cena=null;mostra();
-  const n=document.querySelector('nav');if(scrollY>n.offsetTop)scrollTo(0,$('lista').offsetTop-n.offsetHeight);
-  b.scrollIntoView({block:'nearest',inline:'center'});
+  const b=e.target.closest('[data-aba]');if(b)vaiAba(b.dataset.aba);
 });
+function vaiAba(a){aba[modo]=a;$('q').value='';mostra();topo()}
+function vaiModo(m){modo=m;$('q').value='';desenhaAbas();mostra()}
+
+// Arrastar para os lados troca de tema; depois do último, passa para a próxima guia do topo.
+function vizinha(passo){
+  const lista=abas[modo].map(x=>x[0]),i=lista.indexOf(aba[modo])+passo;
+  if(lista[i]!==undefined&&modo!=='revisao')return ()=>vaiAba(lista[i]);
+  const modos=Object.keys(abas),m=modos[modos.indexOf(modo)+passo];
+  return m&&(()=>{const l=abas[m];if(l.length)aba[m]=l.at(passo>0?0:-1)[0];vaiModo(m);topo()});
+}
+let arrasto=null;
+const solta=()=>{const l=$('lista');l.style.transition=semMovimento()?'':'transform .18s';l.style.transform='';arrasto=null};
+document.addEventListener('touchstart',e=>{
+  if(!e.target.closest('#lista,.guia,header')){arrasto=null;return}
+  if(e.touches.length>1){if(arrasto?.vale)solta();arrasto=null;return}
+  const t=e.touches[0];arrasto={x:t.clientX,y:t.clientY,dx:0,vale:false};
+},{passive:true});
+document.addEventListener('touchmove',e=>{
+  if(!arrasto)return;
+  const t=e.touches[0],dx=t.clientX-arrasto.x,dy=t.clientY-arrasto.y;
+  if(!arrasto.vale){
+    if(Math.abs(dy)>12&&Math.abs(dy)>Math.abs(dx)){arrasto=null;return}
+    if(Math.abs(dx)<14||Math.abs(dx)<1.5*Math.abs(dy))return;
+    arrasto.vale=true;
+  }
+  if(e.cancelable)e.preventDefault(); // o arrasto é nosso, a página não rola junto
+  arrasto.dx=dx;
+  if(!semMovimento()){const l=$('lista');l.style.transition='none';l.style.transform=`translateX(${vizinha(dx<0?1:-1)?dx:dx/5}px)`}
+},{passive:false});
+document.addEventListener('touchend',()=>{
+  if(!arrasto?.vale){arrasto=null;return}
+  const {dx}=arrasto,passo=dx<0?1:-1,vai=Math.abs(dx)>60&&vizinha(passo);
+  if(!vai)return solta();
+  arrasto=null;vai();
+  const l=$('lista');l.style.transition='none';
+  if(semMovimento()){l.style.transform='';return}
+  l.style.transform=`translateX(${passo*innerWidth*.6}px)`;l.offsetWidth;solta();
+});
+document.addEventListener('touchcancel',solta);
 $('modos').addEventListener('click',e=>{
   const b=e.target.closest('[data-modo]');if(!b)return;
-  modo=b.dataset.modo;$('q').value='';desenhaAbas();mostra();
+  vaiModo(b.dataset.modo);
 });
 let ritmo='n';
 try{if(localStorage.getItem('mandarim-ritmo')==='l')ritmo='l'}catch{}

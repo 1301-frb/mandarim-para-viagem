@@ -148,12 +148,12 @@ def le_situacoes(ja_existe):
 
 
 def le_mapas(palavras):
-    """Cada palavra do mapa aponta para o item do vocabulário, que tem o áudio e a formação."""
+    """Cada palavra do mapa aponta para o item da lista, que tem o áudio e a formação."""
     mapas = []
     for linha in (AQUI / "mapas.txt").read_text("utf8").splitlines():
         if linha and linha[0] != "#":
             zh, py, pt, en, dica, lista = linha.split("|")
-            mapas.append({"id": palavras[zh], "zh": zh, "py": py, "som": pronuncia(py), "pt": pt, "en": en,
+            mapas.append({"id": zh, "zh": zh, "py": py, "som": pronuncia(py), "pt": pt, "en": en,
                           "dica": dica, "itens": [palavras[p] for p in lista.split()]})
     return mapas
 
@@ -172,7 +172,7 @@ def dados():
     """Devolve as listas prontas e as palavras dos cards que precisam de áudio próprio."""
     d = {"frases": le("frases.txt", ""), "vocab": le("vocabulario.txt", "v")}
     itens = [f for temas in d.values() for t in temas for f in t["frases"]]
-    palavras = {f["zh"]: f["id"] for t in d["vocab"] for f in t["frases"]}
+    palavras = {f["zh"]: f["id"] for m in ("frases", "vocab") for t in d[m] for f in t["frases"]}
     d["cenas"], d["falas"] = le_situacoes({f["zh"]: f["id"] for f in reversed(itens)})
     d["mapas"] = le_mapas(palavras)
     d["fotos"] = {palavras[zh]: f for zh, f in json.loads((AQUI / "fotos.json").read_text("utf8")).items()}
@@ -195,6 +195,10 @@ def dados():
                 novos.setdefault(som, (c, w))
             cards.append((c, w, sig, dentro[0] if dentro else [], som, pronuncia(w)))
         f["forma"] = cards
+    for m in d["mapas"]:
+        m["audio"] = ja_tem.get(m["py"]) or nome_do_som(m["py"])
+        if m["audio"][0] == "p":
+            novos.setdefault(m["audio"], (m["zh"], m["py"]))
     return d, novos
 
 
@@ -207,7 +211,7 @@ def main():
     nomes = [f["id"] for m in ("frases", "vocab") for t in d[m] for f in t["frases"]]
     nomes += [f["id"] for f in d["falas"]] + list(novos)
     sons = {f"{n}-{m}": base64.b64encode((AQUI.parent / f"audio/{n}-{m}.mp3").read_bytes()).decode()
-            for n in nomes for m in "nl"}
+            for n in nomes for m in ("n" if n[0] == "p" else "nl")}  # o lento dos cards é feito na página
     fotos = {f["arquivo"]: base64.b64encode((AQUI.parent / "fotos" / f["arquivo"]).read_bytes()).decode()
              for f in d["fotos"].values()}
     html = (AQUI / "pagina.html").read_text("utf8")

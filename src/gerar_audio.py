@@ -223,9 +223,7 @@ def main():
             if arq.exists():
                 continue
             melhor = None
-            if modo == "l" and nome.startswith("p-"):  # nos cards, o lento é o normal esticado
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(destino / f"{nome}-n.mp3"), "-af",
-                                "rubberband=tempo=0.62:formant=preserved", "-b:a", "40k", str(arq)], check=True)
+            if modo == "l" and nome.startswith("p-"):  # nos cards, a página toca o normal mais devagar
                 continue
             for (ritmo, pausa), volta in product(((0.85, 8), (0.8, 10), (0.75, 8)), voltas):
                 bruto = som(cod, voz, volta, ritmo, pausa, ESTICA[modo], len(zh) == 1 and nome.startswith("p-"))

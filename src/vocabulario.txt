@@ -186,3 +186,65 @@
 绿色|lǜsè|verde|green|绿 verde + 色 cor
 包|bāo|pacote, bolsa|bag, package|Aparece em 面包 pão, 钱包 carteira e 背包 mochila.
 色|sè|cor|color|Aparece em 红色 vermelho, 黑色 preto e 白色 branco.
+@mapas_comida|Mapas: comida e bebida|Maps: food and drinks
+牛排|niúpái|bife|steak|牛 boi + 排 fatia
+鸡翅|jīchì|asinha de frango|chicken wings|鸡 galinha + 翅 asa
+炸鸡|zhájī|frango frito|fried chicken|炸 fritar + 鸡 galinha
+鸡尾酒|jīwěijiǔ|coquetel|cocktail|鸡 galo + 尾 rabo + 酒 bebida alcoólica. Tradução ao pé da letra de “cocktail”, rabo de galo.
+方便面|fāngbiànmiàn|macarrão instantâneo|instant noodles|方便 prático + 面 macarrão
+炒面|chǎomiàn|macarrão frito|fried noodles|炒 refogar + 面 macarrão
+面粉|miànfěn|farinha de trigo|flour|面 massa + 粉 pó
+生菜|shēngcài|alface|lettuce|生 cru + 菜 verdura
+菠菜|bōcài|espinafre|spinach|菠 (parte do nome) + 菜 verdura
+花菜|huācài|couve-flor|cauliflower|花 flor + 菜 verdura
+芒果|mángguǒ|manga|mango|芒 (som de “mango”) + 果 fruta
+果酱|guǒjiàng|geleia|jam|果 fruta + 酱 pasta
+坚果|jiānguǒ|nozes, castanhas|nuts|坚 duro + 果 fruto
+土豆|tǔdòu|batata|potato|土 terra + 豆 feijão
+豆浆|dòujiāng|leite de soja|soy milk|豆 soja + 浆 caldo grosso
+咖啡豆|kāfēidòu|grão de café|coffee beans|咖啡 café + 豆 grão
+豆角|dòujiǎo|vagem|green beans|豆 feijão + 角 chifre
+红茶|hóngchá|chá preto|black tea|红 vermelho + 茶 chá. Em chinês, o chá preto é “chá vermelho”.
+奶茶|nǎichá|chá com leite|milk tea|奶 leite + 茶 chá
+茶叶|cháyè|folhas de chá|tea leaves|茶 chá + 叶 folha
+冰淇淋|bīngqílín|sorvete|ice cream|冰 gelo + 淇淋 (som de “cream”)
+冰咖啡|bīngkāfēi|café gelado|iced coffee|冰 gelado + 咖啡 café
+冰块|bīngkuài|cubo de gelo|ice cube|冰 gelo + 块 pedaço
+火腿|huǒtuǐ|presunto|ham|火 fogo + 腿 perna
+@mapas_coisas|Mapas: lugares e coisas|Maps: places and things
+洗手间|xǐshǒujiān|banheiro|restroom|洗 lavar + 手 mão + 间 cômodo
+手表|shǒubiǎo|relógio de pulso|wristwatch|手 mão + 表 medidor
+手套|shǒutào|luvas|gloves|手 mão + 套 capa
+手提包|shǒutíbāo|bolsa de mão|handbag|手 mão + 提 carregar + 包 bolsa
+奶牛|nǎiniú|vaca leiteira|dairy cow|奶 leite + 牛 vaca
+牛仔裤|niúzǎikù|calça jeans|jeans|牛仔 caubói + 裤 calça
+公鸡|gōngjī|galo|rooster|公 macho + 鸡 galinha
+菜单|càidān|cardápio|menu|菜 prato + 单 lista
+菜市场|càishìchǎng|feira de alimentos|food market|菜 verdura + 市场 mercado
+茶壶|cháhú|bule|teapot|茶 chá + 壶 jarra
+茶杯|chábēi|xícara de chá|teacup|茶 chá + 杯 copo
+酒吧|jiǔbā|bar|bar|酒 bebida alcoólica + 吧 (som de “bar”)
+酒杯|jiǔbēi|taça|wine glass|酒 bebida alcoólica + 杯 copo
+冰箱|bīngxiāng|geladeira|refrigerator|冰 gelo + 箱 caixa
+滑冰|huábīng|patinar no gelo|ice skating|滑 deslizar + 冰 gelo
+火山|huǒshān|vulcão|volcano|火 fogo + 山 montanha
+灭火器|mièhuǒqì|extintor de incêndio|fire extinguisher|灭 apagar + 火 fogo + 器 aparelho
+打火机|dǎhuǒjī|isqueiro|lighter|打 acionar + 火 fogo + 机 máquina
+图书馆|túshūguǎn|biblioteca|library|图书 livros + 馆 estabelecimento
+宾馆|bīnguǎn|hotel|hotel|宾 hóspede + 馆 estabelecimento. Quer dizer o mesmo que 酒店.
+红绿灯|hónglǜdēng|semáforo|traffic light|红 vermelho + 绿 verde + 灯 luz
+灯笼|dēnglong|lanterna chinesa|lantern|灯 luz + 笼 gaiola
+台灯|táidēng|abajur|table lamp|台 mesa + 灯 luz
+路灯|lùdēng|poste de luz|street light|路 rua + 灯 luz
+灯泡|dēngpào|lâmpada|light bulb|灯 luz + 泡 bolha
+运动鞋|yùndòngxié|tênis|sneakers|运动 esporte + 鞋 sapato
+高跟鞋|gāogēnxié|sapato de salto alto|high heels|高 alto + 跟 calcanhar + 鞋 sapato
+凉鞋|liángxié|sandália|sandals|凉 fresco + 鞋 sapato
+拖鞋|tuōxié|chinelo|slippers|拖 arrastar + 鞋 sapato
+雨鞋|yǔxié|bota de chuva|rain boots|雨 chuva + 鞋 sapato
+马路|mǎlù|rua, avenida|road|马 cavalo + 路 caminho
+斑马|bānmǎ|zebra|zebra|斑 listra + 马 cavalo
+斑马线|bānmǎxiàn|faixa de pedestres|crosswalk|斑马 zebra + 线 linha
+河马|hémǎ|hipopótamo|hippo|河 rio + 马 cavalo
+马桶|mǎtǒng|vaso sanitário|toilet|马 cavalo + 桶 balde
+马车|mǎchē|carruagem|carriage|马 cavalo + 车 veículo
