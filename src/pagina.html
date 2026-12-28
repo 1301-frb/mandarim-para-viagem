@@ -128,7 +128,8 @@ li>.abre{grid-column:1/-1}
 .letras dt{font-size:32px;line-height:1.2}.letras dd{margin:0;font-size:15px}
 .fala .letras div{border-color:var(--bg)}
 .zh mark{background:var(--sun);color:#241211;border-radius:5px;padding:0 3px}
-.tempos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:480px;margin:0 0 10px}
+.tempos{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+#contar{flex:1;display:flex;gap:6px}#contar [data-faz=conta]{background:var(--sun);color:#241211}
 .tempos button{background:var(--soft);font-weight:600;padding:0 4px}.tempos [aria-pressed=true]{background:var(--red);color:#fff}
 .conto{max-width:760px;margin:auto}.conto .py,.conto .som{display:block}.conto ul{display:block;margin-top:16px}
 li.agora{box-shadow:-10px 0 0 var(--bg),-14px 0 0 var(--red)}
@@ -161,7 +162,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 #gs{font:italic 400 19px/1.4 system-ui,sans-serif;color:#6d5552}
 .dlg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:560px;width:100%;margin:auto}
 .dlg button{background:#fdefed;color:#241211;min-height:54px}.dlg #gn{background:var(--red);color:#fff}
-@media(max-width:600px){html{scroll-padding-top:172px}header .w{padding-block:20px;gap:12px}.zh{font-size:27px}header #modos{flex-wrap:wrap;padding-bottom:10px}#modos button{flex:1 1 auto;border-radius:10px;padding:0 8px;min-height:46px;font-size:15px}.no .p{font-size:14px;letter-spacing:-.02em}}
+@media(max-width:600px){#contar button{padding:0 10px}#ritmo:has(#contar:not([hidden])) [data-ritmo]{padding:0 10px}html{scroll-padding-top:172px}header .w{padding-block:20px;gap:12px}.zh{font-size:27px}header #modos{flex-wrap:wrap;padding-bottom:10px}#modos button{flex:1 1 auto;border-radius:10px;padding:0 8px;min-height:46px;font-size:15px}.no .p{font-size:14px;letter-spacing:-.02em}}
 </style>
 </head>
 <body>
@@ -175,7 +176,8 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 <nav aria-label="Temas e busca"><div class="w">
 <input id="q" type="search" placeholder="Buscar: banheiro, avião, duoshao…" aria-label="Buscar frase ou palavra" autocomplete="off">
 <div id="temas"></div>
-<div id="ritmo"><span>Velocidade do som</span><button data-ritmo="n">Normal</button><button data-ritmo="l">Lento</button></div>
+<div class="tempos" id="tempos" hidden><button data-faz="tempo" data-i="0">Presente</button><button data-faz="tempo" data-i="1">Passado</button><button data-faz="tempo" data-i="2">Futuro</button></div>
+<div id="ritmo"><span>Velocidade do som</span><div id="contar" hidden><button data-faz="conta" aria-label="Ouvir a história">Ouvir</button><button data-faz="repete" aria-label="Ouvir e repetir">Repetir</button></div><button data-ritmo="n">Normal</button><button data-ritmo="l">Lento</button></div>
 </div></nav>
 <main class="w" id="lista"></main>
 <div class="guia"><div class="w">
@@ -316,6 +318,7 @@ function mostra(){
   para();
   const lista=!telas[modo];
   $('q').hidden=!lista;$('temas').hidden=modo==='revisao';
+  $('tempos').hidden=$('contar').hidden=modo!=='historias';document.querySelector('#ritmo>span').hidden=modo==='historias';
   document.querySelectorAll('[data-modo]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.modo===modo));
   document.querySelectorAll('[data-aba]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.aba===aba[modo]));
   vistos=[];centra(!novas);novas=false;
@@ -341,14 +344,13 @@ const porPalavra=f=>f.forma?.length?`<details class="abre"><summary>Palavra por 
 const mistura=l=>{l=[...l];for(let i=l.length;i>1;){const j=Math.floor(Math.random()*i--);[l[i],l[j]]=[l[j],l[i]]}return l};
 
 // Histórias: as mesmas frases em presente, passado e futuro.
-const TEMPOS=[['Presente','Amarelo mostra o que se repete: 每天 é “todo dia”. O verbo fica sozinho.'],['Passado','Amarelo mostra o que indica o passado: a data no começo e 了 depois do verbo.'],['Futuro','Amarelo mostra o que indica o futuro: a data no começo e 会 antes do verbo.']];
+const TEMPOS=['Amarelo mostra o que se repete: 每天 é “todo dia”. O verbo fica sozinho.','Amarelo mostra o que indica o passado: a data no começo e 了 depois do verbo.','Amarelo mostra o que indica o futuro: a data no começo e 会 antes do verbo.'];
 const MARCAS=/每天(早上|晚上)?|[昨明]天(早上|晚上)?|[每上下]个星期.|每年|去年|明年|会|(?<!太贵)了/g;
 let tempo=0;
 function mostraHistoria(){
   const h=D.historias.find(h=>h.id===aba.historias);
-  $('lista').innerHTML=`<section class="conto"><div class="top"><h2>${esc(h.pt)}</h2></div><p class="sub"><span lang="en">${esc(h.en)}</span>. ${esc(h.texto)}</p>
-<div class="tempos">${TEMPOS.map(([t],i)=>`<button data-faz="tempo" data-i="${i}" aria-pressed="${i===tempo}">${t}</button>`).join('')}</div><p class="sub">${TEMPOS[tempo][1]}</p>
-<div class="acoes"><button class="forte" data-faz="conta">Ouvir a história</button><button data-faz="repete">Ouvir e repetir</button></div>
+  document.querySelectorAll('#tempos button').forEach((b,i)=>b.setAttribute('aria-pressed',i===tempo));
+  $('lista').innerHTML=`<section class="conto"><div class="top"><h2>${esc(h.pt)}</h2></div><p class="sub"><span lang="en">${esc(h.en)}</span>. ${esc(h.texto)}</p><p class="sub">${TEMPOS[tempo]} Em “Repetir”, há uma pausa depois de cada frase para você falar.</p>
 <ul>${h.tempos[tempo].map(([id,pt,en],i)=>{
     const f=porId[id],igual=tempo&&h.tempos[0][i][0]===id;
     return `<li data-id="${id}"><div><div class="pt">${esc(pt)}</div><div class="en" lang="en">${esc(en)}</div>${texto(f,MARCAS)}</div><div class="ac"><button class="n" data-som="${id}-n" aria-label="Ouvir normal: ${esc(pt)}">${icone}Normal</button><button class="l" data-som="${id}-l" aria-label="Ouvir lento: ${esc(pt)}">${icone}Lento</button></div>${igual?'<div class="nota">Igual ao presente: o tempo já ficou claro na primeira frase.</div>':''}${porPalavra(f)}${letras(f)}</li>`;
@@ -422,7 +424,13 @@ function pintaCena(){
 const proxima=c=>D.cenas[(D.cenas.indexOf(c)+1)%D.cenas.length];
 const vaiPara=i=>document.querySelector(`.fala[data-i="${i}"]`)?.scrollIntoView({block:'start',behavior:semMovimento()?'auto':'smooth'});
 const faz={
-  tempo(b){para();tempo=+b.dataset.i;mostraHistoria()},
+  tempo(b){
+    // Continua na mesma frase, agora no outro tempo.
+    const linhas=()=>[...$('lista').querySelectorAll('li')],base=document.querySelector('nav').getBoundingClientRect().bottom;
+    const i=linhas().findIndex(l=>l.getBoundingClientRect().bottom>base+40),antes=linhas()[i].getBoundingClientRect().top;
+    para();tempo=+b.dataset.i;mostraHistoria();
+    if(antes<base+80)scrollBy(0,linhas()[i].getBoundingClientRect().top-antes);
+  },
   conta(b){contaHistoria(b,false)},repete(b){contaHistoria(b,true)},
   abre(b){const p=papos[b.dataset.cena];if(p&&!p.respostas.length)delete papos[b.dataset.cena];vaiAba(b.dataset.cena)},
   comeca(){cena.comecou=true;pintaCena();sobe();toca(cena.falas[0].id+'-'+ritmo)},
@@ -568,6 +576,7 @@ $('ritmo').addEventListener('click',e=>{
   try{localStorage.setItem('mandarim-ritmo',ritmo)}catch{}
 });
 mostraRitmo();
+document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-faz]');if(b)faz[b.dataset.faz](b)});
 let atual=null;
 $('lista').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
