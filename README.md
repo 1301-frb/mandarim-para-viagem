@@ -1,6 +1,6 @@
 # Mandarim para viagem
 
-Guia de mandarim para usar na China: 140 frases do dia a dia, 367 palavras e expressões de vocabulário, seis histórias em presente, passado e futuro, classes de palavras com as formas dos verbos, dez conversas em que você escolhe a resposta, 23 mapas mentais com fotos e uma revisão diária. Tudo em português, inglês, caracteres chineses e pinyin, com áudio normal e lento.
+Guia de mandarim para usar na China: 140 frases do dia a dia, 367 palavras e expressões de vocabulário, seis histórias em presente, passado e futuro, classes de palavras com as formas dos verbos, 73 ideogramas com desenhos para lembrar, dez conversas em que você escolhe a resposta, 23 mapas mentais com fotos e uma revisão diária. Tudo em português, inglês, caracteres chineses e pinyin, com áudio normal e lento.
 
 **Para usar:** abra o `index.html`. Ele é um arquivo único, com os áudios dentro, e funciona sem internet. No celular, abra a [página publicada](https://1301-frb.github.io/mandarim-para-viagem/) e toque em **Instalar no celular**, ou baixe o arquivo e abra com o Chrome.
 
@@ -13,6 +13,7 @@ Guia de mandarim para usar na China: 140 frases do dia a dia, 367 palavras e exp
 - `src/historias.txt`: as histórias, com cada frase nos três tempos
 - `src/classes.txt`: as classes de palavras, os verbos e os adjetivos
 - `src/caracteres.txt`: de onde vem cada caractere
+- `src/ideogramas.txt`: os ideogramas e as peças de cada desenho, que `src/desenho.py` transforma em SVG por cima dos traços de `src/tracos.json`
 - `src/mapas.txt`: os mapas mentais
 - `src/fotos.json` e `fotos/`: as fotos dos mapas, com autor, origem e licença
 - `src/novidades.txt`: a versão mostrada no topo e o que mudou
@@ -27,5 +28,7 @@ Os áudios seguem a ordem das listas, então acrescente itens novos no fim do ar
 A voz é sintética, feita com o modelo aberto [Kokoro v1.1-zh](https://huggingface.co/hexgrad/Kokoro-82M-v1.1-zh) (Apache 2.0).
 
 A explicação dos caracteres parte do dicionário do [Make Me a Hanzi](https://github.com/skishore/makemeahanzi), revisada à mão.
+
+Os traços em `src/tracos.json` vêm do `graphics.txt` do mesmo projeto, tirado das fontes Arphic PL KaitiM GB e UKai, com a [Arphic Public License](licencas/ARPHICPL.TXT). Aqui ficaram só os caracteres usados e o centro de cada traço, com o eixo vertical invertido.
 
 As fotos vêm do conjunto [Open Images](https://storage.googleapis.com/openimages/web/index.html), com licença [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/), e foram recortadas. Os autores estão em `src/fotos.json` e embaixo de cada mapa.

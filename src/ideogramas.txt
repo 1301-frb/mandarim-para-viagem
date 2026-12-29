@@ -1,0 +1,162 @@
+# Ideogramas com desenho. "@" abre um grupo: id|português|inglês
+# Cada ideograma tem duas linhas: caractere|pinyin|português|inglês|como ligar o desenho ao sentido
+# e o desenho, em peças separadas por ";", numa folha de 1024 por 1000. Os traços do caractere
+# (src/tracos.json) vão por cima; o que vem depois de "/" vai por cima dos traços.
+#   o cor x y rx [ry]        elipse             r cor x y largura altura [canto]   retângulo
+#   f cor caminho            forma cheia        t cor grossura caminho             linha
+#   u cor grossura 1 2 …     engrossa os traços de número 1, 2… do caractere
+#   h cor x y raio           cabeça, com a cor do cabelo       v x y raio          olho aberto
+#   p x y largura altura     pinheiro
+# Cores: R vermelho Y amarelo O laranja G verde D verde-escuro B azul N azul-escuro M marrom P pele C cinza W branco K preto S areia I rosa
+@natureza|Natureza|Nature
+日|rì|sol, dia|sun, day|Um sol quadrado. O traço do meio é a linha do horizonte. Nas datas, marca o dia: 5日.
+t O 46 M485 60 V-10 M485 1010 V950 M20 490 H-30 M990 490 H930 M150 150 L95 95 M825 150 L880 95 M150 830 L95 885 M825 830 L880 885;o Y 485 490 400
+月|yuè|lua, mês|moon, month|Uma lua crescente em pé. Os dois traços de dentro são nuvens que passam na frente. Nas datas, 3月 é março.
+o B 500 490 490;f Y M690 40 C300 -10 60 330 120 900 C330 1000 620 960 760 800 C560 760 470 600 480 430 C485 260 560 130 690 40;o W 830 260 22;o W 880 480 16;o W 780 640 20
+山|shān|montanha|mountain|Três picos: o do meio é o mais alto.
+r B -30 -90 1080 1060 60;f G M0 940 L190 420 L320 640 L490 40 L680 620 L830 340 L1010 940 Z;f W M490 40 L425 265 L470 235 L500 285 L535 235 L567 275 Z;f W M190 420 L150 535 L190 510 L232 520 Z;f W M830 340 L784 470 L830 440 L870 465 Z
+水|shuǐ|água|water|Um rio no meio e a água espirrando para os dois lados.
+f G M0 60 H1010 V980 H0 Z;f B M330 60 C420 250 250 420 330 600 C400 760 240 860 200 980 H800 C740 830 640 760 690 600 C760 420 590 250 660 60 Z;f B M30 380 C200 330 330 420 400 420 L380 560 C250 700 150 840 30 860 Z;f B M560 440 C700 330 800 200 900 220 L980 820 C800 760 650 640 560 540 Z;t W 16 M560 120 C600 250 540 330 580 420 M600 720 C640 800 660 860 700 920 M130 480 C200 440 260 470 300 460
+火|huǒ|fogo|fire|Uma fogueira: a chama no meio e uma faísca de cada lado.
+t M 90 M140 960 L860 860 M140 860 L860 960;f O M440 0 C520 160 640 220 690 330 C740 280 760 230 780 200 C900 420 960 640 840 800 C740 930 260 930 170 800 C70 640 130 440 220 300 C250 360 280 400 320 420 C400 300 400 140 440 0;f Y M450 330 C500 460 680 560 660 720 C640 860 370 860 340 720 C320 580 430 480 450 330
+木|mù|árvore, madeira|tree, wood|Uma árvore: o tronco no meio, os galhos e as raízes abertas.
+p 485 10 960 960
+林|lín|bosque|woods|Duas árvores (木 + 木) fazem um bosque.
+p 265 60 560 880;p 660 20 700 960
+森|sēn|floresta|forest|Três árvores (木 + 木 + 木) fazem uma floresta.
+p 490 0 640 560;p 270 430 560 540;p 660 430 660 540
+雨|yǔ|chuva|rain|Uma nuvem em cima e quatro gotas caindo.
+o C 250 200 200 150;o C 500 130 250 170;o C 770 210 200 150;f C M80 200 H950 V310 H80 Z;t B 105 M330 470 L405 560 M330 640 L396 700 M598 470 L697 520 M598 610 L687 670;t B 30 M250 860 L230 920 M420 830 L400 900 M590 830 L570 900 M760 860 L740 920 M60 420 L45 480 M950 420 L935 480
+云|yún|nuvem|cloud|Duas camadas de nuvem em cima e o vento enrolando embaixo.
+o B 300 330 230 190;o B 540 200 280 210;o B 780 340 220 180;f B M120 330 H950 V520 H120 Z;t C 40 M130 660 H330 M100 800 H230 M880 640 H990 M900 960 H700
+土|tǔ|terra, chão|earth, ground|Um broto saindo do chão.
+f M M0 740 C250 690 750 690 1010 740 V960 H0 Z;f G M490 420 C300 440 180 330 190 210 C360 200 480 280 490 420;f G M500 380 C520 220 660 150 800 180 C790 330 660 400 500 380;o S 200 850 30 18;o S 480 900 34 20;o S 780 860 30 18
+石|shí|pedra|stone|Um barranco em cima e uma pedra (口) que rolou para baixo.
+f M M60 130 H960 V260 L520 270 C400 480 230 680 40 880 Z;o C 575 670 300 250;t W 22 M420 540 C470 480 540 460 610 465;f G M40 910 H1000 V970 H40 Z
+田|tián|campo, plantação|field|Uma plantação vista de cima, dividida em quatro canteiros.
+r M 120 180 730 660 30;r G 200 250 250 190 14;r G 530 240 230 200 14;r G 230 530 220 180 14;r G 530 530 210 170 14;t D 22 M250 410 V330 M320 410 V320 M390 410 V320 M580 400 V310 M650 400 V300 M715 400 V310 M280 690 V610 M340 690 V600 M400 690 V610 M580 680 V600 M640 680 V590 M695 680 V600
+@corpo|Pessoas e corpo|People and body
+人|rén|pessoa|person|Uma pessoa andando, com as duas pernas abertas.
+u N 150 1 2;t P 70 M470 330 L240 470 M500 330 L760 420;r R 390 210 190 270 60;h M 482 65 90
+大|dà|grande|big|Uma pessoa de braços bem abertos: “era deste tamanho!”
+u R 130 1;u N 140 2 3;r R 380 260 180 240 50;o P 200 440 55;o P 830 385 55;h M 462 0 90
+小|xiǎo|pequeno|small|Um pinguim pequeno, com as duas asinhas abertas.
+u N 130 2 3;o N 500 480 230 400;o W 500 560 150 290;f O M455 215 L545 215 L500 285 Z;o O 400 900 90 35;o O 600 900 90 35/v 425 170 32;v 575 170 32
+女|nǚ|mulher|woman|Uma mulher dançando: os braços abertos e as pernas cruzadas. Aparece na porta do banheiro feminino.
+f R M400 230 H620 L700 480 L860 860 H190 L340 480 Z;t P 90 M110 470 L400 420 M620 420 L910 440;t P 80 M330 860 V950 M700 860 V950;h M 442 0 90
+子|zǐ|criança|child|Um bebê enrolado na manta, com os braços abertos.
+r B 330 380 330 560 150;u P 100 3;o O 490 185 225;o P 480 215 185/o K 380 240 18;o K 490 240 18;t K 16 M395 310 Q435 350 475 310
+口|kǒu|boca|mouth|Uma boca bem aberta.
+f R M40 510 C160 170 380 230 500 280 C620 220 850 170 980 510 C850 960 170 960 40 510;f K M190 500 C300 300 720 300 830 500 C740 790 280 790 190 500;f W M270 410 C400 320 620 320 750 410 L700 470 H320 Z;o I 510 660 170 80
+目|mù|olho|eye|Um olho em pé. Os traços de dentro são a pupila.
+f W M470 -10 C880 230 880 750 470 990 C70 750 70 230 470 -10;o B 470 490 215;o K 470 490 95;o W 520 440 32;t K 24 M770 220 L870 150 M830 380 L950 340 M840 580 L960 610 M780 760 L880 830;t K 10 M470 -10 C880 230 880 750 470 990 C70 750 70 230 470 -10
+耳|ěr|orelha|ear|Uma orelha: a parte de fora comprida e as dobras dentro.
+f P M250 60 C600 -60 930 60 880 420 C850 640 700 640 680 800 C660 1010 380 1020 330 860 C300 740 200 640 200 400 C190 250 190 130 250 60;t O 34 M330 210 C520 80 780 140 760 400 C750 540 640 560 610 680
+手|shǒu|mão|hand|Uma mão: os traços deitados são as linhas da palma e o do meio desce até o pulso.
+t P 120 M380 480 L230 200 M440 420 L380 60 M530 420 L560 20 M610 440 L730 100;t P 125 M620 660 C740 620 800 540 900 400;f P M320 420 C430 380 580 380 670 440 C740 560 700 760 630 830 V1000 H390 V830 C300 740 270 540 320 420
+心|xīn|coração|heart|Um coração com batidinhas pulando para fora.
+f R M510 960 C100 700 0 420 110 230 C220 60 430 100 510 270 C590 100 810 60 920 230 C1030 420 920 700 510 960;t I 30 M200 290 C230 210 300 190 350 210
+足|zú|pé|foot|O joelho (口) em cima, a perna no meio e o pé embaixo.
+r N 290 60 400 340 90;r P 410 380 200 420 60;f R M80 790 C250 720 380 760 560 700 C680 760 960 760 1000 850 C1000 930 900 930 800 930 H130 C60 930 40 830 80 790
+力|lì|força|strength|Um braço dobrado mostrando o músculo.
+u P 170 1 2;o P 660 330 230 170;t O 20 M560 250 C640 190 760 200 800 290;o P 500 780 120 95
+@animais|Animais|Animals
+马|mǎ|cavalo|horse|Um cavalo olhando para a esquerda: cabeça, pescoço, corpo e as patas.
+t M 74 M400 720 V930 M520 720 V950 M660 720 V930 M760 700 V930;f M M130 230 L330 90 L420 30 L440 110 L700 130 L720 420 L850 470 V760 H340 L350 420 L280 330 L160 330 Z;t K 40 M700 110 C780 200 760 300 790 420;t K 40 M850 500 C960 560 930 700 960 800;o K 160 270 14/v 350 185 26
+牛|niú|boi|ox|A cabeça de um boi: um chifre em cima, as orelhas para os lados.
+t S 80 M300 330 C180 260 180 130 260 40 M720 330 C840 260 840 130 760 40;o M 160 560 130 70;o M 870 540 130 70;o M 512 540 270 370;o I 512 780 200 130;o K 440 780 24 32;o K 590 780 24 32/v 390 450 44;v 630 450 44
+羊|yáng|ovelha|sheep|Uma ovelha: os dois risquinhos de cima são as orelhas em pé.
+o C 300 330 170;o C 500 260 190;o C 710 320 170;o C 240 540 170;o C 790 540 170;o C 320 740 170;o C 700 740 170;o C 510 810 170;u C 90 1 2;o S 512 540 200 290/v 435 480 34;v 610 480 34;t K 18 M470 730 Q512 770 555 730
+鱼|yú|peixe|fish|Um peixe em pé: a cabeça em cima, as escamas no meio e o rabo embaixo.
+f O M470 700 L70 930 H980 L560 700 Z;f B M460 -20 C850 160 860 560 520 790 C160 560 160 180 460 -20;f O M790 330 L960 440 L780 530 Z;f O M220 330 L60 440 L230 530 Z;t W 14 M360 470 Q400 510 440 470 M560 470 Q600 510 640 470 M370 580 Q410 620 450 580 M540 580 Q580 620 620 580/v 420 150 36
+鸟|niǎo|pássaro|bird|Um pássaro de perfil: o ponto dentro da cabeça é o olho.
+f O M260 190 L60 270 L270 330 Z;f R M330 90 L380 -10 L450 60 L520 -20 L540 90 Z;o Y 470 260 230;f Y M290 330 C260 700 420 830 660 830 C880 830 940 640 900 480 C760 540 680 480 660 330 Z;t O 30 M480 820 V930 M600 830 V940 M430 940 H520 M550 950 H640/o W 425 310 40;o K 418 314 20
+虫|chóng|bicho, inseto|insect|Uma lagarta: a cabeça redonda (口) e o corpo comprido embaixo.
+o G 220 830 120;o D 370 800 125;o G 530 780 125;o D 690 770 125;o G 840 830 110;o G 490 440 290;t D 24 M400 170 C360 80 300 50 250 50 M580 170 C620 80 680 50 730 50;o D 250 50 30;o D 730 50 30/v 395 400 44;v 590 390 44
+虎|hǔ|tigre|tiger|Um tigre: as listras da testa, os bigodes e a boca.
+o O 180 170 120;o O 840 170 120;o O 510 500 460 450;o W 510 730 230 170;f K M465 610 H555 L510 670 Z;t K 30 M70 480 L170 500 M60 580 L160 580 M960 480 L860 500 M970 580 L870 580/o W 330 500 45;o K 335 505 24;o W 710 500 45;o K 705 505 24
+@coisas|Comida e coisas|Food and things
+门|mén|porta|door|O vão de uma porta, com a porta aberta de um lado.
+r M 110 60 800 880 20;r S 220 190 580 750;f O M220 190 L430 290 V900 L220 940 Z;o Y 385 600 24
+车|chē|carro, veículo|vehicle|Uma carroça vista de cima: o eixo no meio e uma roda de cada lado.
+r K 60 470 120 420 50;r K 880 450 120 420 50;r Y 260 180 500 640 40;r O 300 220 420 130 30;t M 40 M300 0 V180 M720 0 V180
+伞|sǎn|guarda-chuva|umbrella|Um guarda-chuva aberto, com o cabo no meio.
+f R M20 540 C80 160 330 20 495 20 C680 20 930 160 1000 500 C900 420 790 430 700 510 C620 430 420 430 330 520 C230 440 110 450 20 540;t M 60 M500 500 V880 C500 980 360 980 350 880;t B 30 M60 660 L40 720 M160 760 L140 820 M900 720 L880 780 M960 600 L945 650
+刀|dāo|faca|knife|Uma faca larga de cozinha, com a lâmina virada para baixo.
+f C M170 210 L800 160 C830 420 760 640 560 830 L90 860 C260 640 330 460 330 330 L170 330 Z;t M 110 M820 190 L960 60;t W 24 M740 260 C740 460 660 620 540 740
+米|mǐ|arroz|rice|Grãos de arroz espalhados para todos os lados.
+u Y 120 1 2 3 4 5 6;t W 60 M480 160 V250 M485 740 V830 M250 460 H310 M690 420 H750 M330 270 L345 295 M640 270 L670 235 M270 720 L320 680 M700 690 L760 725
+茶|chá|chá|tea|Folhas (艹) em cima e, embaixo, a tampa e a xícara.
+f G M330 260 C170 270 90 180 90 70 C240 60 330 130 330 260;f G M610 250 C620 100 730 40 900 60 C890 210 780 270 610 250;f D M480 230 C390 160 390 60 470 0 C550 60 560 160 480 230;f R M100 600 C250 400 770 400 920 600 Z;f B M170 600 H850 C850 860 730 970 510 970 C290 970 170 860 170 600;t B 50 M850 670 C1010 650 1000 840 800 830
+酒|jiǔ|bebida alcoólica|alcohol|Gotas (氵) à esquerda e uma garrafa cheia à direita.
+f B M250 60 C330 170 340 250 260 250 C170 250 180 160 250 60;f B M170 290 C250 390 260 470 180 470 C90 470 100 390 170 290;f B M170 580 C290 720 300 860 180 860 C60 860 70 720 170 580;r G 520 20 210 200 30;f G M520 180 H730 C740 300 880 300 880 420 V880 C880 930 850 950 810 950 H440 C400 950 370 930 370 880 V420 C370 300 510 300 520 180;f R M420 620 H830 V870 C830 890 820 900 800 900 H450 C430 900 420 890 420 870 Z
+果|guǒ|fruta|fruit|Uma árvore com as frutas em cima (田) e o tronco embaixo.
+r M 430 540 130 430 40;o D 250 350 210;o D 480 200 260 200;o D 730 340 220;o D 490 460 330 180;o R 375 245 62;o R 575 230 62;o R 395 360 58;o R 570 345 58;o R 170 380 50;o R 830 350 50
+肉|ròu|carne|meat|Um bife: os traços de dentro são as fibras da carne.
+f R M140 250 C300 60 780 60 900 260 C960 500 940 800 800 900 C600 990 300 990 150 850 C60 680 60 400 140 250;t I 40 M170 300 C320 130 740 130 850 300 C890 500 880 740 770 840 C600 910 330 910 200 800 C130 660 130 440 170 300;o W 730 720 80 60
+衣|yī|roupa|clothes|Uma roupa no cabide: a gola em cima, as mangas e a barra aberta.
+f B M400 170 L620 160 L960 400 L880 560 L700 440 L880 900 H140 L330 460 L130 590 L50 440 Z;t K 22 M500 160 V80 C500 30 580 20 580 70;f W M400 170 L510 330 L620 160 Z
+网|wǎng|rede, internet|net|Uma rede de pesca com um peixe preso.
+r B 130 150 770 760 60;t W 16 M200 300 L820 840 M200 520 L560 850 M420 200 L830 600 M830 300 L250 850 M830 520 L500 850 M600 200 L200 600;f O M330 540 C430 400 620 420 700 540 C620 660 430 680 330 540;f O M340 540 L220 450 V640 Z;o K 630 520 18
+贝|bèi|concha|shell|Uma concha. No passado, conchas eram dinheiro, por isso 贝 aparece em 贵 (caro).
+f I M510 960 C200 830 20 560 100 320 C190 60 380 30 510 30 C640 30 830 60 920 320 C1000 560 820 830 510 960;t O 20 M510 940 L230 180 M510 940 L380 90 M510 940 L640 90 M510 940 L800 180 M510 940 L110 400 M510 940 L910 400;r O 410 890 200 90 30
+弓|gōng|arco|bow|Um arco de flecha dobrado, pronto para atirar.
+t C 14 M330 60 L170 500 L330 950;t M 80 M330 60 C500 60 720 180 700 330 C690 430 820 460 820 520 C820 600 760 640 740 720 C700 900 480 950 330 950;t O 34 M170 500 H940;f R M1010 500 L900 440 V560 Z;f R M170 500 L90 440 H190 L240 500 L190 560 H90 Z
+舟|zhōu|barco|boat|Um barco a remo visto de cima: o traço comprido é o remo.
+f B M0 0 H1010 V1000 H0 Z;t W 14 M50 200 Q100 170 150 200 M860 200 Q910 170 960 200 M40 760 Q90 730 140 760 M880 850 Q930 820 980 850;f M M490 0 C790 200 830 720 590 980 H390 C160 720 200 200 490 0;f O M490 110 C700 260 730 700 550 900 H430 C250 700 290 260 490 110;u M 60 5;o M 90 545 90 50;o M 940 505 90 50
+电|diàn|eletricidade|electricity|Um aparelho com o fio saindo por baixo, até a tomada.
+t N 74 M485 640 V790 C485 900 860 900 890 700;r N 840 560 110 130 20;t N 24 M870 560 V500 M920 560 V500;r Y 170 210 590 530 60;f R M540 250 L340 510 H450 L400 700 L620 430 H500 Z
+@placas|Placas e lugares|Signs and places
+上|shàng|em cima, subir|up|Uma seta para cima, acima do chão.
+r M 60 770 910 170 20;f R M490 -10 L760 270 H590 V740 H390 V270 H220 Z
+下|xià|embaixo, descer|down|Uma seta para baixo, embaixo do teto.
+r M 50 30 930 170 20;f R M515 990 L780 700 H615 V230 H415 V700 H250 Z
+中|zhōng|meio, China|middle|Uma flecha que acerta bem no meio do alvo.
+o R 500 420 430 330;o W 500 420 330 245;o R 500 420 220 160;t M 60 M490 30 V900;f C M490 1000 L410 860 H570 Z;f G M490 10 L390 -40 V60 L490 130 L590 60 V-40 Z
+入|rù|entrar|enter|A entrada de uma tenda. Aparece em 入口, entrada.
+f O M430 90 L1010 900 H20 Z;f K M500 420 L760 900 H270 Z;f Y M500 420 L640 900 H270 Z;t M 30 M430 90 L380 10;f R M380 0 L230 40 L390 90 Z
+出|chū|sair|exit|Uma planta saindo do vaso para fora. Aparece em 出口, saída.
+f M M170 640 H870 L800 950 H240 Z;r O 140 590 760 100 20;f G M490 330 C330 330 200 260 180 100 C350 90 470 180 490 330;f G M510 300 C530 150 670 70 840 90 C830 240 690 320 510 300;f G M480 560 C360 570 260 510 230 400 C370 390 470 450 480 560;f G M510 560 C530 450 640 400 780 410 C760 520 650 570 510 560;t D 40 M495 620 V200
+回|huí|voltar|return|Uma casinha dentro do muro: no fim do dia, a gente volta para casa.
+r G 100 130 820 760 40;r S 260 290 510 450 20;r Y 400 430 210 180;f R M350 440 L505 300 L660 440 Z;r M 470 510 70 100;t M 50 M500 610 V890
+开|kāi|abrir, ligar|open|Um portão aberto, com a luz passando no meio.
+f Y M330 180 H620 V930 H330 Z;f M M330 180 L90 90 V990 L330 930 Z;f M M620 180 L920 90 V990 L620 930 Z;o Y 280 580 22;o Y 675 580 22
+关|guān|fechar, desligar|close|Alguém de braços abertos na frente da porta: fechado!
+r M 130 20 780 940 20;t K 12 M520 20 V960;u R 120 4;u N 120 5 6;r R 420 390 190 230 50;o P 150 580 50;o P 890 550 50;h K 512 230 115
+高|gāo|alto|tall|Uma torre alta: o telhado em cima, a janela e a porta embaixo.
+f R M500 -30 L920 210 H90 Z;r S 330 210 330 230;r B 400 300 210 110;f R M330 430 H680 L850 540 H160 Z;r S 190 540 660 400;r M 390 620 240 320 20
+国|guó|país|country|Um tesouro (玉, jade) guardado dentro dos muros do país.
+r C 90 90 860 860 20;r C 90 30 120 100;r C 300 30 120 100;r C 510 30 120 100;r C 830 30 120 100;r S 230 220 560 580;f G M400 250 H620 L740 420 L510 780 L280 420 Z;f W M420 290 H510 L400 410 H330 Z
+飞|fēi|voar|fly|Um pássaro com a asa aberta e duas penas.
+f B M20 260 C250 180 500 210 740 200 L980 120 L900 280 C900 500 930 640 1000 760 C800 760 640 640 560 420 C400 440 200 400 20 260;f N M600 380 L900 300 L880 600 L690 640 Z;t W 14 M100 800 Q200 740 300 800 M330 700 Q410 650 490 700/v 850 205 22
+店|diàn|loja|shop|Uma loja: o toldo em cima e a caixa registradora (口) embaixo.
+r Y 200 260 730 690;f R M170 180 H950 L1000 360 H130 Z;f W M326 180 H482 L478 360 H304 Z;f W M638 180 H794 L826 360 H652 Z;r M 330 640 480 310 20;r B 400 700 330 150 10
+@somados|Dois em um|Two in one
+休|xiū|descansar|rest|Uma pessoa (人) encostada numa árvore (木): pausa para descansar.
+p 590 0 760 970;u N 110 1 2;r R 190 230 130 280 50;h M 291 45 85
+好|hǎo|bom|good|Uma mãe (女) com o filho (子): coisa boa.
+f R M190 260 H340 L500 860 H40 Z;u P 60 3;h M 282 25 85;r B 580 480 190 440 90;u P 70 6;o O 640 275 145;o P 635 295 118/o K 565 300 13;o K 640 300 13;t K 12 M575 350 Q602 375 630 350
+家|jiā|casa, família|home|Um telhado (宀) e um porco (豕) embaixo: a casa com a sua criação.
+f R M500 -20 L1000 300 H20 Z;r S 110 300 800 660;o I 480 610 290 230;t I 70 M330 780 V920 M620 780 V920;f I M250 420 L230 290 L370 380 Z;f I M590 370 L710 290 L720 440 Z;t I 30 M770 600 C860 560 860 680 800 660;o R 400 660 110 75;o K 365 660 16 24;o K 435 660 16 24/v 330 530 30;v 500 520 30
+安|ān|paz, segurança|peace, safety|Uma mulher (女) debaixo do telhado (宀): em casa e em paz. Aparece em 安检, a revista na entrada do metrô.
+f R M510 -30 L1000 300 H20 Z;r S 120 300 790 660;f N M400 580 H590 L820 940 H180 Z;u P 70 6;h M 445 275 72
+看|kàn|olhar, ver|look|A mão (手) acima do olho (目), fazendo sombra para enxergar longe.
+f W M200 690 C340 440 700 440 850 690 C700 980 340 980 200 690;o B 515 690 175;o K 515 690 75;t K 10 M200 690 C340 440 700 440 850 690 C700 980 340 980 200 690;u P 100 1 2 3;r R 0 360 120 150 30
+明|míng|claro, brilhante|bright|O sol (日) e a lua (月) juntos: muita luz.
+t O 34 M265 90 V30 M60 200 L20 160 M265 720 V780 M60 610 L20 650 M10 400 H-30;o Y 270 400 255;f Y M880 20 C560 40 470 440 480 960 C640 990 850 960 930 850 C790 760 730 600 740 430 C745 270 790 120 880 20
+坐|zuò|sentar|sit|Duas pessoas (人 + 人) sentadas no chão (土).
+f G M0 800 C250 750 780 750 1010 800 V980 H0 Z;r M 130 640 750 80 20;t M 50 M200 700 V860 M810 700 V860;u N 80 1 2;u R 80 3 4;h M 305 175 75;h K 700 140 75
+从|cóng|de, seguir|from, follow|Uma pessoa atrás da outra: seguir, vir de algum lugar.
+u R 110 1 2;h M 257 110 85;u N 120 3 4;h K 593 45 90
+众|zhòng|multidão|crowd|Três pessoas (人 + 人 + 人) já são uma multidão.
+u R 90 1 2;h M 500 20 80;u N 90 3 4;h K 326 415 72;u G 90 5 6;h O 640 408 72
+男|nán|homem|man|A força (力) trabalhando no campo (田). Aparece na porta do banheiro masculino.
+r M 210 100 510 380 20;r G 270 160 190 120 10;r G 520 150 150 120 10;r G 290 320 170 100 10;r G 520 310 140 100 10;u P 130 6 7;o P 730 640 130 110
+囚|qiú|preso|prisoner|Uma pessoa (人) dentro de quatro paredes (囗).
+r C 150 90 740 860 20;r S 260 200 530 600;u O 100 3 4;h K 517 220 58;t C 26 M330 200 V800 M430 200 V800 M620 200 V800 M720 200 V800
+见|jiàn|ver, encontrar|see|Um olho com duas pernas, que vai até as coisas para ver.
+f W M130 350 C280 60 740 60 890 350 C740 640 280 640 130 350;o B 510 350 170;o K 510 350 75;t K 10 M130 350 C280 60 740 60 890 350 C740 640 280 640 130 350;u P 80 3 4;o R 120 920 110 50;o R 900 870 110 60
+笑|xiào|rir, sorrir|laugh, smile|Um rosto rindo: em cima, os olhinhos apertados; embaixo, a boca aberta.
+o Y 505 490 490;f K M230 560 C400 620 640 620 790 540 C780 800 640 900 510 900 C370 900 250 800 230 560;f R M340 800 C430 720 600 720 690 790 C600 910 430 920 340 800;o I 140 520 60 40;o I 880 490 60 40
+哭|kū|chorar|cry|Dois olhos (口口) e uma lágrima, que é o pontinho da direita.
+o Y 500 490 490;o W 335 280 140 130;o W 640 240 130 120;f B M690 360 C790 480 800 560 710 570 C610 570 610 480 690 360;f B M270 420 C350 530 340 600 270 600 C190 600 190 530 270 420;t K 34 M330 860 Q500 740 690 860

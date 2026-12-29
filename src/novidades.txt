@@ -1,4 +1,8 @@
 # O que mudou em cada versão. A primeira é a atual: @número|data
+@2.4|29/12/2026
+Guia Ideogramas: 73 caracteres, cada um com um desenho encaixado nos seus traços
+“Testar a memória” esconde o desenho e o sentido até você tocar
+
 @2.3|28/12/2026
 Histórias: Presente, Passado, Futuro, Ouvir e Repetir ficam sempre visíveis no topo
 Ao trocar o tempo, a história continua na mesma frase

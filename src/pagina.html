@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mandarim para viagem</title>
-<meta name="claude:search" content="Guia de mandarim para viajar pela China, em português, inglês, caracteres chineses e pinyin: frases, vocabulário com a formação de cada palavra, histórias em presente, passado e futuro, classes de palavras com as formas dos verbos, conversas com escolha de resposta, mapas mentais com fotos e revisão diária. Cada item tem áudio normal e lento, busca, marcação do que já foi aprendido e uma tela grande para mostrar o texto a alguém. Página vermelha e branca que funciona sem internet, como um phrasebook de bolso.">
+<meta name="claude:search" content="Guia de mandarim para viajar pela China, em português, inglês, caracteres chineses e pinyin: frases, vocabulário com a formação de cada palavra, histórias em presente, passado e futuro, ideogramas com desenhos para lembrar, classes de palavras com as formas dos verbos, conversas com escolha de resposta, mapas mentais com fotos e revisão diária. Cada item tem áudio normal e lento, busca, marcação do que já foi aprendido e uma tela grande para mostrar o texto a alguém. Página vermelha e branca que funciona sem internet, como um phrasebook de bolso.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c8201a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -143,6 +143,16 @@ li.agora{box-shadow:-10px 0 0 var(--bg),-14px 0 0 var(--red)}
 .modoverbo{border-top:1px solid var(--line);padding:10px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;align-items:center}
 .modoverbo>.quem{grid-column:1/-1}.modoverbo .zh{font-size:24px;min-height:36px}.modoverbo .py{display:block;min-height:0}
 .modoverbo .n{display:flex;align-items:center;gap:7px;padding:0 12px;background:var(--red);color:#fff}.modoverbo .n.toca{background:var(--sun);color:#241211}.modoverbo .n svg{width:15px;height:15px;fill:currentColor}
+.ideos{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.ideo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);background:var(--soft);border-radius:16px;overflow:hidden}
+.glifo{background:none;border-radius:0;display:grid;justify-items:center;align-content:center;padding:8px 4px;line-height:1.3}
+.glifo>b{font-size:clamp(68px,21vw,92px);line-height:1.1;font-weight:500}.glifo .py{min-height:0;text-align:center}
+.ouca{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:7px 14px;border-radius:10px;background:var(--red);color:#fff;font-size:15px}.ouca svg{width:13px;height:13px;fill:currentColor}
+.glifo.toca .ouca{background:var(--sun);color:#241211}
+.figura{background:#fff7ec;display:grid}.figura>*{grid-area:1/1}.figura svg{display:block;width:100%;stroke-linecap:round;stroke-linejoin:round}.figura span{display:none;place-self:center;font-size:64px;color:#c8201a;font-weight:700}
+.tinta{fill:none;stroke:#241211;stroke-width:46}
+.conta{grid-column:1/-1;padding:12px 14px 6px}.conta p{margin:4px 0 8px}.conta .en{font-weight:400;font-size:16px}.conta .forma button{background:var(--bg)}.conta .forma .toca{background:var(--sun)}
+.ideo.oculto .figura svg{visibility:hidden}.ideo.oculto .conta{display:none}.ideo.oculto .figura span{display:block}
 [hidden]{display:none!important}
 .vazio{padding:40px 0;color:var(--mute)}
 .guia{background:var(--soft);margin-top:48px;padding-block:36px 44px}
@@ -162,7 +172,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 #gs{font:italic 400 19px/1.4 system-ui,sans-serif;color:#6d5552}
 .dlg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;max-width:560px;width:100%;margin:auto}
 .dlg button{background:#fdefed;color:#241211;min-height:54px}.dlg #gn{background:var(--red);color:#fff}
-@media(max-width:600px){#contar button{padding:0 10px}#ritmo:has(#contar:not([hidden])) [data-ritmo]{padding:0 10px}html{scroll-padding-top:172px}header .w{padding-block:20px;gap:12px}.zh{font-size:27px}header #modos{flex-wrap:wrap;padding-bottom:10px}#modos button{flex:1 1 auto;border-radius:10px;padding:0 8px;min-height:46px;font-size:15px}.no .p{font-size:14px;letter-spacing:-.02em}}
+@media(max-width:600px){#contar button{padding:0 10px}#ritmo:has(#contar:not([hidden])) [data-ritmo]{padding:0 10px}html{scroll-padding-top:172px}header .w{padding-block:20px;gap:12px}.zh{font-size:27px}header #modos{flex-wrap:wrap;padding-bottom:10px}#modos button{flex:1 1 auto;border-radius:10px;padding:0 6px;min-height:46px;font-size:15px}.no .p{font-size:14px;letter-spacing:-.02em}}
 </style>
 </head>
 <body>
@@ -172,7 +182,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 <p>Comece pelas __ESS__ frases essenciais, ouvindo no lento e repetindo em voz alta. Depois, ouça uma história, treine uma situação por dia, veja um mapa com fotos e faça a revisão de cinco minutos.</p>
 <div id="app" hidden><button id="instalar">Instalar no celular</button><p id="comoinstalar" role="status"></p></div></div>
 <div class="oi" lang="zh-CN" aria-hidden="true">你好</div>
-</div><div class="w" id="modos"><button data-modo="frases">Frases</button><button data-modo="vocab">Vocabulário</button><button data-modo="historias">Histórias</button><button data-modo="classes">Classes</button><button data-modo="cenas">Situações</button><button data-modo="mapas">Mapas</button><button data-modo="revisao">Revisão</button></div></header>
+</div><div class="w" id="modos"><button data-modo="frases">Frases</button><button data-modo="vocab">Vocabulário</button><button data-modo="historias">Histórias</button><button data-modo="classes">Classes</button><button data-modo="ideogramas">Ideogramas</button><button data-modo="cenas">Situações</button><button data-modo="mapas">Mapas</button><button data-modo="revisao">Revisão</button></div></header>
 <nav aria-label="Temas e busca"><div class="w">
 <input id="q" type="search" placeholder="Buscar: banheiro, avião, duoshao…" aria-label="Buscar frase ou palavra" autocomplete="off">
 <div id="temas"></div>
@@ -222,7 +232,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 <footer><div class="w">
 <p>Emergência na China: polícia 110, bombeiros 119, ambulância 120.</p>
 <p>O pinyin mostra bù e yī com o tom que se fala em cada frase. As vozes são geradas por computador. As fotos são reais, com licença <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>, recortadas; o autor de cada uma está embaixo do mapa. Tudo está dentro deste arquivo e funciona sem internet.</p>
-<p>A explicação dos caracteres parte do <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a>, revisada à mão. Só aparece quando há uma origem conhecida ou uma imagem útil para lembrar.</p>
+<p>A explicação dos caracteres parte do <a href="https://github.com/skishore/makemeahanzi">Make Me a Hanzi</a>, revisada à mão. Os traços dos desenhos vêm do mesmo projeto e das fontes Arphic, com <a href="https://github.com/1301-frb/mandarim-para-viagem/blob/main/licencas/ARPHICPL.TXT">licença Arphic</a>. A origem só aparece quando há uma origem conhecida ou uma imagem útil para lembrar.</p>
 </div></footer>
 <button id="nova" hidden>Há uma versão nova. Toque para atualizar</button>
 <dialog id="grande" aria-label="Frase em tela cheia"><div id="gz"><div id="gt" lang="zh-CN"></div><div id="gp"></div><div id="gs"></div></div>
@@ -296,11 +306,12 @@ const abas={
   vocab:[...D.vocab.map(t=>[t.id,t.pt]),['tudo','Todas'],['falta','Falta aprender']],
   historias:D.historias.map(h=>[h.id,h.pt]),
   classes:D.classes.map(c=>[c.id,c.pt]),
+  ideogramas:D.ideogramas.map(g=>[g.id,g.pt]),
   cenas:[['','Todas'],...D.cenas.map(c=>[c.id,c.pt])],
   mapas:D.mapas.map(m=>[m.id,m.zh+' '+m.pt]),
   revisao:[],
 };
-const aba={frases:'ess',vocab:D.vocab[0].id,historias:D.historias[0].id,classes:D.classes[0].id,cenas:'',mapas:D.mapas[0].id};
+const aba={frases:'ess',vocab:D.vocab[0].id,historias:D.historias[0].id,classes:D.classes[0].id,ideogramas:D.ideogramas[0].id,cenas:'',mapas:D.mapas[0].id};
 let modo='frases',vistos=[];
 let novas=true;
 function desenhaAbas(){
@@ -313,7 +324,7 @@ function centra(suave){
   const f=faixa.getBoundingClientRect(),r=b.getBoundingClientRect();
   faixa.scrollTo({left:faixa.scrollLeft+r.left+r.width/2-f.left-f.width/2,behavior:suave&&!semMovimento()?'smooth':'auto'});
 }
-const telas={historias:mostraHistoria,classes:mostraClasse,cenas:mostraCena,mapas:mostraMapa,revisao:mostraRevisao};
+const telas={historias:mostraHistoria,classes:mostraClasse,ideogramas:mostraIdeogramas,cenas:mostraCena,mapas:mostraMapa,revisao:mostraRevisao};
 function mostra(){
   para();
   const lista=!telas[modo];
@@ -391,6 +402,20 @@ $('lista').addEventListener('toggle',e=>{
   if(d.dataset.letras&&d.children.length===1)d.insertAdjacentHTML('beforeend',`<dl class="letras">${[...d.dataset.letras].map(c=>`<div><dt lang="zh-CN">${c}</dt><dd>${esc(D.letras[c])}</dd></div>`).join('')}</dl>`);
 },true);
 
+// Ideogramas: o desenho fica atrás dos traços do caractere, para ligar a forma ao sentido.
+let testando=false;
+function mostraIdeogramas(){
+  const g=D.ideogramas.find(g=>g.id===aba.ideogramas);
+  $('lista').innerHTML=`<section><div class="top"><h2>${esc(g.pt)}</h2><label class="chave"><input type="checkbox" id="testando" ${testando?'checked':''}>Testar a memória</label></div>
+<p class="sub">${testando?'Olhe o caractere, diga o que ele significa e toque nele para conferir.':'O traço preto é o mesmo caractere da esquerda. O desenho força a semelhança para você lembrar; a origem de verdade está embaixo de cada um.'}</p>
+<div class="ideos">${g.itens.map(x=>{const [a,t,b]=x.desenho;return `<article class="ideo${testando?' oculto':''}">
+<button class="glifo" data-faz="descobre" data-som-de="${x.audio}" aria-label="Ouvir ${esc(x.py)}"><b lang="zh-CN">${x.zh}</b><span class="py" lang="zh-Latn">${esc(x.py)}</span><span class="som">${esc(x.som)}</span><span class="ouca">${icone}Ouvir</span></button>
+<div class="figura"><svg viewBox="-70 -130 1160 1160" role="img" aria-label="${esc(x.texto)}">${a}<path class="tinta" d="${t}"/>${b}</svg><span>?</span></div>
+<div class="conta"><div class="pt">${esc(x.pt)} <span class="en" lang="en">${esc(x.en)}</span></div><p>${esc(x.texto)}</p>
+${x.palavras.length?`<div class="forma">${x.palavras.map(id=>{const f=porId[id];return `<button data-card="${id}" aria-label="Ouvir ${esc(f.py)}, ${esc(f.pt)}"><b lang="zh-Latn">${esc(f.py)}</b><i lang="zh-CN">${esc(f.zh)}</i><span class="som">${esc(f.som)}</span>${esc(f.pt)}</button>`}).join('')}</div>`:''}
+${D.letras[x.zh]?`<details class="abre"><summary>Origem de verdade</summary><p>${esc(D.letras[x.zh])}</p></details>`:''}</div></article>`}).join('')}</div></section>`;
+}
+
 // Situações: a outra pessoa fala, você escolhe a resposta e a conversa segue por ela.
 let cena=null;
 const papos={}; // cada conversa continua de onde parou ao trocar de tema
@@ -424,6 +449,7 @@ function pintaCena(){
 const proxima=c=>D.cenas[(D.cenas.indexOf(c)+1)%D.cenas.length];
 const vaiPara=i=>document.querySelector(`.fala[data-i="${i}"]`)?.scrollIntoView({block:'start',behavior:semMovimento()?'auto':'smooth'});
 const faz={
+  descobre(b){const mesmo=b.classList.contains('toca');b.closest('.ideo').classList.remove('oculto');para();if(!mesmo)toca(b.dataset.somDe+'-'+ritmo,b)},
   tempo(b){
     // Continua na mesma frase, agora no outro tempo.
     const linhas=()=>[...$('lista').querySelectorAll('li')],base=document.querySelector('nav').getBoundingClientRect().bottom;
@@ -592,6 +618,7 @@ $('lista').addEventListener('click',e=>{
 });
 $('lista').addEventListener('change',e=>{
   if(e.target.id==='semajuda'){semAjuda=e.target.checked;grava('mandarim-sem-ajuda',semAjuda);pintaCena();return}
+  if(e.target.id==='testando'){testando=e.target.checked;mostraIdeogramas();return}
   if(e.target.id==='esconde'){esconde=e.target.checked;mostraMapa();return}
   if(e.target.type!=='checkbox')return;
   const id=e.target.closest('li').dataset.id;

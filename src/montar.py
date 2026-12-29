@@ -6,6 +6,7 @@ import re
 import unicodedata
 from pathlib import Path
 
+import desenho
 from pronuncia import pronuncia, silabas, todas_as_silabas
 
 AQUI = Path(__file__).resolve().parent
@@ -109,7 +110,7 @@ def nome_do_som(py):
     saida = ""
     for c in unicodedata.normalize("NFD", py.lower()):
         saida += str(TOM[c]) if c in TOM else "v" if c == "\u0308" else c
-    return "p-" + saida.replace("uv", "v")
+    return "p-" + saida.replace("uv", "v").replace(" ", "")
 
 
 def nova_fala(falas, campos, voz):
@@ -267,6 +268,29 @@ def le_mapas(palavras):
     return mapas
 
 
+def le_ideogramas(vocab):
+    """Cada caractere com um desenho atrás dos seus traços e palavras do vocabulário que o usam."""
+    tracos = json.loads((AQUI / "tracos.json").read_text("utf8"))
+    grupos, linhas = [], (AQUI / "ideogramas.txt").read_text("utf8").splitlines()
+    for linha in linhas:
+        if linha[:1] == "@":
+            i, pt, en = linha[1:].split("|")
+            grupos.append({"id": i, "pt": pt, "en": en, "itens": []})
+            ficha = None
+        elif linha[:1] == "#":
+            continue
+        elif ficha is None:
+            ficha = linha.split("|")
+        else:
+            zh, py, pt, en, texto = ficha
+            atras, frente = desenho.desenha(linha, tracos[zh])
+            palavras = [f["id"] for f in vocab if zh in f["zh"] and 1 < len(f["zh"]) < 5]
+            grupos[-1]["itens"].append({"zh": zh, "py": py, "som": pronuncia(py), "pt": pt, "en": en, "texto": texto,
+                                        "desenho": [atras, "".join(tracos[zh]), frente], "palavras": palavras[:3]})
+            ficha = None
+    return grupos
+
+
 def le_novidades():
     versoes = []
     for linha in (AQUI / "novidades.txt").read_text("utf8").splitlines():
@@ -288,10 +312,12 @@ def dados():
     d["classes"] = le_classes(ja_existe, palavras, falas)
     d["falas"] = list(falas.values())
     d["mapas"] = le_mapas(palavras)
+    d["ideogramas"] = le_ideogramas([f for t in d["vocab"] for f in t["frases"]])
+    sozinhos = [x for g in d["ideogramas"] for x in g["itens"]]
     d["fotos"] = {palavras[zh]: f for zh, f in json.loads((AQUI / "fotos.json").read_text("utf8")).items()}
     d["versoes"] = le_novidades()
     itens += d["falas"]
-    d["letras"] = le_caracteres({c for f in itens for c in f["zh"]})
+    d["letras"] = le_caracteres({c for f in itens + sozinhos for c in f["zh"]})
     ja_tem = {}
     for f in itens:
         if f["id"][0] == "a":  # a voz da outra pessoa não serve para os cards
@@ -309,7 +335,7 @@ def dados():
                 novos.setdefault(som, (c, w))
             cards.append((c, w, sig, dentro[0] if dentro else [], som, pronuncia(w)))
         f["forma"] = cards
-    for m in d["mapas"]:
+    for m in d["mapas"] + sozinhos:
         m["audio"] = ja_tem.get(m["py"]) or nome_do_som(m["py"])
         if m["audio"][0] == "p":
             novos.setdefault(m["audio"], (m["zh"], m["py"]))
