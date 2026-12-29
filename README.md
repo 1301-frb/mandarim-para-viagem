@@ -1,6 +1,6 @@
 # Mandarim para viagem
 
-Guia de mandarim para usar na China: 140 frases do dia a dia, 367 palavras e expressões de vocabulário, seis histórias em presente, passado e futuro, classes de palavras com as formas dos verbos, 73 ideogramas com desenhos para lembrar, dez conversas em que você escolhe a resposta, 23 mapas mentais com fotos e uma revisão diária. Tudo em português, inglês, caracteres chineses e pinyin, com áudio normal e lento.
+Guia de mandarim para usar na China: 140 frases do dia a dia, 367 palavras e expressões de vocabulário, seis histórias em presente, passado e futuro, classes de palavras com as formas dos verbos, 273 ideogramas com desenhos para lembrar, dez conversas em que você escolhe a resposta, 23 mapas mentais com fotos e uma revisão diária. Tudo em português, inglês, caracteres chineses e pinyin, com áudio normal e lento.
 
 **Para usar:** abra o `index.html`. Ele é um arquivo único, com os áudios dentro, e funciona sem internet. No celular, abra a [página publicada](https://1301-frb.github.io/mandarim-para-viagem/) e toque em **Instalar no celular**, ou baixe o arquivo e abra com o Chrome.
 
@@ -14,6 +14,7 @@ Guia de mandarim para usar na China: 140 frases do dia a dia, 367 palavras e exp
 - `src/classes.txt`: as classes de palavras, os verbos e os adjetivos
 - `src/caracteres.txt`: de onde vem cada caractere
 - `src/ideogramas.txt`: os ideogramas e as peças de cada desenho, que `src/desenho.py` transforma em SVG por cima dos traços de `src/tracos.json`
+- `src/figuras.txt`: as figuras que se repetem nos desenhos, como sol, casa e mão
 - `src/mapas.txt`: os mapas mentais
 - `src/fotos.json` e `fotos/`: as fotos dos mapas, com autor, origem e licença
 - `src/novidades.txt`: a versão mostrada no topo e o que mudou

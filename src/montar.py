@@ -286,7 +286,8 @@ def le_ideogramas(vocab):
             atras, frente = desenho.desenha(linha, tracos[zh])
             palavras = [f["id"] for f in vocab if zh in f["zh"] and 1 < len(f["zh"]) < 5]
             grupos[-1]["itens"].append({"zh": zh, "py": py, "som": pronuncia(py), "pt": pt, "en": en, "texto": texto,
-                                        "desenho": [atras, "".join(tracos[zh]), frente], "palavras": palavras[:3]})
+                                        "desenho": [atras, "".join(tracos[zh]), frente],
+                                        "tinta": 46 if len(tracos[zh]) < 8 else 38 if len(tracos[zh]) < 12 else 32, "palavras": palavras[:3]})
             ficha = None
     return grupos
 
@@ -313,6 +314,7 @@ def dados():
     d["falas"] = list(falas.values())
     d["mapas"] = le_mapas(palavras)
     d["ideogramas"] = le_ideogramas([f for t in d["vocab"] for f in t["frases"]])
+    d["figuras"] = "".join(f'<g id="f-{nome}">{svg}</g>' for nome, svg in desenho.FIGURAS.items())
     sozinhos = [x for g in d["ideogramas"] for x in g["itens"]]
     d["fotos"] = {palavras[zh]: f for zh, f in json.loads((AQUI / "fotos.json").read_text("utf8")).items()}
     d["versoes"] = le_novidades()

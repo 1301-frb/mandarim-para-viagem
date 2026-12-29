@@ -66,6 +66,10 @@
 饣=comida
 户=porta
 至=chegar
+虫=bicho
+父=pai
+鸟=ave
+皿=vasilha
 [som]
 们亻门mén 候亻侯hóu 停亻亭tíng 冷冫令lìng 凉冫京jīng 到至刀dāo 匙匕是shì 吃口乞qǐ 吗口马mǎ 吧口巴bā
 呢口尼ní 咖口加jiā* 哪口那nà 啡口非fēi 啤口卑bēi* 喝口曷hé 园囗元yuán 城土成chéng 块土夬guài 奶女乃nǎi
@@ -84,6 +88,9 @@
 酱酉将jiāng 醒酉星xīng 钟钅中zhōng 钥钅月yuè* 银钅艮gěn* 锅钅呙guō 镜钅竟jìng 铁钅失shī* 问口门mén 零雨令lìng
 鞋革圭guī* 预页予yǔ 题页是shì 饭饣反fǎn 饺饣交jiāo 馆饣官guān 作亻乍zhà* 住亻主zhǔ 帮巾邦bāng 李木子zi
 知口矢shǐ
+草艹早zǎo 湖氵胡hú 爸父巴bā 妈女马mǎ 姐女且qiě 妹女未wèi* 狗犭句jù* 猫犭苗miáo 鸭鸟甲jiǎ 猴犭侯hóu
+虾虫下xià 蟹虫解xiè 油氵由yóu 桃木兆zhào* 渴氵曷hé 盘皿般bān 椅木奇qí 球王求qiú 帽巾冒mào 桥木乔qiáo
+塔土荅dá 跑⻊包bāo 跳⻊兆zhào 拉扌立lì 唱口昌chāng 短矢豆dòu 脸⺼佥qiān 脚⺼却què
 [mão]
 一|Um traço para o número um.
 二|Dois traços para o número dois.
@@ -357,3 +364,47 @@
 众|Três pessoas (人): muita gente.
 男|Campo (田) e força (力): quem trabalhava na roça.
 囚|Uma pessoa (人) dentro de uma cerca (囗): preso.
+川|Desenho de um rio correndo.
+雪|Tem chuva (雨) em cima: a chuva que cai em flocos.
+叶|Boca (口) e dez (十). É a forma simplificada de 葉, que tinha a planta (艹) em cima.
+竹|Desenho de dois ramos de bambu com as folhas caídas.
+春|Tem o sol (日) embaixo: a época em que as plantas voltam a brotar.
+秋|Cereal (禾) e fogo (火): a época da colheita.
+冬|Os dois traços de baixo são gelo.
+沙|Água (氵) e pouco (少): o que aparece quando a água baixa.
+岛|Um pássaro (鸟) pousado numa montanha (山).
+千|Uma pessoa (人) com um traço: o sinal antigo para mil.
+九|Desenho antigo de um braço dobrado. O som foi emprestado para o número.
+哥|Duas vezes 可 (kě), que dá a pista do som. O sentido antigo era cantar.
+爷|Tem 父 (pai) em cima: o pai do pai.
+王|Desenho antigo de um machado, símbolo do poder do rei.
+头|Forma simplificada de 頭, que tinha a cabeça (頁) à direita.
+牙|Desenho de dentes que se encaixam.
+舌|Uma língua saindo da boca (口).
+血|Uma gota dentro da vasilha (皿).
+皮|Uma mão tirando o couro de um animal.
+骨|Desenho de ossos, com o corpo (月) embaixo.
+身|Desenho de uma pessoa com a barriga grande.
+龙|Forma simplificada de 龍, o desenho antigo de um dragão.
+兔|Desenho de um coelho, com o rabinho.
+鼠|Desenho de um rato, com os dentes, as patas e o rabo.
+象|Desenho de um elefante, com a tromba em cima.
+熊|Os quatro pontos vieram de uma forma antiga; hoje lembram as patas.
+羽|Desenho de duas penas.
+瓜|Desenho de um melão pendurado no pé.
+饿|Comida (饣) dá a ideia; 我 (wǒ) dá a pista do som.
+桌|Tem madeira (木) embaixo.
+窗|Tem buraco (穴) em cima: a abertura na parede.
+笔|Bambu (⺮) em cima e pelos (毛) embaixo: o pincel.
+南|Desenho antigo de um sino ou tambor. O som foi emprestado para “sul”.
+东|Forma simplificada de 東, desenho de um saco amarrado. O som foi emprestado para “leste”.
+街|Tem 行 (cruzamento de ruas) dos dois lados; 圭 (guī), no meio, dava a pista do som.
+立|Desenho de uma pessoa em pé no chão.
+读|Fala (讠) à esquerda: ler em voz alta.
+爱|Forma simplificada de 愛, que tinha um coração (心) no meio.
+送|Caminho (辶): acompanhar alguém, levar.
+甜|Língua (舌) e gostoso (甘): doce.
+干|Desenho antigo de uma arma. Como “seco”, é a forma simplificada de 乾.
+尖|Pequeno (小) em cima e grande (大) embaixo: ponta.
+笑|Tem bambu (⺮) em cima. A razão é discutida.
+哭|Duas bocas (口) abertas, chorando alto.

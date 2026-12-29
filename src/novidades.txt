@@ -1,4 +1,8 @@
 # O que mudou em cada versão. A primeira é a atual: @número|data
+@2.5|29/12/2026
+Mais 200 ideogramas com desenho: agora são 273, em onze temas
+Temas novos: números, família e pessoas, comida, ações, qualidades e cores
+
 @2.4|29/12/2026
 Guia Ideogramas: 73 caracteres, cada um com um desenho encaixado nos seus traços
 “Testar a memória” esconde o desenho e o sentido até você tocar

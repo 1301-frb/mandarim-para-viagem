@@ -7,6 +7,7 @@
 #   u cor grossura 1 2 …     engrossa os traços de número 1, 2… do caractere
 #   h cor x y raio           cabeça, com a cor do cabelo       v x y raio          olho aberto
 #   p x y largura altura     pinheiro
+#   i nome x y escala [giro]   figura pronta de figuras.txt, no centro x y
 # Cores: R vermelho Y amarelo O laranja G verde D verde-escuro B azul N azul-escuro M marrom P pele C cinza W branco K preto S areia I rosa
 @natureza|Natureza|Nature
 日|rì|sol, dia|sun, day|Um sol quadrado. O traço do meio é a linha do horizonte. Nas datas, marca o dia: 5日.
@@ -35,6 +36,110 @@ f M M0 740 C250 690 750 690 1010 740 V960 H0 Z;f G M490 420 C300 440 180 330 190
 f M M60 130 H960 V260 L520 270 C400 480 230 680 40 880 Z;o C 575 670 300 250;t W 22 M420 540 C470 480 540 460 610 465;f G M40 910 H1000 V970 H40 Z
 田|tián|campo, plantação|field|Uma plantação vista de cima, dividida em quatro canteiros.
 r M 120 180 730 660 30;r G 200 250 250 190 14;r G 530 240 230 200 14;r G 230 530 220 180 14;r G 530 530 210 170 14;t D 22 M250 410 V330 M320 410 V320 M390 410 V320 M580 400 V310 M650 400 V300 M715 400 V310 M280 690 V610 M340 690 V600 M400 690 V610 M580 680 V600 M640 680 V590 M695 680 V600
+川|chuān|rio|river|Três correntes de água descendo lado a lado.
+r G -40 60 1090 900 30;u B 190 1 2 3
+冰|bīng|gelo|ice|Dois cristais de gelo (冫) ao lado da água (水).
+i neve 200 460 2.2;u B 120 3 4 5 6
+雪|xuě|neve|snow|A nuvem da chuva (雨) em cima e os flocos caindo.
+i nuvem 500 230 4.4;i neve 240 690 1.4;i neve 500 830 1.4;i neve 780 700 1.4
+风|fēng|vento|wind|Uma janela aberta com o vento entrando.
+r S 200 230 560 700 20;i vento 500 520 4.3
+星|xīng|estrela|star|Um sol (日) bem pequeno que nasce (生) no céu à noite.
+i estrela 480 470 5.2
+天|tiān|céu, dia|sky, day|Acima da pessoa grande (大) só existe o céu.
+r B -40 -100 1090 330 30;o W 200 40 110 50;o W 760 70 130 55;u N 100 3 4;h M 460 330 95
+花|huā|flor|flower|A plantinha (艹) em cima e a flor aberta embaixo.
+i folha 230 160 1.4;i folha 760 160 1.4;i flor 540 620 3.7
+草|cǎo|grama|grass|Plantinhas (艹) que acordam cedo (早) com o sol.
+i sol 490 430 2.6;i grama 490 840 4.6;u G 90 1 2 3
+竹|zhú|bambu|bamboo|Dois pés de bambu com as folhas caindo.
+t G 100 M330 390 V960 M620 400 V960;t D 16 M280 580 H380 M280 770 H380 M570 580 H670 M570 770 H670;i folha 180 330 1.5;i folha 810 300 1.5
+叶|yè|folha|leaf|Uma folha com as nervuras em cruz (十).
+i folha 480 470 5.4
+河|hé|rio|river|Gotas (氵) à esquerda e uma ponte com o rio passando embaixo.
+u B 110 1 2 3;t M 120 M340 260 H960;r M 760 260 90 640;r M 340 260 60 640;i onda 620 700 3.4
+海|hǎi|mar|sea|Muita água (氵) e um barquinho no meio.
+u B 110 1 2 3;i barco 620 430 3.6;i onda 620 850 3.6
+湖|hú|lago|lake|Água (氵) parada com a lua (月) refletida.
+u B 110 1 2 3;i lua 760 480 3.6;i onda 480 860 2.6
+泉|quán|nascente, fonte|spring|Água (水) limpa e branca (白) brotando entre as pedras.
+o C 220 380 220 170;o C 740 380 220 170;i gota 480 660 3.4;o W 460 300 180 170
+春|chūn|primavera|spring|As flores abrem e o sol (日) volta a esquentar.
+i flor 200 170 1.6;i flor 760 170 1.6;i sol 490 740 2.6;i folha 130 700 1.3;i folha 850 720 1.3
+夏|xià|verão|summer|Um rosto pingando de suor debaixo do sol.
+i sol 480 90 2;i rosto 460 440 2.6;i gota 760 420 .9;i gota 170 440 .9;u P 90 8 9 10
+秋|qiū|outono|autumn|O cereal (禾) fica maduro, com cor de fogo (火).
+u Y 110 1 2 3 4 5;i fogo 730 500 4.2
+冬|dōng|inverno|winter|A montanha gelada e dois pingos de gelo embaixo.
+i montanha 490 360 5;i neve 230 850 1.3;i neve 800 850 1.3;u B 90 4 5
+沙|shā|areia|sand|Pouca (少) água (氵): só sobra areia.
+i sol 780 130 1.8;f Y M-40 760 C200 560 420 640 560 720 C720 600 880 620 1050 720 V980 H-40 Z;u B 110 1 2 3
+岛|dǎo|ilha|island|Um pássaro (鸟) pousado numa montanha (山) no meio do mar.
+f G M60 900 C200 480 760 480 900 900 Z;i passaro 480 330 3.6;i onda 480 930 5
+光|guāng|luz|light|Uma lâmpada acesa espalhando raios.
+i lampada 480 420 5
+@numeros|Números|Numbers
+一|yī|um|one|Um risco e uma maçã: um.
+i maca 500 780 1.7;u Y 110 1
+二|èr|dois|two|Dois riscos e duas maçãs: dois.
+i maca 330 490 1.5;i maca 670 490 1.5;u Y 100 1 2
+三|sān|três|three|Três riscos e três maçãs: três.
+i maca 230 360 1.2;i maca 500 360 1.2;i maca 770 360 1.2;u Y 90 1 2 3
+四|sì|quatro|four|Uma janela com quatro lados e duas cortinas dentro.
+r M 80 190 780 660 20;r B 140 250 660 530;f R M240 250 H450 C440 420 360 560 240 620 Z;f R M500 250 H730 V600 C600 560 520 420 500 250 Z
+五|wǔ|cinco|five|A mão aberta tem cinco dedos.
+i mao 500 470 4.9
+六|liù|seis|six|Um inseto: duas patas aparecem no caractere, mas ele tem seis.
+t K 26 M370 420 L130 340 M640 420 L880 340 M370 500 L90 560 M640 500 L930 560;u K 40 3 4;o M 510 430 200 130;o O 505 200 120;v 465 180 24;v 545 180 24
+七|qī|sete|seven|Um 7 de cabeça para baixo.
+t Y 150 M390 80 L410 760 H850
+八|bā|oito|eight|Um bigode aberto para os dois lados. O 8 também tem duas metades iguais.
+o P 510 400 440 470;o K 350 220 34 44;o K 670 220 34 44;o O 510 360 60 50;u M 130 1 2
+九|jiǔ|nove|nine|Um anzol com a ponta para cima: hoje pesquei nove peixes!
+r B -40 640 1080 330;i peixe 250 830 1.2;i peixe 560 850 1.2;i peixe 840 560 1.1;t C 100 M400 90 C380 500 260 740 70 850
+十|shí|dez|ten|O X do dez romano, só que em pé.
+t Y 130 M190 190 L800 810 M810 190 L200 810
+百|bǎi|cem|hundred|Um (一) em cima de branco (白): uma nota novinha de cem.
+i nota 490 620 4.7;u Y 90 1
+千|qiān|mil|thousand|Um espantalho de braços abertos cuidando de mil pés de arroz.
+i trigo 150 720 2.4;i trigo 320 760 2.2;i trigo 700 760 2.2;i trigo 880 720 2.4;t M 90 M510 200 V940;t R 130 M190 460 H850;h O 490 130 110
+@familia|Família e pessoas|Family and people
+爸|bà|papai|dad|O rosto do papai: as sobrancelhas em cima e a barba embaixo.
+i rosto 490 440 5;f M M100 560 C180 700 300 640 490 640 C690 640 800 700 880 560 C880 1020 100 1020 100 560 Z;t R 30 M390 760 Q490 820 590 760
+妈|mā|mamãe|mum|Uma mulher (女) e um cavalo (马, mǎ), que dá o som: mamãe não para o dia todo.
+i mulher 240 480 3.6;i cavalo 690 480 3
+哥|gē|irmão mais velho|elder brother|Duas bocas (口) empilhadas: o irmão mais velho fala por dois.
+i homem 880 480 2.8;i boca 440 320 1.9;i boca 430 640 1.9
+姐|jiě|irmã mais velha|elder sister|Uma mulher (女) e uma escada: a irmã mais velha já subiu mais degraus.
+i mulher 240 480 3.6;t M 40 M530 60 V880 M760 60 V880;t M 30 M530 180 H760 M530 340 H760 M530 500 H760 M530 660 H760
+弟|dì|irmão mais novo|younger brother|Um bebê enrolado: o irmãozinho mais novo.
+i bebe 490 480 4.9
+妹|mèi|irmã mais nova|younger sister|Uma mulher (女) e uma arvorezinha que ainda não cresceu (未).
+i mulher 240 480 3.6;i arvore 690 520 4
+爷|yé|vovô|grandpa|O vovô com a sua bengala.
+i velho 490 470 5
+奶|nǎi|leite; 奶奶: vovó|milk; grandma|Uma mulher (女) com um copo de leite. Repetido, 奶奶 é vovó.
+i mulher 240 480 3.6;f C M540 250 H850 L800 860 H590 Z;f W M560 380 H830 L790 840 H602 Z
+朋|péng|amigo|friend|Dois iguais lado a lado: amigos. Aparece em 朋友.
+i homem 230 480 4.2;i homem 690 480 4.2
+友|yǒu|amigo|friend|Duas mãos (又) que se encontram: amizade.
+i mao 230 640 3.2 25;i mao 780 330 3.2 205
+我|wǒ|eu|I, me|Eu, com uma lança (戈) na mão, pronto para tudo.
+t M 34 M880 60 L560 980;f C M880 60 L960 -60 L960 110 Z;i homem 400 480 5
+你|nǐ|você|you|Uma pessoa (亻) e uma seta apontando para ela: você!
+i homem 190 480 4;i seta 680 480 3 180
+他|tā|ele|he|Uma pessoa (亻) e, ao lado, outro: ele.
+i homem 190 480 3.4;i homem 680 480 4.6
+她|tā|ela|she|Igual a 他, mas com o sinal de mulher (女): ela.
+i mulher 230 480 3.6;i mulher 700 480 4.4
+老|lǎo|velho|old|Uma pessoa curvada, apoiada na bengala.
+i velho 480 470 5
+孩|hái|criança|child|Uma criança (子) com a sua bola.
+i bebe 240 480 3.6;i bola 700 640 2.6
+客|kè|visita, cliente|guest|Alguém chega com a mala debaixo do teto (宀).
+i telhado 480 160 5;i homem 460 620 3.8;i mala 820 820 1.6
+王|wáng|rei|king|O rei com a coroa no alto.
+i rosto 490 620 3.6;i coroa 490 200 3.4
 @corpo|Pessoas e corpo|People and body
 人|rén|pessoa|person|Uma pessoa andando, com as duas pernas abertas.
 u N 150 1 2;t P 70 M470 330 L240 470 M500 330 L760 420;r R 390 210 190 270 60;h M 482 65 90
@@ -60,6 +165,34 @@ f R M510 960 C100 700 0 420 110 230 C220 60 430 100 510 270 C590 100 810 60 920 
 r N 290 60 400 340 90;r P 410 380 200 420 60;f R M80 790 C250 720 380 760 560 700 C680 760 960 760 1000 850 C1000 930 900 930 800 930 H130 C60 930 40 830 80 790
 力|lì|força|strength|Um braço dobrado mostrando o músculo.
 u P 170 1 2;o P 660 330 230 170;t O 20 M560 250 C640 190 760 200 800 290;o P 500 780 120 95
+头|tóu|cabeça|head|Uma cabeça com dois fios de cabelo espetados.
+i rosto 500 480 5;u M 110 1 2
+脸|liǎn|rosto|face|月 aqui quer dizer corpo; ao lado, o rosto.
+u P 120 1 2 3 4;i rosto 700 500 3.8
+眼|yǎn|olho|eye|O olho em pé (目) e outro olho ao lado.
+i olho 230 480 2.4 90;i olho 700 480 3.2
+牙|yá|dente|tooth|Um dente com as raízes.
+i dente 500 480 5.2
+舌|shé|língua|tongue|A língua saindo da boca (口).
+i boca 490 740 4;r I 360 150 260 600 130;t R 14 M490 260 V640
+背|bèi|costas|back|Duas pessoas de costas (北) em cima do corpo (月).
+r P 180 220 620 760 180;t O 24 M490 420 V880;t O 16 M330 480 Q400 560 330 640 M650 480 Q580 560 650 640
+肚|dù|barriga|belly|O corpo (月) e uma barriga redonda.
+u P 120 1 2 3 4;o P 700 520 330 420;o O 700 650 30 38;r R 420 60 560 130 40
+脚|jiǎo|pé|foot|O corpo (月) e, ao lado, o pé.
+u P 110 1 2 3 4;i pe 640 500 4.4
+腿|tuǐ|perna|leg|O corpo (月) e a perna inteira.
+u P 110 1 2 3 4;r N 540 0 270 420 40;r P 570 380 200 440 60;f R M570 780 H770 C800 830 960 850 960 940 H570 Z
+毛|máo|pelo, pena|hair, fur|Uma pena com os pelinhos para os lados.
+i pena 480 460 5.2
+血|xuě|sangue|blood|Uma gota caindo dentro da vasilha (皿).
+f R M440 60 C500 180 540 240 540 310 C540 420 340 420 340 310 C340 240 380 180 440 60 Z;f C M150 470 H820 L760 850 H220 Z;f R M170 560 H800 L750 830 H230 Z
+皮|pí|pele, couro|skin, leather|Um couro esticado para secar.
+f M M180 120 H820 L960 380 L800 520 L900 920 H620 L500 800 L380 920 H80 L210 520 L40 380 Z;f O M240 190 H760 L850 370 L730 500 L800 840 H650 L500 700 L350 840 H190 L280 500 L140 370 Z
+骨|gǔ|osso|bone|Um osso grande atravessado.
+i osso 480 480 5
+身|shēn|corpo|body|Uma pessoa inteira, da cabeça aos pés.
+i homem 490 470 5.2
 @animais|Animais|Animals
 马|mǎ|cavalo|horse|Um cavalo olhando para a esquerda: cabeça, pescoço, corpo e as patas.
 t M 74 M400 720 V930 M520 720 V950 M660 720 V930 M760 700 V930;f M M130 230 L330 90 L420 30 L440 110 L700 130 L720 420 L850 470 V760 H340 L350 420 L280 330 L160 330 Z;t K 40 M700 110 C780 200 760 300 790 420;t K 40 M850 500 C960 560 930 700 960 800;o K 160 270 14/v 350 185 26
@@ -75,15 +208,41 @@ f O M260 190 L60 270 L270 330 Z;f R M330 90 L380 -10 L450 60 L520 -20 L540 90 Z;
 o G 220 830 120;o D 370 800 125;o G 530 780 125;o D 690 770 125;o G 840 830 110;o G 490 440 290;t D 24 M400 170 C360 80 300 50 250 50 M580 170 C620 80 680 50 730 50;o D 250 50 30;o D 730 50 30/v 395 400 44;v 590 390 44
 虎|hǔ|tigre|tiger|Um tigre: as listras da testa, os bigodes e a boca.
 o O 180 170 120;o O 840 170 120;o O 510 500 460 450;o W 510 730 230 170;f K M465 610 H555 L510 670 Z;t K 30 M70 480 L170 500 M60 580 L160 580 M960 480 L860 500 M970 580 L870 580/o W 330 500 45;o K 335 505 24;o W 710 500 45;o K 705 505 24
-@coisas|Comida e coisas|Food and things
-门|mén|porta|door|O vão de uma porta, com a porta aberta de um lado.
-r M 110 60 800 880 20;r S 220 190 580 750;f O M220 190 L430 290 V900 L220 940 Z;o Y 385 600 24
-车|chē|carro, veículo|vehicle|Uma carroça vista de cima: o eixo no meio e uma roda de cada lado.
-r K 60 470 120 420 50;r K 880 450 120 420 50;r Y 260 180 500 640 40;r O 300 220 420 130 30;t M 40 M300 0 V180 M720 0 V180
-伞|sǎn|guarda-chuva|umbrella|Um guarda-chuva aberto, com o cabo no meio.
-f R M20 540 C80 160 330 20 495 20 C680 20 930 160 1000 500 C900 420 790 430 700 510 C620 430 420 430 330 520 C230 440 110 450 20 540;t M 60 M500 500 V880 C500 980 360 980 350 880;t B 30 M60 660 L40 720 M160 760 L140 820 M900 720 L880 780 M960 600 L945 650
-刀|dāo|faca|knife|Uma faca larga de cozinha, com a lâmina virada para baixo.
-f C M170 210 L800 160 C830 420 760 640 560 830 L90 860 C260 640 330 460 330 330 L170 330 Z;t M 110 M820 190 L960 60;t W 24 M740 260 C740 460 660 620 540 740
+狗|gǒu|cachorro|dog|犭 é o sinal de animal. Ao lado, um cachorro com a língua de fora (口).
+u M 100 1 2 3;i cachorro 680 500 3.9
+猫|māo|gato|cat|犭 é o sinal de animal. Os risquinhos de cima (艹) são as orelhas do gato.
+u O 100 1 2 3;i gato 660 520 3.9
+猪|zhū|porco|pig|犭 é o sinal de animal. Ao lado, o porco.
+u I 100 1 2 3;i porco 660 500 3.8
+鸡|jī|galinha|chicken|Uma ave (鸟) de crista vermelha.
+i galinha 560 480 4.6
+鸭|yā|pato|duck|Uma ave (鸟) que nada na lagoa.
+i pato 560 500 4.8
+龙|lóng|dragão|dragon|Um dragão comprido, com a cauda enrolada.
+i dragao 480 480 5.2
+兔|tù|coelho|rabbit|Em cima, as orelhas; o pontinho da direita é o rabo.
+i coelho 480 440 5;o C 830 720 70
+鼠|shǔ|rato|mouse|Os dentinhos em cima e o rabo comprido virando à direita.
+u C 90 13;i rato 480 330 4.2
+蛇|shé|cobra|snake|虫 é o sinal de bicho. Ao lado, a cobra enrolada.
+u G 90 1 2 3 4 5 6;i cobra 690 500 3.6
+象|xiàng|elefante|elephant|Um elefante: a tromba em cima e as patas embaixo.
+i elefante 480 430 5.2
+熊|xióng|urso|bear|Um urso: os quatro pontinhos de baixo são as patas.
+i urso 490 380 5;u M 130 11 12 13 14
+猴|hóu|macaco|monkey|犭 é o sinal de animal. Ao lado, o macaco.
+u M 100 1 2 3;i macaco 690 500 3.6
+虾|xiā|camarão|shrimp|虫 é o sinal de bicho. Ao lado, o camarão encolhido.
+u O 90 1 2 3 4 5 6;i camarao 680 480 3.8
+蟹|xiè|caranguejo|crab|Um caranguejo: as pinças em cima e o bicho (虫) embaixo.
+i caranguejo 490 520 5
+蛋|dàn|ovo|egg|Um ovo que veio de um bicho (虫).
+i ovo 490 480 5.2
+角|jiǎo|chifre, canto|horn, corner|Um chifre curvo, com os anéis marcados.
+f S M170 960 C100 520 260 100 780 -80 C660 200 700 600 660 960 Z;t M 22 M165 800 Q420 720 668 800 M180 620 Q430 540 672 620 M240 420 Q460 350 680 420 M360 210 Q520 160 710 220
+羽|yǔ|pena, asa|feather|Duas penas lado a lado.
+i pena 250 480 4.4;i pena 700 480 4.4
+@comida|Comida|Food
 米|mǐ|arroz|rice|Grãos de arroz espalhados para todos os lados.
 u Y 120 1 2 3 4 5 6;t W 60 M480 160 V250 M485 740 V830 M250 460 H310 M690 420 H750 M330 270 L345 295 M640 270 L670 235 M270 720 L320 680 M700 690 L760 725
 茶|chá|chá|tea|Folhas (艹) em cima e, embaixo, a tampa e a xícara.
@@ -94,6 +253,63 @@ f B M250 60 C330 170 340 250 260 250 C170 250 180 160 250 60;f B M170 290 C250 3
 r M 430 540 130 430 40;o D 250 350 210;o D 480 200 260 200;o D 730 340 220;o D 490 460 330 180;o R 375 245 62;o R 575 230 62;o R 395 360 58;o R 570 345 58;o R 170 380 50;o R 830 350 50
 肉|ròu|carne|meat|Um bife: os traços de dentro são as fibras da carne.
 f R M140 250 C300 60 780 60 900 260 C960 500 940 800 800 900 C600 990 300 990 150 850 C60 680 60 400 140 250;t I 40 M170 300 C320 130 740 130 850 300 C890 500 880 740 770 840 C600 910 330 910 200 800 C130 660 130 440 170 300;o W 730 720 80 60
+饭|fàn|arroz cozido, refeição|cooked rice, meal|饣 é o sinal de comida. Ao lado, a tigela de arroz.
+u O 100 1 2 3;i arroz 690 520 3.7
+面|miàn|macarrão; rosto|noodles; face|Uma tigela cheia de fios de macarrão.
+i macarrao 490 500 5
+菜|cài|verdura, prato|vegetable, dish|A plantinha (艹) em cima e a verdura embaixo.
+i verdura 500 480 5
+汤|tāng|sopa|soup|Água (氵) e uma tigela quente: sopa.
+u B 110 1 2 3;i tigela 640 520 4
+包|bāo|pãozinho, bolsa|bun, bag|A massa que embrulha o recheio.
+i pao 490 480 5.2
+饺|jiǎo|guioza|dumpling|饣 é o sinal de comida. Ao lado, o guioza.
+u O 100 1 2 3;i guioza 690 500 3.8
+糖|táng|açúcar, bala|sugar, candy|Feito de grão (米). Ao lado, uma bala embrulhada.
+u Y 100 1 2 3 4 5 6;i doce 690 500 3.6
+盐|yán|sal|salt|O saleiro em cima da vasilha (皿).
+f C M130 640 H870 V900 H90 Z;i sal 490 380 4.2
+油|yóu|óleo|oil|Gotas (氵) amarelas e a garrafa de óleo.
+u Y 120 1 2 3;f Y M520 30 H640 V170 C660 240 800 260 800 380 V900 H360 V380 C360 260 500 240 520 170 Z;r W 360 520 440 180
+豆|dòu|feijão, ervilha|bean|Uma vagem com os grãos dentro.
+i ervilha 490 480 5.2
+瓜|guā|melão, melancia|melon|Uma fatia de melancia.
+i melancia 500 560 5.4
+桃|táo|pêssego|peach|Uma árvore (木) e o seu pêssego.
+i arvore 220 500 3.2;i pessego 690 500 3.4
+椒|jiāo|pimenta|pepper|Uma planta (木) e a sua pimenta.
+i arvore 210 500 3.2;i pimenta 680 480 4.4
+辣|là|apimentado|spicy|A pimenta de um lado e a boca pegando fogo do outro.
+i pimenta 260 500 3.8;i fogo 730 480 4
+饿|è|com fome|hungry|饣 é o sinal de comida: a pessoa sonha com uma tigela de arroz.
+u O 100 1 2 3;i rosto 680 300 2.6;i arroz 690 760 2.6
+渴|kě|com sede|thirsty|A pessoa quer água (氵).
+u B 120 1 2 3;i sol 850 80 1.6;i rosto 610 520 3.4
+吃|chī|comer|eat|Uma boca (口) na frente da tigela.
+i boca 220 470 2;i arroz 700 500 3.2
+喝|hē|beber|drink|Uma boca (口) na frente da xícara.
+i boca 220 460 2;i xicara 650 500 3.6
+锅|guō|panela|pot|Metal (钅) à esquerda e a panela à direita.
+u C 100 1 2 3 4 5;i panela 700 520 3.4
+杯|bēi|copo, xícara|cup|A árvore (木) dá a madeira; ao lado, a xícara.
+i arvore 210 500 3.2;i xicara 690 520 3.6
+碗|wǎn|tigela|bowl|Pedra (石) à esquerda e a tigela à direita.
+o C 240 600 210 180;i tigela 690 500 3.6
+盘|pán|prato|plate|Um peixe servido no prato (皿).
+o N 500 780 500 170;o W 500 765 420 120;i peixe 490 480 4
+筷|kuài|pauzinhos|chopsticks|Dois pauzinhos de bambu (⺮).
+i pauzinhos 500 480 5.2
+瓶|píng|garrafa|bottle|Uma garrafa em pé.
+i garrafa 500 480 5.2
+@coisas|Coisas|Things
+门|mén|porta|door|O vão de uma porta, com a porta aberta de um lado.
+r M 110 60 800 880 20;r S 220 190 580 750;f O M220 190 L430 290 V900 L220 940 Z;o Y 385 600 24
+车|chē|carro, veículo|vehicle|Uma carroça vista de cima: o eixo no meio e uma roda de cada lado.
+r K 60 470 120 420 50;r K 880 450 120 420 50;r Y 260 180 500 640 40;r O 300 220 420 130 30;t M 40 M300 0 V180 M720 0 V180
+伞|sǎn|guarda-chuva|umbrella|Um guarda-chuva aberto, com o cabo no meio.
+f R M20 540 C80 160 330 20 495 20 C680 20 930 160 1000 500 C900 420 790 430 700 510 C620 430 420 430 330 520 C230 440 110 450 20 540;t M 60 M500 500 V880 C500 980 360 980 350 880;t B 30 M60 660 L40 720 M160 760 L140 820 M900 720 L880 780 M960 600 L945 650
+刀|dāo|faca|knife|Uma faca larga de cozinha, com a lâmina virada para baixo.
+f C M170 210 L800 160 C830 420 760 640 560 830 L90 860 C260 640 330 460 330 330 L170 330 Z;t M 110 M820 190 L960 60;t W 24 M740 260 C740 460 660 620 540 740
 衣|yī|roupa|clothes|Uma roupa no cabide: a gola em cima, as mangas e a barra aberta.
 f B M400 170 L620 160 L960 400 L880 560 L700 440 L880 900 H140 L330 460 L130 590 L50 440 Z;t K 22 M500 160 V80 C500 30 580 20 580 70;f W M400 170 L510 330 L620 160 Z
 网|wǎng|rede, internet|net|Uma rede de pesca com um peixe preso.
@@ -106,6 +322,52 @@ t C 14 M330 60 L170 500 L330 950;t M 80 M330 60 C500 60 720 180 700 330 C690 430
 f B M0 0 H1010 V1000 H0 Z;t W 14 M50 200 Q100 170 150 200 M860 200 Q910 170 960 200 M40 760 Q90 730 140 760 M880 850 Q930 820 980 850;f M M490 0 C790 200 830 720 590 980 H390 C160 720 200 200 490 0;f O M490 110 C700 260 730 700 550 900 H430 C250 700 290 260 490 110;u M 60 5;o M 90 545 90 50;o M 940 505 90 50
 电|diàn|eletricidade|electricity|Um aparelho com o fio saindo por baixo, até a tomada.
 t N 74 M485 640 V790 C485 900 860 900 890 700;r N 840 560 110 130 20;t N 24 M870 560 V500 M920 560 V500;r Y 170 210 590 530 60;f R M540 250 L340 510 H450 L400 700 L620 430 H500 Z
+书|shū|livro|book|Um livro aberto, com o marcador de página no meio.
+i livro 480 490 5.2;t O 40 M480 120 V960
+灯|dēng|lâmpada, luz|lamp|Antes, a luz era o fogo (火); hoje, a lâmpada.
+i fogo 220 500 3;i lampada 700 480 3.8
+床|chuáng|cama|bed|Uma cama de madeira (木) dentro de casa (广).
+f R M20 260 L520 0 L1000 260 Z;i cama 540 620 4.4
+桌|zhuō|mesa|table|Uma mesa de madeira (木) com uma xícara em cima.
+i xicara 500 330 2.6;i mesa 490 740 5
+椅|yǐ|cadeira|chair|Feita de madeira (木): uma cadeira.
+i arvore 210 500 3.2;i cadeira 690 500 4.4
+窗|chuāng|janela|window|A janela de uma casa, debaixo do telhado (宀).
+i telhado 480 130 5;i janela 490 620 3.8
+钟|zhōng|relógio, hora|clock|Metal (钅) à esquerda e o ponteiro no meio (中) do relógio.
+u C 100 1 2 3 4 5;i relogio 690 480 3.6
+钱|qián|dinheiro|money|Metal (钅) à esquerda: a moeda. Ao lado, a nota.
+i moeda 240 500 2.6;i nota 690 480 3.4
+票|piào|bilhete, passagem|ticket|Um bilhete com o canto para destacar.
+i bilhete 490 480 5.2
+卡|kǎ|cartão|card|O cartão preso entre em cima (上) e embaixo (下).
+r N 60 260 880 500 50;r K 60 350 880 100;r Y 140 540 150 110 20;t W 26 M400 660 H820
+信|xìn|carta; confiar|letter; trust|Uma pessoa (亻) e a sua palavra (言): uma carta.
+i homem 180 480 3.8;i envelope 690 520 3.5
+画|huà|desenho, pintura|picture|Um quadro na moldura.
+i quadro 490 480 5.2
+笔|bǐ|caneta, lápis|pen|Bambu (⺮) em cima e pelos (毛) embaixo: o pincel, que virou caneta.
+i lapis 500 480 5.2
+纸|zhǐ|papel|paper|Fios (纟) prensados viram uma folha de papel.
+u S 110 1 2 3;i papel 700 480 4.6
+镜|jìng|espelho|mirror|Metal (钅) polido: um espelho.
+u C 100 1 2 3 4 5;i espelho 700 480 4.6
+箱|xiāng|caixa, mala|box, suitcase|A tampa de bambu (⺮) em cima e a mala embaixo.
+i mala 490 500 5.2
+球|qiú|bola|ball|Uma pessoa correndo atrás da bola.
+i corredor 210 520 2.6;i bola 700 480 3.4
+鞋|xié|sapato|shoe|Couro (革) à esquerda: um sapato.
+i sapato 500 500 5.2
+帽|mào|chapéu, boné|hat|Pano (巾) à esquerda e o chapéu à direita.
+u B 100 1 2 3;i chapeu 660 440 4
+裤|kù|calça|trousers|Roupa (衤) à esquerda: uma calça.
+u N 90 1 2 3 4 5;i calca 650 480 4.8
+药|yào|remédio|medicine|Plantinhas (艹) que curam: um remédio.
+i folha 210 150 1.6;i folha 790 150 1.6;i pilula 510 600 4.6
+机|jī|máquina|machine|Madeira (木) que virou máquina.
+i arvore 210 500 3.2;i robo 690 480 3.8
+琴|qín|instrumento de cordas|string instrument|Em cima, as cordas esticadas; embaixo, a música.
+i musica 490 460 4.8
 @placas|Placas e lugares|Signs and places
 上|shàng|em cima, subir|up|Uma seta para cima, acima do chão.
 r M 60 770 910 170 20;f R M490 -10 L760 270 H590 V740 H390 V270 H220 Z
@@ -131,6 +393,150 @@ r C 90 90 860 860 20;r C 90 30 120 100;r C 300 30 120 100;r C 510 30 120 100;r C
 f B M20 260 C250 180 500 210 740 200 L980 120 L900 280 C900 500 930 640 1000 760 C800 760 640 640 560 420 C400 440 200 400 20 260;f N M600 380 L900 300 L880 600 L690 640 Z;t W 14 M100 800 Q200 740 300 800 M330 700 Q410 650 490 700/v 850 205 22
 店|diàn|loja|shop|Uma loja: o toldo em cima e a caixa registradora (口) embaixo.
 r Y 200 260 730 690;f R M170 180 H950 L1000 360 H130 Z;f W M326 180 H482 L478 360 H304 Z;f W M638 180 H794 L826 360 H652 Z;r M 330 640 480 310 20;r B 400 700 330 150 10
+北|běi|norte|north|Duas pessoas de costas. Na bússola, a ponta vermelha está para cima.
+i bussola 490 460 5.2
+南|nán|sul|south|Na bússola, a ponta vermelha está para baixo.
+i bussola 490 490 5.2 180
+东|dōng|leste|east|Na bússola, a ponta vermelha está para a direita, onde o sol nasce.
+i bussola 490 480 5.2 90
+西|xī|oeste|west|Na bússola, a ponta vermelha está para a esquerda, onde o sol se põe.
+i bussola 480 480 5.2 270
+左|zuǒ|esquerda|left|A mão esquerda segura a ferramenta (工).
+i seta 480 480 5.2 180
+右|yòu|direita|right|A mão direita leva a comida à boca (口).
+i seta 500 480 5.2
+外|wài|fora|outside|A lua (夕) está lá fora, do outro lado da porta.
+i lua 220 480 3;i porta 700 480 4.6
+城|chéng|cidade, muralha|city, wall|Terra (土) empilhada em volta da cidade: a muralha.
+f C M20 940 V260 H160 V360 H300 V260 H440 V360 H580 V260 H720 V360 H860 V260 H1000 V940 Z;f S M390 940 V680 C390 520 620 520 620 680 V940 Z
+路|lù|estrada, rua|road|Um pé (足) à esquerda e a estrada pela frente.
+i pe 210 560 2.6;i estrada 700 480 4.8
+街|jiē|rua|street|Os dois lados (行) são as calçadas; no meio passa a rua.
+i estrada 500 480 5.2;i arvore 90 500 1.8;i arvore 910 500 1.8
+桥|qiáo|ponte|bridge|De madeira (木), em arco e com pilares: uma ponte.
+i arvore 200 420 3;i ponte 620 560 4.2
+楼|lóu|prédio, andar|building, floor|Madeira (木) à esquerda e um prédio de vários andares.
+i arvore 200 520 3.2;i predio 690 470 5
+房|fáng|casa, quarto|house, room|Uma casa com a porta (户).
+i casa 490 470 5.2
+站|zhàn|estação, ficar de pé|station, to stand|Uma pessoa em pé (立) esperando o trem.
+i homem 230 480 4;i trem 700 580 3.4
+园|yuán|jardim, parque|garden, park|Árvores e flores dentro da cerca (囗).
+r M 120 90 780 820 30;r G 180 150 660 700 10;i arvore 390 460 2.6;i flor 680 640 1.5;i flor 680 330 1.2
+塔|tǎ|torre, pagode|tower, pagoda|Terra (土) à esquerda e a torre de vários telhados.
+i torre 620 460 5.2
+船|chuán|barco, navio|boat, ship|Um barco (舟) levando gente.
+i barco 490 470 5.2
+厕|cè|banheiro|toilet|Debaixo do abrigo (厂) fica o vaso. Aparece em 厕所, banheiro.
+f R M100 60 H900 V220 H100 Z;i vaso 510 580 4
+@acoes|Ações|Actions
+走|zǒu|andar, ir embora|walk, leave|Uma pessoa a passos largos.
+i corredor 490 470 5.2
+跑|pǎo|correr|run|O pé (足) à esquerda e alguém correndo.
+i pe 210 560 2.4;i corredor 690 480 4
+跳|tiào|pular|jump|O pé (足) à esquerda e alguém no ar.
+i pe 210 560 2.4;i homem 700 340 3.6;t O 30 M500 860 Q700 700 900 860 M560 950 Q700 850 840 950
+立|lì|ficar de pé|stand|Uma pessoa em pé no chão.
+r M 50 790 920 170 20;i homem 510 400 4.4
+来|lái|vir|come|Um pé de trigo: a colheita vem vindo.
+i trigo 490 440 5.4
+买|mǎi|comprar|buy|Um carrinho de compras.
+i carrinho 500 480 5
+卖|mài|vender|sell|É 买 (comprar) com um sinal em cima: a loja entrega a sacola.
+i sacola 490 510 4.8;u Y 90 1 2
+听|tīng|ouvir|listen|Uma boca (口) fala e a orelha ouve.
+i boca 200 440 1.8;i orelha 680 480 4.6
+说|shuō|falar|speak|讠 é o sinal de fala. Ao lado, o balão da conversa.
+u B 100 1 2;i balao 670 460 3.7
+读|dú|ler|read|讠 é o sinal de fala: ler em voz alta um livro.
+u B 100 1 2;i livro 680 520 3.6
+写|xiě|escrever|write|Um lápis deslizando no papel.
+r W 100 120 760 820 20;i lapis 560 460 5
+问|wèn|perguntar|ask|Uma boca (口) na porta (门): tem alguém aí?
+r M 110 60 800 880 20;r S 200 160 620 780;i pergunta 510 520 3.4
+洗|xǐ|lavar|wash|Água (氵) caindo nas mãos.
+u B 120 1 2 3;i mao 660 560 4;i gota 480 130 .9;i gota 680 80 .9;i gota 880 170 .9
+睡|shuì|dormir|sleep|O olho (目) se fecha: zzz.
+f P M10 480 C80 260 380 260 450 480 C380 700 80 700 10 480 Z;t K 18 M30 500 C120 620 340 620 430 500;i zzz 700 420 3.4
+打|dǎ|bater, ligar para|hit, call|Uma mão (扌) e o martelo (丁).
+i mao 240 480 3;i martelo 710 480 4.8
+找|zhǎo|procurar|look for|Uma mão (扌) e a lupa.
+i mao 240 480 3;i lupa 710 480 3.6
+拿|ná|pegar|take|A mão (手) embaixo pega a maçã.
+i mao 490 700 3.6;i maca 490 200 2.6
+推|tuī|empurrar|push|Uma mão (扌) empurra para a frente. Aparece nas portas.
+i mao 230 480 3;i seta 690 480 3.6
+拉|lā|puxar|pull|Uma mão (扌) puxa para si. Aparece nas portas.
+i mao 230 480 3;i seta 700 480 3.4 180
+停|tíng|parar|stop|Uma pessoa (亻) diante da placa de parada.
+i homem 190 480 3.8;i pare 680 480 3.8
+住|zhù|morar, ficar|live, stay|Uma pessoa (亻) e a sua casa.
+i homem 180 480 3.8;i casa 690 470 3.9
+游|yóu|nadar, passear|swim, travel|Água (氵) e alguém com a cabeça para fora.
+u B 120 1 2 3;i rosto 650 420 2.2;i onda 640 780 3.8
+等|děng|esperar|wait|Olhando o relógio: esperar.
+i relogio 500 490 5
+爱|ài|amor|love|Um coração grande.
+i coracao 490 480 5.2
+想|xiǎng|pensar, querer|think, want|O pensamento em cima e o coração (心) embaixo.
+i balao 480 290 4.2;i coracao 500 790 2.4
+唱|chàng|cantar|sing|Uma boca (口) soltando música.
+i boca 210 440 2;i musica 700 460 3.8
+玩|wán|brincar|play|Uma bola para brincar.
+i bebe 230 520 3;i bola 710 520 3
+送|sòng|dar, entregar|give, deliver|O caminho (辶) por onde vai o presente.
+u M 110 7 8 9;i presente 620 380 3.8
+拍|pāi|tirar foto, bater|take a photo|Uma mão (扌) e a câmera.
+i mao 230 480 3;i camera 700 500 3.4
+@qualidades|Qualidades e cores|Qualities and colours
+冷|lěng|frio|cold|Gelo (冫) à esquerda: muito frio.
+u B 110 1 2;i neve 660 470 4.6
+热|rè|quente|hot|O fogo (灬) embaixo esquenta tudo.
+i sol 500 330 3.8;i fogo 190 830 1.7;i fogo 400 850 1.7;i fogo 610 850 1.7;i fogo 830 830 1.7
+新|xīn|novo|new|O machado (斤) corta a árvore: madeira nova.
+i arvore 270 480 4;i machado 760 480 4.4
+早|zǎo|cedo, de manhã|early|O sol (日) nascendo no horizonte.
+i sol 490 330 4.2;f G M-40 620 C250 520 750 520 1050 620 V980 H-40 Z
+晚|wǎn|noite, tarde|evening, late|O sol (日) já foi e a lua chegou.
+i sol 210 480 2.2;i lua 660 480 4.8;i estrela 860 160 1.1
+多|duō|muito|many|Maçãs e mais maçãs.
+i maca 260 230 1.9;i maca 600 210 1.9;i maca 160 560 1.9;i maca 480 540 1.9;i maca 790 520 1.9;i maca 310 850 1.7;i maca 650 840 1.7
+少|shǎo|pouco|few|Uma maçã só.
+o C 500 700 420 130;i maca 500 540 2
+长|cháng|comprido|long|Uma cobra bem comprida.
+t G 90 M-20 860 C120 980 200 640 320 740 C460 860 520 560 640 660 C760 760 800 420 860 300;o G 860 220 110 90;v 890 190 24;t R 16 M960 230 L1040 210 M1000 220 L1030 260
+短|duǎn|curto|short|Uma flecha (矢) curta e um grão de feijão (豆): coisas pequenas.
+i seta 240 480 2;i ervilha 720 480 2.6
+快|kuài|rápido|fast|O coração (忄) bate rápido enquanto a pessoa corre.
+i coracao 220 480 2.2;i corredor 680 480 4.2
+红|hóng|vermelho|red|Fio (纟) tingido de vermelho.
+u R 170 1 2 3 4 5 6
+白|bái|branco|white|Um sol (日) tão claro que fica branco.
+o C 480 480 480;o W 480 480 455
+黑|hēi|preto|black|A fumaça escurece tudo em cima do fogo (灬).
+o C 300 300 230;o C 500 180 240;o C 700 320 230;o C 490 460 260;i fogo 220 840 1.6;i fogo 410 860 1.6;i fogo 600 860 1.6;i fogo 810 840 1.6
+黄|huáng|amarelo|yellow|Um campo de trigo maduro, todo amarelo.
+i trigo 160 560 3.6;i trigo 840 560 3.6;u Y 130 1 2 3 4 5 6 7 8 9 10 11
+绿|lǜ|verde|green|Fio (纟) da cor das folhas.
+u G 130 1 2 3 4 5 6 7 8 9 10 11;i folha 860 150 1.4
+蓝|lán|azul|blue|Uma planta (艹) que dá tinta azul.
+u B 130 1 2 3 4 5 6 7 8 9 10 11 12 13
+美|měi|bonito|beautiful|Uma pessoa (大) enfeitada com flores na cabeça.
+i mulher 490 560 4.6;i flor 360 160 1.5;i flor 630 160 1.5
+忙|máng|ocupado|busy|O coração (忄) aflito e o relógio correndo.
+i coracao 230 480 2.2;i relogio 690 480 3.4
+甜|tián|doce|sweet|A língua (舌) à esquerda e o doce à direita.
+r I 150 220 230 420 110;i boca 260 740 2;i doce 720 480 3
+香|xiāng|cheiroso|fragrant|O cereal (禾) em cima e o cheirinho saindo da tigela.
+i trigo 220 220 2.2;i trigo 770 220 2.2;i arroz 490 690 3.4
+干|gān|seco|dry|Um varal com a roupa secando ao sol.
+i sol 850 60 1.7;t M 40 M60 430 H980;i camisa 280 640 2.2;i calca 720 650 2.2
+贵|guì|caro|expensive|Uma coroa em cima e uma moeda embaixo.
+i coroa 490 200 2.6;i moeda 490 690 3.4
+空|kōng|vazio, céu|empty, sky|Um avião cruzando o céu vazio.
+i nuvem 220 180 1.8;i nuvem 790 830 1.8;i aviao 490 490 5
+尖|jiān|pontudo|pointed|Pequeno (小) em cima e grande (大) embaixo: uma ponta.
+f M M490 -100 L960 970 H20 Z;f S M490 -100 L620 200 H360 Z
 @somados|Dois em um|Two in one
 休|xiū|descansar|rest|Uma pessoa (人) encostada numa árvore (木): pausa para descansar.
 p 590 0 760 970;u N 110 1 2;r R 190 230 130 280 50;h M 291 45 85

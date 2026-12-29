@@ -150,7 +150,7 @@ li.agora{box-shadow:-10px 0 0 var(--bg),-14px 0 0 var(--red)}
 .ouca{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:7px 14px;border-radius:10px;background:var(--red);color:#fff;font-size:15px}.ouca svg{width:13px;height:13px;fill:currentColor}
 .glifo.toca .ouca{background:var(--sun);color:#241211}
 .figura{background:#fff7ec;display:grid}.figura>*{grid-area:1/1}.figura svg{display:block;width:100%;stroke-linecap:round;stroke-linejoin:round}.figura span{display:none;place-self:center;font-size:64px;color:#c8201a;font-weight:700}
-.tinta{fill:none;stroke:#241211;stroke-width:46}
+.tinta{fill:none;stroke:#241211}#figuras{position:absolute;width:0;height:0}
 .conta{grid-column:1/-1;padding:12px 14px 6px}.conta p{margin:4px 0 8px}.conta .en{font-weight:400;font-size:16px}.conta .forma button{background:var(--bg)}.conta .forma .toca{background:var(--sun)}
 .ideo.oculto .figura svg{visibility:hidden}.ideo.oculto .conta{display:none}.ideo.oculto .figura span{display:block}
 [hidden]{display:none!important}
@@ -404,13 +404,14 @@ $('lista').addEventListener('toggle',e=>{
 
 // Ideogramas: o desenho fica atrás dos traços do caractere, para ligar a forma ao sentido.
 let testando=false;
+document.body.insertAdjacentHTML('beforeend',`<svg id="figuras" aria-hidden="true"><defs>${D.figuras}</defs></svg>`);
 function mostraIdeogramas(){
   const g=D.ideogramas.find(g=>g.id===aba.ideogramas);
   $('lista').innerHTML=`<section><div class="top"><h2>${esc(g.pt)}</h2><label class="chave"><input type="checkbox" id="testando" ${testando?'checked':''}>Testar a memória</label></div>
 <p class="sub">${testando?'Olhe o caractere, diga o que ele significa e toque nele para conferir.':'O traço preto é o mesmo caractere da esquerda. O desenho força a semelhança para você lembrar; a origem de verdade está embaixo de cada um.'}</p>
 <div class="ideos">${g.itens.map(x=>{const [a,t,b]=x.desenho;return `<article class="ideo${testando?' oculto':''}">
 <button class="glifo" data-faz="descobre" data-som-de="${x.audio}" aria-label="Ouvir ${esc(x.py)}"><b lang="zh-CN">${x.zh}</b><span class="py" lang="zh-Latn">${esc(x.py)}</span><span class="som">${esc(x.som)}</span><span class="ouca">${icone}Ouvir</span></button>
-<div class="figura"><svg viewBox="-70 -130 1160 1160" role="img" aria-label="${esc(x.texto)}">${a}<path class="tinta" d="${t}"/>${b}</svg><span>?</span></div>
+<div class="figura"><svg viewBox="-70 -130 1160 1160" role="img" aria-label="${esc(x.texto)}">${a}<path class="tinta" stroke-width="${x.tinta}" d="${t}"/>${b}</svg><span>?</span></div>
 <div class="conta"><div class="pt">${esc(x.pt)} <span class="en" lang="en">${esc(x.en)}</span></div><p>${esc(x.texto)}</p>
 ${x.palavras.length?`<div class="forma">${x.palavras.map(id=>{const f=porId[id];return `<button data-card="${id}" aria-label="Ouvir ${esc(f.py)}, ${esc(f.pt)}"><b lang="zh-Latn">${esc(f.py)}</b><i lang="zh-CN">${esc(f.zh)}</i><span class="som">${esc(f.som)}</span>${esc(f.pt)}</button>`}).join('')}</div>`:''}
 ${D.letras[x.zh]?`<details class="abre"><summary>Origem de verdade</summary><p>${esc(D.letras[x.zh])}</p></details>`:''}</div></article>`}).join('')}</div></section>`;

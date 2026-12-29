@@ -1,4 +1,5 @@
 """Transforma as linhas de desenho de ideogramas.txt em SVG, com os traços do caractere por cima."""
+from pathlib import Path
 
 COR = {"R": "#e0523f", "Y": "#ffd23f", "O": "#f29a3c", "G": "#8cc474", "D": "#4f9154", "B": "#8cc9ee", "N": "#4a86c0",
        "M": "#b9834f", "P": "#f7c99f", "C": "#c9c2bd", "W": "#ffffff", "K": "#3a2a28", "S": "#f3e2c8", "I": "#f6a9a9"}
@@ -32,7 +33,13 @@ def pinheiro(x, y, largura, altura):
             f'<path d="{andar}" fill="{COR["G"]}"/>')
 
 
-def peca(texto, tracos):
+def figura(nome, x, y, escala, giro=0):
+    """Chama uma figura de figuras.txt, que a página guarda uma vez só."""
+    assert nome in FIGURAS, nome
+    return f'<use href="#f-{nome}" transform="translate({x} {y})rotate({giro})scale({escala})"/>'
+
+
+def peca(texto, tracos=()):
     tipo, *p = texto.split()
     if tipo == "o":
         return elipse(*p)
@@ -45,10 +52,17 @@ def peca(texto, tracos):
         return linha(p[0], p[1], " ".join(p[2:]))
     if tipo == "u":
         return linha(p[0], p[1], "".join(tracos[int(i) - 1] for i in p[2:]))
-    return {"h": cabeca, "v": olho, "p": pinheiro}[tipo](*p)
+    return {"i": figura, "h": cabeca, "v": olho, "p": pinheiro}[tipo](*p)
 
 
 def desenha(texto, tracos):
     """Devolve (o que vai atrás do caractere, os traços, o que vai na frente)."""
     atras, _, frente = texto.partition("/")
     return ["".join(peca(x, tracos) for x in parte.split(";") if x.strip()) for parte in (atras, frente)]
+
+
+FIGURAS = {}
+for _linha in (Path(__file__).parent / "figuras.txt").read_text("utf8").splitlines():
+    if _linha[:1] != "#":
+        _nome, _pecas = _linha.split("|")
+        FIGURAS[_nome] = "".join(peca(x) for x in _pecas.split(";"))
