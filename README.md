@@ -11,6 +11,7 @@ Guia de mandarim para usar na China: 140 frases do dia a dia, 409 palavras e exp
 - `src/vocabulario.txt`: as palavras, com a formação de cada uma
 - `src/situacoes.txt`: as conversas, com as respostas e para onde cada uma leva
 - `src/historias.txt`: as histórias, com cada frase nos três tempos
+- `versao.json`: gerado pelo `montar.py`; o app compara com ele para saber se há versão nova
 - `src/temas.txt`: a organização da guia Vocabulário (numerais, assuntos e classes), com as formas dos verbos e adjetivos
 - `src/caracteres.txt`: de onde vem cada caractere
 - `src/ideogramas.txt`: os ideogramas e as peças de cada desenho, que `src/desenho.py` transforma em SVG por cima dos traços de `src/tracos.json`

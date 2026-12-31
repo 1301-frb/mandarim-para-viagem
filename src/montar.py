@@ -375,7 +375,12 @@ def main():
     html = html.replace("__DADOS__", seguro(d)).replace("__SONS__", seguro(sons))
     html = html.replace("__FOTOS__", seguro(fotos)).replace("__VERSAO__", d["versoes"][0][0])
     html = html.replace("__DATA__", d["versoes"][0][1][:5])
+    # O app compara este código com o de versao.json para saber se há versão nova.
+    codigo = hashlib.sha1(html.encode()).hexdigest()[:12]
+    html = html.replace("__ID__", codigo)
     (AQUI.parent / "index.html").write_text(html, "utf8")
+    (AQUI.parent / "versao.json").write_text(json.dumps({"versao": d["versoes"][0][0], "id": codigo,
+                                                         "bytes": len(html.encode())}) + "\n", "utf8")
     print(len(nomes), "itens,", len(sons), "áudios,", len(fotos), "fotos,", round(len(html) / 1e6, 1), "MB")
 
 

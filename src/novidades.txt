@@ -1,4 +1,8 @@
 # O que mudou em cada versão. A primeira é a atual: @número|data
+@2.7|31/12/2026
+O app procura versão nova ao abrir e ao voltar para ele, mostra o andamento e troca sozinho
+Botão “Procurar atualização” aqui em cima
+
 @2.6|31/12/2026
 Vocabulário e Classes viraram uma guia só, com índice: Numerais, Por assunto e Por classe de palavra. Cada palavra aparece uma vez
 Numerais: como os números se formam, de 0 a 1,4 bilhão, com datas, horas, preços, descontos e porcentagem

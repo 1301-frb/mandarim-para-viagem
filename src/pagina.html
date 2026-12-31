@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="versao" content="__ID__">
 <title>Mandarim para viagem</title>
 <meta name="claude:search" content="Guia de mandarim para viajar pela China, em português, inglês, caracteres chineses e pinyin: frases, vocabulário com a formação de cada palavra, histórias em presente, passado e futuro, ideogramas com desenhos para lembrar, classes de palavras e numerais explicados, formas dos verbos, conversas com escolha de resposta, mapas mentais com fotos e revisão diária. Cada item tem áudio normal e lento, busca, marcação do que já foi aprendido e uma tela grande para mostrar o texto a alguém. Página vermelha e branca que funciona sem internet, como um phrasebook de bolso.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -67,6 +68,7 @@ header #modos{display:flex;gap:6px;padding-block:0}
 .forma b{font-size:16px;font-weight:600;color:var(--link)}.forma small{display:block;font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:4px;padding-top:3px}.forma em{font-style:normal;font-weight:600;color:var(--link)}
 .forma i{font-style:normal;font-size:16px;margin-left:6px}
 #nova{position:fixed;z-index:3;left:16px;right:16px;bottom:16px;max-width:420px;margin:auto;min-height:52px;background:var(--sun);color:#241211;font-weight:650;box-shadow:0 4px 18px #0006}#nova[hidden]{display:none}
+#atualiza{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:12px 0 0}#atualiza[hidden]{display:none}#procurar{background:var(--sun);color:#241211;font-weight:650;padding:0 16px}#nova:disabled{opacity:1}
 #versao{grid-column:1/-1;font-size:14px}
 #versao summary{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:10px;background:#a51812;cursor:pointer;list-style:none;font-weight:600}
 #versao summary::-webkit-details-marker{display:none}
@@ -183,7 +185,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 </head>
 <body>
 <header><div class="w">
-<details id="versao"><summary>Versão __VERSAO__ · __DATA__ · O que mudou</summary><div></div></details>
+<details id="versao"><summary>Versão __VERSAO__ · __DATA__ · O que mudou</summary><p id="atualiza" hidden><button id="procurar">Procurar atualização</button><span id="situacao" role="status"></span></p><div></div></details>
 <div><h1>Mandarim para viagem</h1>
 <p>Comece pelas __ESS__ frases essenciais, ouvindo no lento e repetindo em voz alta. Depois, ouça uma história, treine uma situação por dia, veja um mapa com fotos e faça a revisão de cinco minutos.</p>
 <div id="app" hidden><button id="instalar">Instalar no celular</button><p id="comoinstalar" role="status"></p></div></div>
@@ -712,8 +714,45 @@ mostra();
 // Instalar como app: só na página publicada, não no arquivo baixado nem dentro de outra página.
 if(location.protocol==='https:'&&top===self&&'serviceWorker' in navigator){
   navigator.serviceWorker.register('sw.js').catch(()=>{});
-  navigator.serviceWorker.addEventListener('message',e=>{if(e.data==='versao-nova')$('nova').hidden=false});
-  $('nova').onclick=()=>location.reload();
+  // Procura versão nova ao abrir, ao voltar para o app e quando a internet volta: primeiro um arquivo minúsculo,
+  // e só baixa a página se mudou. Troca sozinha se ninguém tocou em nada; senão, espera o toque no aviso.
+  const minha=document.querySelector('meta[name=versao]').content,aviso=$('nova');
+  let mexeu=false,vendo=false,pronta=false;
+  const olha=t=>$('situacao').textContent=t;
+  for(const x of ['pointerdown','keydown'])addEventListener(x,e=>{if(!e.target.closest?.('#versao'))mexeu=true},true);
+  const abreNova=()=>location.reload();
+  async function procura(){
+    if(vendo||pronta)return;
+    vendo=true;let achou=false;
+    try{
+      olha('Procurando…');
+      const n=await (await fetch('versao.json?v='+Date.now(),{cache:'no-store'})).json();
+      if(n.id===minha){olha('Você já está na versão mais recente.');return}
+      achou=true;aviso.hidden=false;aviso.disabled=true;
+      const r=await fetch('./?v='+n.id,{cache:'no-store'});if(!r.ok)throw 0;
+      const partes=[],le=r.body.getReader();let tem=0;
+      for(let x;!(x=await le.read()).done;){
+        partes.push(x.value);tem+=x.value.length;
+        const t=`Baixando a versão ${n.versao}: ${Math.min(99,Math.floor(100*tem/n.bytes))}%`;
+        if(t!==aviso.textContent){aviso.textContent=t;olha(t+'. Deixe o app aberto.')}
+      }
+      const pagina=new Blob(partes,{type:'text/html; charset=utf-8'});
+      // Confere se veio inteira e se é mesmo a nova: o site pode levar uns minutos para trocar.
+      if(tem!==n.bytes||!(await pagina.slice(0,2000).text()).includes(n.id))throw 0;
+      await (await caches.open('mandarim-2')).put('./',new Response(pagina,{headers:{'Content-Type':'text/html; charset=utf-8'}}));
+      pronta=true;aviso.disabled=false;aviso.textContent=`Abrir a versão ${n.versao}`;olha('Versão nova pronta.');
+      if(!mexeu)abreNova();
+    }catch{
+      if(!pronta)aviso.hidden=true;
+      olha(achou?'O download não terminou. Tente de novo com uma internet melhor.':'Não consegui procurar. Confira a internet e tente de novo.');
+    }finally{vendo=false}
+  }
+  $('atualiza').hidden=false;
+  $('procurar').onclick=procura;
+  aviso.onclick=abreNova;
+  navigator.serviceWorker.ready.then(procura);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){mexeu=false;if(pronta)abreNova();else procura()}});
+  addEventListener('online',procura);
   let convite=null;
   const diz=t=>$('comoinstalar').textContent=t;
   $('app').hidden=matchMedia('(display-mode:standalone)').matches||navigator.standalone===true;
