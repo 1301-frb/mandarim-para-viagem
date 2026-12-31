@@ -1,4 +1,7 @@
 # O que mudou em cada versão. A primeira é a atual: @número|data
+@2.8|31/12/2026
+Monte um número: botão “Ouvir completo”, que fala o número inteiro de uma vez
+
 @2.7|31/12/2026
 O app procura versão nova ao abrir e ao voltar para ele, mostra o andamento e troca sozinho
 Botão “Procurar atualização” aqui em cima

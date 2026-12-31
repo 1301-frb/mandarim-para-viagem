@@ -101,7 +101,7 @@ def le(arquivo, prefixo):
     return temas
 
 
-SEM_LENTO = "pvg"  # cards, vocabulário e gramática: a página toca o normal mais devagar
+SEM_LENTO = "pvgn"  # cards, vocabulário, gramática e partes de números: a página toca o normal mais devagar
 TOM = {"\u0304": 1, "\u0301": 2, "\u030c": 3, "\u0300": 4}
 
 
@@ -111,6 +111,27 @@ def nome_do_som(py):
     for c in unicodedata.normalize("NFD", py.lower()):
         saida += str(TOM[c]) if c in TOM else "v" if c == "\u0308" else c
     return "p-" + saida.replace("uv", "v").replace(" ", "")
+
+
+def partes_dos_numeros():
+    """Pedaços que a página emenda para falar qualquer número: {'三百': (id, pinyin)}.
+
+    O "+" marca o 百 antes de outro terceiro tom (五, 九), quando ele é falado como bái.
+    """
+    um = dict(zip("零一二三四五六七八九", "líng yī èr sān sì wǔ liù qī bā jiǔ".split()))
+    fala = {**um, "十": "shí", "万": "wàn", "亿": "yì", "一万": "yíwàn", "一亿": "yíyì", "两万": "liǎngwàn", "两亿": "liǎngyì",
+            "五万": "wǔwàn", "十四": "shísì", "十五": "shíwǔ", "十四万": "shísì wàn", "十五万": "shíwǔ wàn"}
+    for c in "一二三四五六七八九":
+        fala[c + "十"] = um[c] + "shí"
+        if c != "一":
+            fala[c + "十五"] = um[c] + "shíwǔ"
+    for c in "一二两三四五六七八九":
+        py = {"一": "yì", "两": "liǎng"}.get(c) or um[c]
+        fala[c + "百"] = py + "bǎi"
+        fala[c + "百+"] = {"wǔ": "wú", "jiǔ": "jiú", "liǎng": "liáng"}.get(py, py) + "bái"
+        if c != "二":
+            fala[c + "千"] = py + "qiān"
+    return {zh: ("n" + nome_do_som(py)[1:], py) for zh, py in fala.items()}
 
 
 def nova_fala(falas, campos, voz):
@@ -333,6 +354,7 @@ def dados():
     d["fotos"] = {palavras[zh]: f for zh, f in json.loads((AQUI / "fotos.json").read_text("utf8")).items()}
     d["versoes"] = le_novidades()
     itens += d["falas"]
+    d["numeros"] = {zh: i for zh, (i, _) in partes_dos_numeros().items()}
     d["letras"] = le_caracteres({c for f in itens + sozinhos for c in f["zh"]})
     ja_tem = {}
     for f in itens:
@@ -365,7 +387,7 @@ def seguro(x):
 def main():
     d, novos = dados()
     nomes = [f["id"] for m in ("frases", "vocab") for t in d[m] for f in t["frases"]]
-    nomes += [f["id"] for f in d["falas"]] + list(novos)
+    nomes += [f["id"] for f in d["falas"]] + list(novos) + list(d["numeros"].values())
     sons = {f"{n}-{m}": base64.b64encode((AQUI.parent / f"audio/{n}-{m}.mp3").read_bytes()).decode()
             for n in nomes for m in ("n" if n[0] in SEM_LENTO else "nl")}
     fotos = {f["arquivo"]: base64.b64encode((AQUI.parent / "fotos" / f["arquivo"]).read_bytes()).decode()

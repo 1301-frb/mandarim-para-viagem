@@ -159,7 +159,7 @@ li.agora{box-shadow:-10px 0 0 var(--bg),-14px 0 0 var(--red)}
 #numero{width:100%;max-width:280px;font:inherit;font-size:24px;padding:8px 14px;border:2px solid var(--red);border-radius:10px;background:var(--bg);color:inherit}
 .total{margin:14px 0}.total b{display:block;font-size:clamp(28px,8.5vw,48px);line-height:1.25;overflow-wrap:anywhere}.total span{display:block}
 .pecas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.pecas button{display:grid;justify-items:center;padding:8px 12px;background:var(--bg);min-width:64px;height:auto}.pecas b{font-size:26px;line-height:1.3}.pecas small{color:var(--mute)}.pecas .grupo{background:var(--red);color:#fff}.pecas .grupo small{color:inherit}.pecas .toca{background:var(--sun);color:#241211}.pecas .toca small{color:inherit}
-.monta .forte{background:var(--red);color:#fff;display:inline-flex;align-items:center;gap:8px;padding:0 18px}.monta .forte svg{width:14px;height:14px;fill:currentColor}
+.monta .acoes{margin-top:0}.monta .acoes button{background:var(--bg);display:inline-flex;align-items:center;gap:8px;padding:0 18px}.monta .acoes .forte{background:var(--red);color:#fff}.monta .acoes .toca{background:var(--sun);color:#241211}.monta .acoes svg{width:14px;height:14px;fill:currentColor}
 .dicas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 32px;margin:0 0 20px}.dicas h3{margin:0;font-size:18px}.dicas p{margin:4px 0 0}.ex{margin:28px 0 8px}.indice{margin-bottom:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}.indice button{padding:12px}.indice b{font-size:17px;line-height:1.25;overflow-wrap:anywhere}.indice span{font-size:14px}.verbos details>label{display:flex;align-items:center;gap:8px;min-height:44px;margin-bottom:8px}
 [hidden]{display:none!important}
 .vazio{padding:40px 0;color:var(--mute)}
@@ -271,9 +271,9 @@ const guarda=()=>grava('mandarim-sei',[...sei]);
 // Som: os mp3 ficam em base64 no arquivo e só são abertos quando tocados.
 let S=null,fim=null,fila=0;
 const urls={},player=new Audio();
+const mp3=k=>{S??=JSON.parse($('sons').textContent);return Uint8Array.from(atob(S[k]),c=>c.charCodeAt(0))};
 const url=k=>{
-  S??=JSON.parse($('sons').textContent);
-  return urls[k]??=URL.createObjectURL(new Blob([Uint8Array.from(atob(S[k]),c=>c.charCodeAt(0))],{type:'audio/mpeg'}));
+  return urls[k]??=URL.createObjectURL(new Blob([mp3(k)],{type:'audio/mpeg'}));
 };
 const pinta=(k,b)=>{
   document.querySelectorAll('.toca').forEach(x=>x.classList.remove('toca'));
@@ -282,8 +282,8 @@ const pinta=(k,b)=>{
 const toca=(k,b)=>new Promise(ok=>{
   fim?.();fim=ok;
   // Cards, vocabulário, histórias e classes não têm áudio lento próprio: tocam o normal mais devagar, sem mudar o tom.
-  const devagar=/^[pvg].*-l$/.test(k);
-  player.src=url(devagar?k.slice(0,-1)+'n':k);player.playbackRate=devagar?k[0]==='g'?.7:.62:1;pinta(k,b);
+  const devagar=/^[pvgn].*-l$/.test(k);
+  player.src=url(devagar?k.slice(0,-1)+'n':k);player.playbackRate=devagar?/[gn]/.test(k[0])?.7:.62:1;pinta(k,b);
   player.onended=player.onerror=()=>{pinta('');ok()};
   player.play().catch(()=>{if(fim===ok)pinta('');ok()});
 });
@@ -451,7 +451,31 @@ function montaNumero(){
   const n=+numero,l=numero===''?[]:pecasDoNumero(n);
   $('montado').innerHTML=l.length?`<div class="total"><b lang="zh-CN">${l.flatMap(p=>p.l.map(x=>x[0])).join('')}</b><span class="py" lang="zh-Latn">${esc(junto(l,"'",'',x=>x[1]))}</span><span class="som">${esc(junto(l,'-','-',([c,y])=>SOM_NUMERO[c+y][1]))}</span></div>
 <div class="pecas">${l.map(p=>`<button data-faz="peca" data-sons="${p.l.map(([c,y])=>SOM_NUMERO[c+y][0]).join(' ')}"${p.grupo?' class="grupo"':''}><b lang="zh-CN">${p.l.map(x=>x[0]).join('')}</b><span lang="zh-Latn">${p.l.map(x=>x[1]).join('')}</span><small>${p.conta}</small></button>`).join('')}</div>
-<button class="forte" data-faz="numeroTodo">${icone}Ouvir peça por peça</button>`:'';
+<div class="acoes"><button class="forte" data-faz="completo">${icone}Ouvir completo</button><button data-faz="numeroTodo">${icone}Ouvir peça por peça</button></div>`:'';
+}
+// Fala o número de uma vez: usa a gravação do vocabulário ou emenda os pedaços gravados, sem os silêncios das pontas.
+const pedacos={};
+const pedaco=k=>pedacos[k]??=(async()=>{
+  const b=await new OfflineAudioContext(1,1,24000).decodeAudioData(mp3(k+'-n').buffer);
+  const s=b.getChannelData(0),p=s.reduce((m,x)=>Math.max(m,Math.abs(x)),0)*.02;
+  let i=0,j=s.length-1;while(i<j&&Math.abs(s[i])<p*.3)i++;while(j>i&&Math.abs(s[j])<p)j--;
+  const c=s.slice(Math.max(0,i-120),j+120),n=c.length;
+  for(let q=0;q<120;q++){c[q]*=q/120;c[n-1-q]*=q/120}
+  return c;
+})();
+const PARTE=/[二三四五六七八九]十五(?!万)|[一二两三四五六七八九](?:百\+?|千|十(?![四五]))|十[四五]万?|(?<!十)[一两]万|五万|[一两]亿|./g;
+const partesFaladas=l=>l.flatMap(p=>p.l.map(x=>x[0])).join('').replace(/百(?=[五九])/g,'百+').match(PARTE).map(z=>D.numeros[z]);
+async function somDoNumero(l){
+  const inteiro=itens.find(f=>f.zh===l.flatMap(p=>p.l.map(x=>x[0])).join(''));
+  if(inteiro)return inteiro.id;
+  const cs=await Promise.all(partesFaladas(l).map(pedaco)),n=cs.reduce((t,c)=>t+c.length,2400);
+  const w=new DataView(new ArrayBuffer(44+2*n)),escreve=(o,t)=>[...t].forEach((c,i)=>w.setUint8(o+i,c.charCodeAt(0)));
+  escreve(0,'RIFF');w.setUint32(4,36+2*n,true);escreve(8,'WAVEfmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);
+  w.setUint32(24,24000,true);w.setUint32(28,48000,true);w.setUint16(32,2,true);w.setUint16(34,16,true);escreve(36,'data');w.setUint32(40,2*n,true);
+  let o=44;for(const c of cs)for(const x of c){w.setInt16(o,Math.max(-1,Math.min(1,x))*32767,true);o+=2}
+  if(urls['n-numero-n'])URL.revokeObjectURL(urls['n-numero-n']);
+  urls['n-numero-n']=URL.createObjectURL(new Blob([w],{type:'audio/wav'}));
+  return 'n-numero';
 }
 async function tocaPecas(bs){
   const estava=bs.some(b=>b.classList.contains('toca'));para();if(estava)return;
@@ -520,6 +544,11 @@ const proxima=c=>D.cenas[(D.cenas.indexOf(c)+1)%D.cenas.length];
 const vaiPara=i=>document.querySelector(`.fala[data-i="${i}"]`)?.scrollIntoView({block:'start',behavior:semMovimento()?'auto':'smooth'});
 const faz={
   tema(b){vaiAba(b.dataset.tema)},
+  async completo(b){
+    const mesmo=b.classList.contains('toca');para();if(mesmo)return;
+    const eu=fila,k=await somDoNumero(pecasDoNumero(+numero));
+    if(eu===fila)toca(k+'-'+ritmo,b);
+  },
   peca(b){tocaPecas([b])},numeroTodo(){tocaPecas([...document.querySelectorAll('.pecas button')])},
   descobre(b){const mesmo=b.classList.contains('toca');b.closest('.ideo').classList.remove('oculto');para();if(!mesmo)toca(b.dataset.somDe+'-'+ritmo,b)},
   tempo(b){

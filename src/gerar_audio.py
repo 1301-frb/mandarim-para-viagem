@@ -46,6 +46,8 @@ def itens():
         yield f["id"], f["zh"], f["py"], VOZ_OUTRA if f["id"][0] == "a" else VOZ
     for nome, (zh, py) in cards.items():
         yield nome, zh, py, VOZ
+    for zh, (nome, py) in montar.partes_dos_numeros().items():
+        yield nome, zh.strip("+"), py, VOZ
 
 
 def roda_ffmpeg(a, *opcoes):
@@ -177,7 +179,7 @@ def main():
     voltas = [[[ids[x] for x in fonemas(q, fon)] for q in par] for par in (
         ("Tā shuō.", "Hǎo de."), ("Tā shuō.", "Duì."), ("Nǐ kàn.", "Bú duì."), ("Hǎo.", "Kěyǐ."))]
 
-    def som(cod, voz, volta, ritmo, pausa, estica, curta):
+    def som(cod, voz, volta, ritmo, pausa, estica, curta, rente):
         """Fala a frase no meio de outras duas e recorta só ela.
 
         Sozinha, uma frase curta faz o modelo inventar sons no começo e no fim.
@@ -204,7 +206,10 @@ def main():
             t = v[x:y]
             return x + np.flatnonzero(t <= max(t.min() * 1.5, 0.002))
 
-        a = a[quieto(c[i - 2], c[i - 1])[-1] * PASSO:quieto(c[j - 2], c[j - 1])[0] * PASSO + 480].copy()
+        fim = quieto(c[j - 2], c[j - 1])[0]
+        if rente:  # o modelo às vezes põe um "de" fraco na pausa: corta no vale onde a última sílaba acaba
+            fim = c[j - 2] - 14 + np.argmin(v[c[j - 2] - 14:c[j - 2] + 4])
+        a = a[quieto(c[i - 2], c[i - 1])[-1] * PASSO:fim * PASSO + 480].copy()
         a[:240] *= np.linspace(0, 1, 240)
         a[-480:] *= np.linspace(1, 0, 480)
         return np.pad(a / np.abs(a).max() * 0.89, (1200, 2400))
@@ -228,8 +233,9 @@ def main():
             melhor = None
             if modo == "l" and nome[0] in montar.SEM_LENTO:  # a página toca o normal mais devagar
                 continue
-            for (ritmo, pausa), volta in product(((0.85, 8), (0.8, 10), (0.75, 8)), voltas):
-                bruto = som(cod, voz, volta, ritmo, pausa, ESTICA[modo], len(zh) == 1 and nome.startswith("p-"))
+            for (ritmo, pausa), volta in product(((1, 8), (0.95, 10), (0.9, 8)) if nome[0] == "n" else ((0.85, 8), (0.8, 10), (0.75, 8)), voltas):
+                bruto = som(cod, voz, volta, ritmo, pausa, ESTICA[modo], len(zh) == 1 and nome.startswith("p-"),
+                            nome[0] == "n" or len(zh) == 1)
                 for folga in (3, 0):
                     a = limpa_fim(bruto, folga)
                     if modo == "l" and normal:

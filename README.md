@@ -21,7 +21,7 @@ Guia de mandarim para usar na China: 140 frases do dia a dia, 409 palavras e exp
 - `src/novidades.txt`: a versão mostrada no topo e o que mudou
 - `src/pronuncia.py`: transforma o pinyin na leitura em português
 - `src/pagina.html`: o visual da página
-- `audio/`: (os nomes com `p-`, `v` e `g-` só têm o normal; a página faz o lento) `001-n.mp3` é a frase 1 em ritmo normal e `001-l.mp3` é a lenta; `v001` é a palavra 1, `p-wo3` é o card wǒ, `g-…` é uma frase das histórias ou dos exemplos, `s-…` é uma resposta das conversas e `a-…` é a outra pessoa
+- `audio/`: (os nomes com `p-`, `v` e `g-` só têm o normal; a página faz o lento) `001-n.mp3` é a frase 1 em ritmo normal e `001-l.mp3` é a lenta; `v001` é a palavra 1, `p-wo3` é o card wǒ, `g-…` é uma frase das histórias ou dos exemplos, `n-…` é um pedaço de número que a página emenda, `s-…` é uma resposta das conversas e `a-…` é a outra pessoa
 - `src/gerar_audio.py`: gera os áudios que faltam
 - `python src/montar.py`: junta tudo de novo no `index.html`
 
