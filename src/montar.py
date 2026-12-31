@@ -120,11 +120,12 @@ def partes_dos_numeros():
     """
     um = dict(zip("零一二三四五六七八九", "líng yī èr sān sì wǔ liù qī bā jiǔ".split()))
     fala = {**um, "十": "shí", "万": "wàn", "亿": "yì", "一万": "yíwàn", "一亿": "yíyì", "两万": "liǎngwàn", "两亿": "liǎngyì",
-            "五万": "wǔwàn", "十四": "shísì", "十五": "shíwǔ", "十四万": "shísì wàn", "十五万": "shíwǔ wàn"}
+            "五万": "wǔwàn", "十三": "shísān", "十四": "shísì", "十六": "shíliù", "十五": "shíwǔ", "五十五万": "wǔshíwǔ wàn", "十四万": "shísì wàn", "十五万": "shíwǔ wàn"}
     for c in "一二三四五六七八九":
         fala[c + "十"] = um[c] + "shí"
         if c != "一":
-            fala[c + "十五"] = um[c] + "shíwǔ"
+            for u in "三四五":
+                fala[c + "十" + u] = um[c] + "shí" + um[u]
     for c in "一二两三四五六七八九":
         py = {"一": "yì", "两": "liǎng"}.get(c) or um[c]
         fala[c + "百"] = py + "bǎi"

@@ -463,16 +463,25 @@ const pedaco=k=>pedacos[k]??=(async()=>{
   for(let q=0;q<120;q++){c[q]*=q/120;c[n-1-q]*=q/120}
   return c;
 })();
-const PARTE=/[二三四五六七八九]十五(?!万)|[一二两三四五六七八九](?:百\+?|千|十(?![四五]))|十[四五]万?|(?<!十)[一两]万|五万|[一两]亿|./g;
+const PARTE=/五十五万?|[二三四五六七八九]十(?:[三四]|五(?!万))|一(?=十[三四五六])|[一二两三四五六七八九](?:百\+?|千|十(?!五万))|十[四五]万|十[三四五六]|(?<!十)[一两]万|五万|[一两]亿|./g;
 const partesFaladas=l=>l.flatMap(p=>p.l.map(x=>x[0])).join('').replace(/百(?=[五九])/g,'百+').match(PARTE).map(z=>D.numeros[z]);
 async function somDoNumero(l){
   const inteiro=itens.find(f=>f.zh===l.flatMap(p=>p.l.map(x=>x[0])).join(''));
   if(inteiro)return inteiro.id;
-  const cs=await Promise.all(partesFaladas(l).map(pedaco)),n=cs.reduce((t,c)=>t+c.length,2400);
+  const ps=partesFaladas(l),cs=await Promise.all(ps.map(pedaco));
+  // Antes de “s” e “sh” os sons se sobrepõem um pouco: um silêncio ali faz 三 soar como “dzan”.
+  const SOBRE=960,soma=new Float32Array(cs.reduce((t,c)=>t+c.length,2400));
+  let fimDe=0;
+  cs.forEach((c,i)=>{
+    const macio=i&&/^n-s/.test(ps[i]),de=macio?fimDe-SOBRE:fimDe;
+    for(let q=0;q<c.length;q++)soma[de+q]+=macio&&q<SOBRE?c[q]*q/SOBRE:c[q];
+    fimDe=de+c.length;
+  });
+  const n=fimDe+2400;
   const w=new DataView(new ArrayBuffer(44+2*n)),escreve=(o,t)=>[...t].forEach((c,i)=>w.setUint8(o+i,c.charCodeAt(0)));
   escreve(0,'RIFF');w.setUint32(4,36+2*n,true);escreve(8,'WAVEfmt ');w.setUint32(16,16,true);w.setUint16(20,1,true);w.setUint16(22,1,true);
   w.setUint32(24,24000,true);w.setUint32(28,48000,true);w.setUint16(32,2,true);w.setUint16(34,16,true);escreve(36,'data');w.setUint32(40,2*n,true);
-  let o=44;for(const c of cs)for(const x of c){w.setInt16(o,Math.max(-1,Math.min(1,x))*32767,true);o+=2}
+  let o=44;for(const x of soma.subarray(0,n)){w.setInt16(o,Math.max(-1,Math.min(1,x))*32767,true);o+=2}
   if(urls['n-numero-n'])URL.revokeObjectURL(urls['n-numero-n']);
   urls['n-numero-n']=URL.createObjectURL(new Blob([w],{type:'audio/wav'}));
   return 'n-numero';

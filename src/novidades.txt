@@ -1,4 +1,8 @@
 # O que mudou em cada versão. A primeira é a atual: @número|data
+@2.9|31/12/2026
+Palavras de uma sílaba sem o som extra que aparecia no fim
+“Ouvir completo” mais claro nos números que terminam em 3, 4 e 5
+
 @2.8|31/12/2026
 Monte um número: botão “Ouvir completo”, que fala o número inteiro de uma vez
 
