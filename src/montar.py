@@ -33,7 +33,7 @@ def le_significados():
 
 def pecas_de(zh, py, texto):
     """'飞 voar + 机 máquina' -> [('飞', 'fēi', 'voar'), ('机', 'jī', 'máquina')]."""
-    sils, saida = [s for w in py.split() for s in todas_as_silabas(w)] if " " in py else silabas(py, len(zh)), []
+    sils, saida = [s for w in py.split() for s in todas_as_silabas(w)] if re.search("[' ]", py) else silabas(py, len(zh)), []
     for p in texto.split(" + "):
         c, sig = p.split(" ", 1)
         saida.append((c, re.sub(r"(?<=\w)(?=[A-Z])", " ", "".join(sils[:len(c)])), sig))  # Cáo Cāo
@@ -229,21 +229,28 @@ def graus_do_adjetivo(linha):
     ]
 
 
-def le_classes(ja_existe, palavras, falas):
-    """Cada item é [tipo, ...]: 'p' palavra, 'e' exemplo, 'v' verbo ou adjetivo com suas formas."""
-    classes, a_mao = [], None
+def le_temas(ja_existe, palavras, falas):
+    """Cada item é [tipo, ...]: 'p' palavra, 'e' exemplo, 'v' verbo ou adjetivo com suas formas, 't' explicação."""
+    grupos, a_mao = [], None
 
     def poe(formas):
         return [[f[0], *com_audio(f[1:], ja_existe, falas)] for f in formas]
 
-    for linha in (AQUI / "classes.txt").read_text("utf8").splitlines():
+    for linha in (AQUI / "temas.txt").read_text("utf8").splitlines():
         tipo, resto = linha[:1], linha[2:]
-        if tipo == "@":
+        if tipo == "&":
+            nome, texto = resto.split("|")
+            grupos.append({"pt": nome, "texto": texto, "temas": []})
+        elif tipo == "@":
             i, pt, en, texto = linha[1:].split("|")
             itens = []
-            classes.append({"id": i, "pt": pt, "en": en, "texto": texto, "itens": itens})
+            grupos[-1]["temas"].append({"id": i, "pt": pt, "en": en, "texto": texto, "itens": itens})
         elif tipo == "=":
             itens += [["p", palavras[p]] for p in resto.split()]
+        elif tipo == "t":
+            itens.append(["t", *resto.split("|")])
+        elif tipo == "m":
+            itens.append(["m"])
         elif tipo == ">":
             itens.append(["e", *com_audio(resto.split("|"), ja_existe, falas)])
         elif tipo in ("v", "a"):
@@ -254,7 +261,7 @@ def le_classes(ja_existe, palavras, falas):
             itens.append(["v", palavras[resto], a_mao])
         elif tipo and tipo != "#":
             a_mao += poe([linha.split("|")])
-    return classes
+    return grupos
 
 
 def le_mapas(palavras):
@@ -310,7 +317,14 @@ def dados():
     ja_existe, falas = {f["zh"]: f["id"] for f in reversed(itens)}, {}
     d["cenas"] = le_situacoes(ja_existe, falas)
     d["historias"] = le_historias(ja_existe, falas)
-    d["classes"] = le_classes(ja_existe, palavras, falas)
+    d["grupos"] = le_temas(ja_existe, palavras, falas)
+    # Cada palavra do vocabulário e cada número mora em um tema só.
+    usadas = [x[1] for g in d["grupos"] for t in g["temas"] for x in t["itens"] if x[0] in "pv"]
+    todas = [palavras[f["zh"]] for m in ("vocab", "frases") for t in d[m] if m == "vocab" or t["id"] == "numeros"
+             for f in t["frases"]]
+    errados = [zh for zh, i in palavras.items() if usadas.count(i) != todas.count(i)]
+    if errados:
+        raise SystemExit(f"palavras sem tema ou repetidas em temas.txt: {errados}")
     d["falas"] = list(falas.values())
     d["mapas"] = le_mapas(palavras)
     d["ideogramas"] = le_ideogramas([f for t in d["vocab"] for f in t["frases"]])

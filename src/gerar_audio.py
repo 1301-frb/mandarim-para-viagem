@@ -92,6 +92,8 @@ def silabas(palavra, validas):
                     return [(s[i:i + n], t[0] if t else 5)] + resto
         return None
 
+    if "'" in s:  # shí'èr: o apóstrofo separa as sílabas
+        return [x for p in palavra.split("'") for x in silabas(p, validas)]
     r = corta(0)
     if r is None:
         raise ValueError(f"pinyin inválido: {palavra}")

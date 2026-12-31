@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Mandarim para viagem</title>
-<meta name="claude:search" content="Guia de mandarim para viajar pela China, em português, inglês, caracteres chineses e pinyin: frases, vocabulário com a formação de cada palavra, histórias em presente, passado e futuro, ideogramas com desenhos para lembrar, classes de palavras com as formas dos verbos, conversas com escolha de resposta, mapas mentais com fotos e revisão diária. Cada item tem áudio normal e lento, busca, marcação do que já foi aprendido e uma tela grande para mostrar o texto a alguém. Página vermelha e branca que funciona sem internet, como um phrasebook de bolso.">
+<meta name="claude:search" content="Guia de mandarim para viajar pela China, em português, inglês, caracteres chineses e pinyin: frases, vocabulário com a formação de cada palavra, histórias em presente, passado e futuro, ideogramas com desenhos para lembrar, classes de palavras e numerais explicados, formas dos verbos, conversas com escolha de resposta, mapas mentais com fotos e revisão diária. Cada item tem áudio normal e lento, busca, marcação do que já foi aprendido e uma tela grande para mostrar o texto a alguém. Página vermelha e branca que funciona sem internet, como um phrasebook de bolso.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#c8201a">
 <link rel="manifest" href="manifest.webmanifest">
@@ -153,6 +153,12 @@ li.agora{box-shadow:-10px 0 0 var(--bg),-14px 0 0 var(--red)}
 .tinta{fill:none;stroke:#241211}#figuras{position:absolute;width:0;height:0}
 .conta{grid-column:1/-1;padding:12px 14px 6px}.conta p{margin:4px 0 8px}.conta .en{font-weight:400;font-size:16px}.conta .forma button{background:var(--bg)}.conta .forma .toca{background:var(--sun)}
 .ideo.oculto .figura svg{visibility:hidden}.ideo.oculto .conta{display:none}.ideo.oculto .figura span{display:block}
+.monta{background:var(--soft);border-radius:12px;padding:16px;margin:0 0 20px}.monta label{display:block;font-weight:600;margin-bottom:8px}
+#numero{width:100%;max-width:280px;font:inherit;font-size:24px;padding:8px 14px;border:2px solid var(--red);border-radius:10px;background:var(--bg);color:inherit}
+.total{margin:14px 0}.total b{display:block;font-size:clamp(28px,8.5vw,48px);line-height:1.25;overflow-wrap:anywhere}.total span{display:block}
+.pecas{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.pecas button{display:grid;justify-items:center;padding:8px 12px;background:var(--bg);min-width:64px;height:auto}.pecas b{font-size:26px;line-height:1.3}.pecas small{color:var(--mute)}.pecas .grupo{background:var(--red);color:#fff}.pecas .grupo small{color:inherit}.pecas .toca{background:var(--sun);color:#241211}.pecas .toca small{color:inherit}
+.monta .forte{background:var(--red);color:#fff;display:inline-flex;align-items:center;gap:8px;padding:0 18px}.monta .forte svg{width:14px;height:14px;fill:currentColor}
+.dicas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 32px;margin:0 0 20px}.dicas h3{margin:0;font-size:18px}.dicas p{margin:4px 0 0}.ex{margin:28px 0 8px}.indice{margin-bottom:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}.indice button{padding:12px}.indice b{font-size:17px;line-height:1.25;overflow-wrap:anywhere}.indice span{font-size:14px}.verbos details>label{display:flex;align-items:center;gap:8px;min-height:44px;margin-bottom:8px}
 [hidden]{display:none!important}
 .vazio{padding:40px 0;color:var(--mute)}
 .guia{background:var(--soft);margin-top:48px;padding-block:36px 44px}
@@ -182,7 +188,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 <p>Comece pelas __ESS__ frases essenciais, ouvindo no lento e repetindo em voz alta. Depois, ouça uma história, treine uma situação por dia, veja um mapa com fotos e faça a revisão de cinco minutos.</p>
 <div id="app" hidden><button id="instalar">Instalar no celular</button><p id="comoinstalar" role="status"></p></div></div>
 <div class="oi" lang="zh-CN" aria-hidden="true">你好</div>
-</div><div class="w" id="modos"><button data-modo="frases">Frases</button><button data-modo="vocab">Vocabulário</button><button data-modo="historias">Histórias</button><button data-modo="classes">Classes</button><button data-modo="ideogramas">Ideogramas</button><button data-modo="cenas">Situações</button><button data-modo="mapas">Mapas</button><button data-modo="revisao">Revisão</button></div></header>
+</div><div class="w" id="modos"><button data-modo="frases">Frases</button><button data-modo="vocab">Vocabulário</button><button data-modo="historias">Histórias</button><button data-modo="ideogramas">Ideogramas</button><button data-modo="cenas">Situações</button><button data-modo="mapas">Mapas</button><button data-modo="revisao">Revisão</button></div></header>
 <nav aria-label="Temas e busca"><div class="w">
 <input id="q" type="search" placeholder="Buscar: banheiro, avião, duoshao…" aria-label="Buscar frase ou palavra" autocomplete="off">
 <div id="temas"></div>
@@ -247,8 +253,13 @@ const D=JSON.parse($('dados').textContent);
 const esc=s=>s.replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const lisa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 const junta=s=>lisa(s).replace(/[^\p{L}\p{N}]/gu,'');
-const todos=[...D.frases,...D.vocab],itens=todos.flatMap(t=>t.frases);
+const itens=[...D.frases,...D.vocab].flatMap(t=>t.frases);
 const porId=Object.fromEntries([...itens,...D.falas].map(f=>[f.id,f]));
+// O Vocabulário mostra os temas de temas.txt; os números saem de Frases e ficam só lá.
+D.frases=D.frases.filter(t=>t.id!=='numeros');
+D.vocab=D.grupos.flatMap(g=>g.temas);
+for(const t of D.vocab)t.frases=t.itens.filter(x=>x[0]==='p'||x[0]==='v').map(x=>porId[x[1]]);
+const todos=[...D.frases,...D.vocab];
 for(const f of [...itens,...D.falas]){f.busca=lisa([f.pt,f.en,f.py,...(f.id[0]==='v'?f.forma||[]:[]).map(x=>x[2])].join(' '));f.junto=junta(f.py)+' '+junta(f.zh)+' '+junta(f.som)}
 const lembra=(k,padrao)=>{try{return JSON.parse(localStorage.getItem(k))??padrao}catch{return padrao}};
 const grava=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
@@ -280,11 +291,11 @@ const espera=ms=>new Promise(r=>setTimeout(r,ms));
 async function tocaTudo(b){
   const rodando=b.textContent==='Parar';para();if(rodando)return;
   const eu=fila;b.textContent='Parar';
-  for(const li of [...b.closest('section').querySelectorAll('li')]){
+  for(const li of [...b.closest('section').querySelectorAll('li,[data-formas]')]){
     for(const m of 'nl'){
       if(eu!==fila)return;
       if(m==='n')li.scrollIntoView({block:'center',behavior:semMovimento()?'auto':'smooth'});
-      await toca(li.dataset.id+'-'+m);
+      await toca((li.dataset.id||li.dataset.formas)+'-'+m);
       if(eu===fila)await espera(m==='n'?500:1300);
     }
   }
@@ -294,24 +305,24 @@ async function tocaTudo(b){
 const icone='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1.5v13l11-6.5z"/></svg>';
 const cards=f=>f.forma?.length?`<div class="forma">${f.forma.map(([c,p,t,d,som,pt])=>`<button data-card="${som}" aria-label="Ouvir ${esc(p)}, ${esc(t)}"><b lang="zh-Latn">${esc(p)}</b><i lang="zh-CN">${esc(c)}</i><span class="som">${esc(pt)}</span>${esc(t)}${d?.length?`<small>${d.map(([c,p,t])=>`<em lang="zh-Latn">${esc(p)}</em> ${esc(t)}`).join(' + ')}</small>`:''}</button>`).join('')}</div>`:'';
 const letras=f=>{const l=[...new Set(f.zh)].filter(c=>D.letras[c]);return l.length?`<details class="abre" data-letras="${l.join('')}"><summary>De onde vêm os caracteres</summary></details>`:''};
+const jaSei=f=>`<label><input type="checkbox" id="sei-${f.id}" ${sei.has(f.id)?'checked':''}>Já sei</label>`;
 const linha=f=>`<li data-id="${f.id}"><div><div class="pt">${esc(f.pt)}</div><div class="en" lang="en">${esc(f.en)}</div>
 <button class="zh" lang="zh-CN" data-tela="${f.id}" title="Mostrar em tela cheia">${esc(f.zh)}</button><br><button class="py" lang="zh-Latn" data-card="${f.id}">${esc(f.py)}</button><div class="som">${esc(f.som)}</div></div>
 <div class="ac"><button class="n" data-som="${f.id}-n" aria-label="Ouvir normal: ${esc(f.pt)}">${icone}Normal</button><button class="l" data-som="${f.id}-l" aria-label="Ouvir lento: ${esc(f.pt)}">${icone}Lento</button>
-<label><input type="checkbox" id="sei-${f.id}" ${sei.has(f.id)?'checked':''}>Já sei</label></div>${cards(f)}${f.nota?`<div class="nota">${esc(f.nota)}</div>`:''}${letras(f)}</li>`;
+${jaSei(f)}</div>${cards(f)}${f.nota?`<div class="nota">${esc(f.nota)}</div>`:''}${letras(f)}</li>`;
 const conta=fs=>`${fs.filter(f=>sei.has(f.id)).length} de ${fs.length} aprendidas`;
 const bloco=(t,fs)=>`<section><div class="top"><div><h2>${esc(t)}</h2><span>${conta(fs)}</span></div><button data-tudo>Ouvir tudo</button></div><ul>${fs.map(linha).join('')}</ul></section>`;
 
 const abas={
   frases:[['ess','Essenciais'],['tudo','Todas'],['falta','Falta aprender'],...D.frases.map(t=>[t.id,t.pt])],
-  vocab:[...D.vocab.map(t=>[t.id,t.pt]),['tudo','Todas'],['falta','Falta aprender']],
+  vocab:[['','Índice'],...D.vocab.map(t=>[t.id,t.pt]),['tudo','Todas'],['falta','Falta aprender']],
   historias:D.historias.map(h=>[h.id,h.pt]),
-  classes:D.classes.map(c=>[c.id,c.pt]),
   ideogramas:D.ideogramas.map(g=>[g.id,g.pt]),
   cenas:[['','Todas'],...D.cenas.map(c=>[c.id,c.pt])],
   mapas:D.mapas.map(m=>[m.id,m.zh+' '+m.pt]),
   revisao:[],
 };
-const aba={frases:'ess',vocab:D.vocab[0].id,historias:D.historias[0].id,classes:D.classes[0].id,ideogramas:D.ideogramas[0].id,cenas:'',mapas:D.mapas[0].id};
+const aba={frases:'ess',vocab:'',historias:D.historias[0].id,ideogramas:D.ideogramas[0].id,cenas:'',mapas:D.mapas[0].id};
 let modo='frases',vistos=[];
 let novas=true;
 function desenhaAbas(){
@@ -324,7 +335,7 @@ function centra(suave){
   const f=faixa.getBoundingClientRect(),r=b.getBoundingClientRect();
   faixa.scrollTo({left:faixa.scrollLeft+r.left+r.width/2-f.left-f.width/2,behavior:suave&&!semMovimento()?'smooth':'auto'});
 }
-const telas={historias:mostraHistoria,classes:mostraClasse,ideogramas:mostraIdeogramas,cenas:mostraCena,mapas:mostraMapa,revisao:mostraRevisao};
+const telas={historias:mostraHistoria,ideogramas:mostraIdeogramas,cenas:mostraCena,mapas:mostraMapa,revisao:mostraRevisao};
 function mostra(){
   para();
   const lista=!telas[modo];
@@ -336,8 +347,10 @@ function mostra(){
   if(!lista)return telas[modo]();
   const q=lisa($('q').value.trim()),qj=junta(q);
   const temas=D[modo].map(t=>[t.pt,t.frases]),a=aba[modo];
+  if(modo==='vocab'&&!q&&!a)return mostraIndice();
+  if(modo==='vocab'&&!q&&a!=='tudo'&&a!=='falta')return mostraTema();
   let r;
-  if(q)r=[...todos,{pt:'Situações',frases:D.falas.filter(f=>f.id[0]==='s')},{pt:'Histórias e classes',frases:D.falas.filter(f=>f.id[0]==='g')}].map(t=>[(D.vocab.includes(t)?'Vocabulário: ':D.frases.includes(t)?'Frases: ':'')+t.pt,t.frases.filter(f=>q.split(/\s+/).every(p=>f.busca.includes(p))||(qj&&f.junto.includes(qj)))]);
+  if(q)r=[...todos,{pt:'Situações',frases:D.falas.filter(f=>f.id[0]==='s')},{pt:'Histórias e exemplos',frases:D.falas.filter(f=>f.id[0]==='g')}].map(t=>[(D.vocab.includes(t)?'Vocabulário: ':D.frases.includes(t)?'Frases: ':'')+t.pt,t.frases.filter(f=>q.split(/\s+/).every(p=>f.busca.includes(p))||(qj&&f.junto.includes(qj)))]);
   else if(a==='ess')r=[['Frases essenciais',itens.filter(f=>f.ess)]];
   else if(a==='tudo')r=temas;
   else if(a==='falta')r=temas.map(([t,fs])=>[t,fs.filter(f=>!sei.has(f.id))]);
@@ -381,19 +394,73 @@ async function contaHistoria(b,pausa){
   para();
 }
 
-// Classes de palavras: o verbo ou adjetivo abre as suas formas ao toque.
+// Vocabulário: um índice com os grupos e, em cada tema, a explicação, as palavras e os exemplos.
 const PESSOAS=[['我','wǒ','eu'],['你','nǐ','você'],['他','tā','ele'],['我们','wǒmen','nós'],['你们','nǐmen','vocês'],['他们','tāmen','eles, elas']];
-function mostraClasse(){
-  const c=D.classes.find(c=>c.id===aba.classes),formas=c.itens.filter(x=>x[0]==='v'),resto=c.itens.filter(x=>x[0]!=='v');
-  $('lista').innerHTML=`<section><div class="top"><h2>${esc(c.pt)}</h2>${resto.length?'<button data-tudo>Ouvir tudo</button>':''}</div><p class="sub">${esc(c.texto)}</p>
+function mostraIndice(){
+  $('lista').innerHTML=D.grupos.map(g=>`<section><div class="top"><h2>${esc(g.pt)}</h2></div><p class="sub">${esc(g.texto)}</p><div class="cenas indice">${g.temas.map(t=>`<button data-faz="tema" data-tema="${t.id}"><b>${esc(t.pt)}</b><span>${t.frases.length?conta(t.frases):t.itens[0][0]==='m'?'Explicação e ferramenta':'Explicação e exemplos'}</span></button>`).join('')}</div></section>`).join('');
+}
+function mostraTema(){
+  const c=D.vocab.find(c=>c.id===aba.vocab),de=(...tipos)=>c.itens.filter(x=>tipos.includes(x[0]));
+  const formas=de('v'),palavras=de('p'),exemplos=de('e'),dicas=de('t');
+  if(c.frases.length)vistos=[[c.pt,c.frases]];
+  $('lista').innerHTML=`<section><div class="top"><div><h2>${esc(c.pt)}</h2>${c.frases.length?`<span>${conta(c.frases)}</span>`:''}</div>${c.frases.length||exemplos.length?'<button data-tudo>Ouvir tudo</button>':''}</div>${c.texto?`<p class="sub">${esc(c.texto)}</p>`:''}
+${de('m').length?`<div class="monta"><label for="numero">Digite um número, até 999.999.999</label><input id="numero" inputmode="numeric" autocomplete="off" value="${esc(numero)}"><div id="montado" aria-live="polite"></div></div>`:''}
+${dicas.length?`<div class="dicas">${dicas.map(([,t,x])=>`<div><h3>${esc(t)}</h3><p>${esc(x)}</p></div>`).join('')}</div>`:''}
 ${formas.length?`<div class="verbos">${formas.map(([,id])=>{const f=porId[id];return `<details data-formas="${id}"><summary><b lang="zh-CN">${esc(f.zh)}</b><span><span class="pt">${esc(f.pt)}</span> <span class="en" lang="en">${esc(f.en)}</span><span class="py" lang="zh-Latn">${esc(f.py)}</span><span class="som">${esc(f.som)}</span></span></summary></details>`}).join('')}</div>`:''}
-<ul>${resto.map(([,id,pt,en])=>linha(pt?{...porId[id],pt,en}:porId[id])).join('')}</ul></section>`;
+${palavras.length?`<ul>${palavras.map(([,id])=>linha(porId[id])).join('')}</ul>`:''}
+${exemplos.length?`<h3 class="ex">Exemplos</h3><ul>${exemplos.map(([,id,pt,en])=>linha({...porId[id],pt,en})).join('')}</ul>`:''}</section>`;
+  if(de('m').length)montaNumero();
+}
+
+// Monta um número: cada peça é um algarismo com a sua casa, como 三百 = 3 × 100.
+let numero='365';
+const ALGARISMOS='零一二三四五六七八九',SOM_NUMERO={};
+for(const f of itens)for(const [c,p,,,som,pt] of f.forma||[])SOM_NUMERO[c+p]??=[som,pt];
+for(const f of itens)if([...f.zh].length===1)SOM_NUMERO[f.zh+f.py]??=[f.id,f.som];
+const PINYIN={零:'líng',一:'yī',二:'èr',三:'sān',四:'sì',五:'wǔ',六:'liù',七:'qī',八:'bā',九:'jiǔ',十:'shí',百:'bǎi',千:'qiān',万:'wàn',亿:'yì',两:'liǎng'};
+function pecasDoNumero(n){
+  if(!n)return [{l:[['零','líng']],conta:'0'}];
+  const pecas=[],casas=[[1e8,'亿'],[1e4,'万'],[1,'']];
+  let vazio=false;
+  for(const [valor,nome] of casas){
+    const parte=Math.floor(n/valor)%1e4,comeca=pecas.length;
+    if(!parte){if(pecas.length)vazio=true;continue}
+    for(const [v,u] of [[1000,'千'],[100,'百'],[10,'十'],[1,'']]){
+      const d=Math.floor(parte/v)%10;
+      if(!d){if(pecas.length)vazio=true;continue}
+      if(vazio){pecas.push({l:[['零','líng']],conta:'casa vazia'});vazio=false}
+      const primeira=!pecas.length,l=[];
+      // 10 a 19 no começo dispensa o “um”; 两 vai antes de 千, de 百 no começo e de 万 ou 亿 sozinho.
+      if(!(u==='十'&&d===1&&primeira)){
+        const c=d===2&&(u==='千'||u==='百'&&primeira||!u&&nome&&parte===2)?'两':ALGARISMOS[d];
+        l.push([c,c==='一'?u==='百'||u==='千'?'yì':!u&&nome&&parte===1?'yí':'yī':PINYIN[c]]);
+      }
+      if(u)l.push([u,PINYIN[u]]);
+      pecas.push({l,cola:!u&&d&&pecas.at(-1)?.l.at(-1)[0]==='十',conta:u?`${d} × ${v.toLocaleString('pt-BR')}`:String(d)});
+    }
+    vazio=false;
+    if(nome)pecas.push({cola:pecas.length-comeca===1&&pecas.at(-1).l.length===1,l:[[nome,PINYIN[nome]]],conta:`${pecas.length-comeca>1?'tudo ':''}× ${valor.toLocaleString('pt-BR')}`,grupo:true});
+  }
+  return pecas;
+}
+// 二十 + 五 é uma palavra só: èrshíwǔ; antes de vogal entra o apóstrofo, èrshí'èr.
+const junto=(l,vogal,hifen,f)=>l.map((p,i)=>{const s=p.l.map(f).join(hifen);return (i?p.cola?/^[èâ]/.test(s)?vogal:hifen:' ':'')+s}).join('');
+function montaNumero(){
+  const n=+numero,l=numero===''?[]:pecasDoNumero(n);
+  $('montado').innerHTML=l.length?`<div class="total"><b lang="zh-CN">${l.flatMap(p=>p.l.map(x=>x[0])).join('')}</b><span class="py" lang="zh-Latn">${esc(junto(l,"'",'',x=>x[1]))}</span><span class="som">${esc(junto(l,'-','-',([c,y])=>SOM_NUMERO[c+y][1]))}</span></div>
+<div class="pecas">${l.map(p=>`<button data-faz="peca" data-sons="${p.l.map(([c,y])=>SOM_NUMERO[c+y][0]).join(' ')}"${p.grupo?' class="grupo"':''}><b lang="zh-CN">${p.l.map(x=>x[0]).join('')}</b><span lang="zh-Latn">${p.l.map(x=>x[1]).join('')}</span><small>${p.conta}</small></button>`).join('')}</div>
+<button class="forte" data-faz="numeroTodo">${icone}Ouvir peça por peça</button>`:'';
+}
+async function tocaPecas(bs){
+  const estava=bs.some(b=>b.classList.contains('toca'));para();if(estava)return;
+  const eu=fila;
+  for(const b of bs)for(const s of b.dataset.sons.split(' ')){await toca(s+'-'+ritmo,b);if(eu!==fila)return}
 }
 function abreFormas(d){
-  const id=d.dataset.formas,f=porId[id],c=D.classes.find(c=>c.id===aba.classes),lista=c.itens.find(x=>x[0]==='v'&&x[1]===id)[2];
+  const id=d.dataset.formas,f=porId[id],c=D.vocab.find(c=>c.id===aba.vocab),lista=c.itens.find(x=>x[0]==='v'&&x[1]===id)[2];
   const marcas=c.id==='verbos'?/了|过|会|在(?=.)|不|没有?|吗|以前|昨天|明天|现在/g:/很|更|最|太|了|不/g;
   d.insertAdjacentHTML('beforeend',lista.map(([nome,g,pt,en])=>`<div class="modoverbo"><span class="quem">${esc(nome)}</span><div>${texto(porId[g],marcas)}<div>${esc(pt)}</div><div class="en" lang="en">${esc(en)}</div></div><button class="n" data-card="${g}" aria-label="Ouvir ${esc(pt)}">${icone}Ouvir</button></div>`).join('')
-    +(c.id==='verbos'?`<table><caption>Quem faz a ação não muda o verbo:</caption>${PESSOAS.map(([z,p,t])=>`<tr><td lang="zh-CN">${z}<b>${esc(f.zh)}</b></td><td lang="zh-Latn">${p} ${esc(f.py)}</td><td>${t}</td></tr>`).join('')}</table>`:'')+letras(f));
+    +(c.id==='verbos'?`<table><caption>Quem faz a ação não muda o verbo:</caption>${PESSOAS.map(([z,p,t])=>`<tr><td lang="zh-CN">${z}<b>${esc(f.zh)}</b></td><td lang="zh-Latn">${p} ${esc(f.py)}</td><td>${t}</td></tr>`).join('')}</table>`:'')+(f.nota?`<div class="nota">${esc(f.nota)}</div>`:'')+cards(f)+letras(f)+jaSei(f));
 }
 // O conteúdo das partes que abrem só é montado no primeiro toque.
 $('lista').addEventListener('toggle',e=>{
@@ -450,6 +517,8 @@ function pintaCena(){
 const proxima=c=>D.cenas[(D.cenas.indexOf(c)+1)%D.cenas.length];
 const vaiPara=i=>document.querySelector(`.fala[data-i="${i}"]`)?.scrollIntoView({block:'start',behavior:semMovimento()?'auto':'smooth'});
 const faz={
+  tema(b){vaiAba(b.dataset.tema)},
+  peca(b){tocaPecas([b])},numeroTodo(){tocaPecas([...document.querySelectorAll('.pecas button')])},
   descobre(b){const mesmo=b.classList.contains('toca');b.closest('.ideo').classList.remove('oculto');para();if(!mesmo)toca(b.dataset.somDe+'-'+ritmo,b)},
   tempo(b){
     // Continua na mesma frase, agora no outro tempo.
@@ -617,12 +686,18 @@ $('lista').addEventListener('click',e=>{
   $('gt').style.fontSize=`clamp(40px,${Math.max(11,Math.min(38,88/Math.min(atual.zh.length,6)))}vw,190px)`;
   $('grande').showModal();
 });
+$('lista').addEventListener('input',e=>{
+  if(e.target.id!=='numero')return;
+  numero=e.target.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'').slice(0,9);
+  e.target.value=numero;para();montaNumero();
+});
 $('lista').addEventListener('change',e=>{
+  if(e.target.id==='numero')return;
   if(e.target.id==='semajuda'){semAjuda=e.target.checked;grava('mandarim-sem-ajuda',semAjuda);pintaCena();return}
   if(e.target.id==='testando'){testando=e.target.checked;mostraIdeogramas();return}
   if(e.target.id==='esconde'){esconde=e.target.checked;mostraMapa();return}
   if(e.target.type!=='checkbox')return;
-  const id=e.target.closest('li').dataset.id;
+  const id=e.target.id.slice(4);
   e.target.checked?sei.add(id):sei.delete(id);guarda();
   if(vistos.length)document.querySelectorAll('#lista section').forEach((s,i)=>s.querySelector('.top span').textContent=conta(vistos[i][1]));
 });

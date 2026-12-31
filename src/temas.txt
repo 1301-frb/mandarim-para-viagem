@@ -1,9 +1,85 @@
-# Classes de palavras. "@" abre uma classe: id|português|inglês|explicação
-# "=" lista palavras que já estão em frases.txt ou vocabulario.txt; ">" é um exemplo com áudio: mandarim|pinyin|português|inglês.
+# Tudo o que aparece na guia Vocabulário. "&" abre um grupo: nome|explicação. "@" abre um tema: id|português|inglês|explicação
+# "=" lista palavras que já estão em frases.txt ou vocabulario.txt; cada palavra fica em um tema só, e o montar.py confere.
+# "t" é uma explicação: título|texto. "m" mostra a ferramenta de montar números.
+# ">" é um exemplo com áudio: mandarim|pinyin|português|inglês
 # "v" é um verbo de ação e suas formas são montadas sozinhas: verbo|pinyin|objeto|pinyin do objeto|
 #   português: presente,passado,particípio passado,gerúndio,futuro,você|objeto|inglês: presente,passado,particípio,gerúndio|objeto|formas que não se usam
 # "f" é um verbo com formas escritas à mão, uma por linha: nome da forma|mandarim|pinyin|português|inglês
 # "a" é um adjetivo: adjetivo|pinyin|português|mais|o mais|inglês|mais em inglês|o mais em inglês
+& Numerais|Como os números se formam, com uma ferramenta para montar qualquer um
+@montar|Como se formam os números|How numbers work|Com catorze caracteres você vai de zero até quase cem milhões: os de 0 a 9 e os de 10, 100, 1.000 e 10.000. Digite um número para ver as peças e ouvir cada uma.
+m
+t Some da esquerda para a direita|三十五 é três-dez-cinco: 3 × 10 + 5. O caractere antes de 十, 百, 千 e 万 multiplica; o que vem depois soma.
+t Zero no meio aparece uma vez|Quando falta uma casa no meio, entra 零: 105 é 一百零五 e 1.005 é 一千零五. Zeros no fim não se falam: 150 é 一百五十.
+t De quatro em quatro casas|O português separa de três em três (mil, milhão). O chinês separa de quatro em quatro: 万 vale 10.000 e 亿 vale 100.000.000. Por isso 100.000 é 十万, “dez dez-mil”.
+t Na rua você verá algarismos|Preços, placas e horários quase sempre usam 1, 2, 3. Os caracteres aparecem em cardápios, nomes de ruas e lugares tradicionais. O que você mais vai precisar é entender os números falados.
+@zero_dez|De 0 a 10|0 to 10|Decore estes onze primeiro: todos os outros saem deles. 一, 二 e 三 são um, dois e três riscos.
+= 零 一 二 三 四 五 六 七 八 九 十
+t Cuidado com 四 e 十|Quatro é sì, com som de “s” e tom que cai. Dez é shí, com som de “ch” e tom que sobe. Na dúvida, mostre o número no celular.
+@onze_99|De 11 a 99|11 to 99|Não há nomes especiais como “onze” ou “trinta”. Antes de 十 fica quantas dezenas são; depois, as unidades.
+t Trocar a ordem muda o número|十五 é 10 + 5, quinze. 五十 é 5 × 10, cinquenta. Depois do 十 soma, antes do 十 multiplica.
+= 十一 十二 十五 十九 二十 二十一 三十 三十五 四十 五十 六十 七十 八十 九十 九十九
+@cem_mil|100 a 9.999|100 to 9,999|Agora entram 百 (cem) e 千 (mil). Diferente do português, o “um” é falado: 100 é 一百, “um cem”.
+= 百 一百 一百零五 一百一十 一百五十 两百 三百六十五 千 一千 一千零五 一千五百 两千 九千九百九十九
+t O som do 一 muda|Sozinho é yī. Antes de 百 e 千 vira yì; antes de 万 e 亿 vira yí. O pinyin do guia já mostra como se fala.
+@dez_mil|10.000 e milhões|10,000 and up|Depois de 9.999 vem 万, que vale 10.000. Para ler um número grande, corte quatro casas a partir da direita.
+= 万 一万 两万五千 十万 一百万 一千万 亿 一亿 十四亿
+t Como cortar|1.250.000 vira 125 e 0000: 125 万, 一百二十五万. Para passar de 万 para o português, acrescente quatro zeros.
+@dois|两 ou 二: os dois “dois”|Two ways to say two|Para contar coisas, use 两 (liǎng). Para dizer o algarismo, use 二 (èr).
+t Use 两|Antes de uma palavra de contagem e de 千 e 万: 两个 (dois), 两杯 (dois copos), 两点 (duas horas), 两千 (2.000).
+t Use 二|No número 2 sozinho, em 十二 (12) e 二十 (20), no telefone e em 第二 (segundo). Para 200, 两百 e 二百 estão certos.
+= 两个
+> 两杯咖啡。|Liǎng bēi kāfēi.|Dois cafés.|Two coffees.
+> 我们两个人。|Wǒmen liǎng ge rén.|Somos duas pessoas.|There are two of us.
+@ordem|Primeiro, metade e porcento|First, half and percent|Ponha 第 antes do número para dar a ordem: 一 é um, 第一 é primeiro.
+= 第一 第二 第三 半 一半 百分之十 百分之五十
+t Porcento começa pelo cem|百分之五十 é, ao pé da letra, “de cem partes, cinquenta”.
+> 我第一次来中国。|Wǒ dìyī cì lái Zhōngguó.|É a minha primeira vez na China.|It is my first time in China.
+@datas|Datas e horas|Dates and times|Vai do maior para o menor: ano, mês, dia, hora. Os meses são números: janeiro é 一月, “mês um”.
+t As peças da data|Número + 年 é o ano, + 月 é o mês e + 号 é o dia. O ano se lê algarismo por algarismo.
+t As peças da hora|Número + 点 é a hora cheia e + 分 são os minutos. 半 é “e meia”. Duas horas é 两点, não 二点.
+> 今天是五月二十八号。|Jīntiān shì wǔyuè èrshíbā hào.|Hoje é 28 de maio.|Today is May 28.
+> 今年是二零二七年。|Jīnnián shì èr líng èr qī nián.|Este ano é 2027.|This year is 2027.
+> 现在两点半。|Xiànzài liǎng diǎn bàn.|São duas e meia.|It is half past two.
+> 现在三点十五分。|Xiànzài sān diǎn shíwǔ fēn.|São três e quinze.|It is three fifteen.
+> 我在中国二十八天。|Wǒ zài Zhōngguó èrshíbā tiān.|Fico 28 dias na China.|I'm in China for 28 days.
+@precos|Preços, descontos e telefone|Prices, discounts and phone|No preço, 块 é o yuan falado. Depois dele, um número sozinho são décimos: 28 块 5 é 28,50.
+t O desconto é o que você paga|打八折 quer dizer pagar 80% do preço, ou seja, 20% de desconto. Quanto menor o número, melhor para você.
+t Telefone e quarto|Leia algarismo por algarismo. O 1 costuma virar yāo, para não confundir com 七 (qī).
+> 二十八块五。|Èrshíbā kuài wǔ.|28 yuans e 50 centavos.|28.50 yuan.
+> 一共三百六十五块。|Yígòng sānbǎi liùshíwǔ kuài.|São 365 yuans no total.|365 yuan in total.
+> 今天打八折。|Jīntiān dǎ bā zhé.|Hoje tem 20% de desconto.|20% off today.
+> 我的房间是三零一。|Wǒ de fángjiān shì sān líng yāo.|Meu quarto é o 301.|My room is 301.
+& Por assunto|Coisas, lugares, comida, pessoas e tempo
+@pecas|Peças que se repetem|Building blocks|Aprenda estas primeiro: elas aparecem dentro de muitas outras palavras.
+= 机 车 站 店 电 水 肉 包
+@lugares|Lugares|Places|
+= 机场 车站 酒店 宾馆 商店 书店 花店 便利店 超市 市场 菜市场 商场 饭馆 饭店 咖啡馆 酒吧 银行 医院 药店 公园 博物馆 图书馆 长城 火山 厕所 洗手间 入口 出口
+@andar|Transporte e rua|Transport and streets|
+= 飞机 火车 高铁 地铁 汽车 公交车 出租车 自行车 马车 船 司机 车票 票 地图 行李 护照 马路 斑马线 红绿灯 路灯 电梯
+@pratos|Refeições e pratos|Meals and dishes|
+= 早饭 午饭 晚饭 菜单 筷子 小吃 火锅 汤 饺子 水饺 包子 牛肉面 炒面 方便面 羊肉串 炸鸡 鸡翅 牛排 汉堡包 面包 冰淇淋
+@ingredientes|Carnes, verduras e frutas|Meat, vegetables and fruit|
+= 牛肉 鸡肉 猪肉 火腿 鱼 海鲜 鸡蛋 豆腐 蔬菜 生菜 菠菜 花菜 土豆 豆角 水果 苹果 香蕉 芒果 果酱 坚果 面粉 盐 糖 辣椒
+@beber|Bebidas|Drinks|
+= 热水 冰水 矿泉水 冰块 水杯 茶 绿茶 红茶 奶茶 茶叶 茶壶 茶杯 咖啡 冰咖啡 咖啡豆 牛奶 豆浆 果汁 可乐 啤酒 白酒 红酒 鸡尾酒 酒杯
+@eletronicos|Celular e eletrônicos|Phone and electronics|
+= 手机 电话 电脑 充电器 充电宝 耳机 照相机 照片 电影 电视 电池
+@objetos|Dinheiro e objetos|Money and objects|
+= 钱 现金 信用卡 钱包 雨伞 眼镜 手表 打火机 灯笼
+@quarto|No quarto e em casa|In the room and at home|
+= 房卡 钥匙 毛巾 卫生纸 马桶 冰箱 洗衣机 台灯 灯泡 灭火器
+@roupas|Roupas e bolsas|Clothes and bags|
+= 衣服 牛仔裤 手套 背包 手提包 鞋子 运动鞋 高跟鞋 凉鞋 拖鞋 雨鞋
+@animais|Animais|Animals|Há mais animais, com desenho, na guia Ideogramas.
+= 奶牛 公鸡 斑马 河马
+@tempo|Dias e horas|Days and time|Para dizer a data e a hora com números, veja “Datas e horas”, em Numerais.
+= 今天 明天 昨天 现在 早上 中午 下午 晚上 星期一 星期天 小时 分钟
+@pessoas|Pessoas e países|People and countries|
+= 人 中国 巴西 中国人 外国人 朋友 老师 医生 警察 服务员 孩子
+@cores|Cores|Colors|Quase toda cor termina em 色, que quer dizer cor.
+= 色 红色 白色 黑色 黄色 蓝色 绿色
+& Por classe de palavra|Como cada tipo de palavra funciona, com verbos, comparações e exemplos
 @verbos|Verbos|Verbs|O verbo chinês nunca muda: 吃 serve para eu, você, eles, ontem e amanhã. O tempo vem de palavras pequenas em volta. Toque em um verbo para ver as formas.
 v 吃|chī|米饭|mǐfàn|como,comi,comi,comendo,Vou comer,come|arroz|eat,ate,eaten,eating|rice|
 v 喝|hē|茶|chá|bebo,bebi,bebi,bebendo,Vou beber,bebe|chá|drink,drank,drunk,drinking|tea|
@@ -51,6 +127,7 @@ Presente|我想喝茶。|Wǒ xiǎng hē chá.|Quero beber chá.|I want to drink 
 Passado|昨天我想喝茶。|Zuótiān wǒ xiǎng hē chá.|Ontem eu queria beber chá.|Yesterday I wanted to drink tea.
 Não|我不想喝茶。|Wǒ bù xiǎng hē chá.|Não quero beber chá.|I don't want to drink tea.
 Pergunta|你想喝茶吗？|Nǐ xiǎng hē chá ma?|Você quer beber chá?|Do you want to drink tea?
+= 要 没有 会 能 可以 睡觉 休息 走路 拍照 帮忙 小心 滑冰
 @complementos|“Phrasal verbs”|Phrasal verbs|Como em inglês, uma palavrinha depois do verbo muda o sentido: 坐 é sentar, 坐下 é sentar-se, 找 é procurar, 找到 é encontrar. 来 indica movimento para cá e 去, para lá.
 = 站起来
 > 请站起来。|Qǐng zhàn qǐlái.|Levante-se, por favor.|Please stand up.
@@ -123,8 +200,8 @@ a 好吃|hǎochī|gostoso|mais gostoso|o mais gostoso|tasty|tastier|the tastiest
 > 这个跟那个一样好。|Zhège gēn nàge yíyàng hǎo.|Este é tão bom quanto aquele.|This one is as good as that one.
 > 哪个最便宜？|Nǎge zuì piányi?|Qual é o mais barato?|Which one is the cheapest?
 > 这是最好吃的饭馆。|Zhè shì zuì hǎochī de fànguǎn.|Este é o restaurante mais gostoso.|This is the tastiest restaurant.
-@substantivos|Substantivos|Nouns|O nome não tem masculino, feminino nem plural: 苹果 é maçã ou maçãs. Também não existe “o” nem “a”. Os outros substantivos estão na guia Vocabulário.
-= 人 朋友 老师 孩子 手机 水 茶 票 钱 苹果 酒店 地铁
+= 很好 不好 好喝 好看 多 少 旧 高兴
+@substantivos|Substantivos|Nouns|O nome não tem masculino, feminino nem plural: 苹果 é maçã ou maçãs. Também não existe “o” nem “a”. As palavras em si estão em “Por assunto”: lugares, comida, roupas e outros.
 > 一个苹果。|Yí ge píngguǒ.|Uma maçã.|One apple.
 > 三个苹果。|Sān ge píngguǒ.|Três maçãs.|Three apples.
 @pronomes|Pronomes|Pronouns|Junte 们 para fazer o plural e 的 para fazer a posse: 我 é eu, 我们 é nós, 我的 é meu.
@@ -133,14 +210,14 @@ a 好吃|hǎochī|gostoso|mais gostoso|o mais gostoso|tasty|tastier|the tastiest
 > 他们是我的朋友。|Tāmen shì wǒ de péngyou.|Eles são meus amigos.|They are my friends.
 @contadores|Contadores|Measure words|Entre o número e a coisa entra sempre uma palavra de contagem, como em “duas folhas de papel”. Na dúvida, use 个.
 = 个 位 杯 瓶 碗 张 辆 件 双 斤 块
-> 两杯咖啡。|Liǎng bēi kāfēi.|Dois cafés.|Two coffees.
+> 一杯热水。|Yì bēi rèshuǐ.|Um copo de água quente.|A cup of hot water.
 > 三张票。|Sān zhāng piào.|Três passagens.|Three tickets.
 @adverbios|Advérbios|Adverbs|Vêm antes do verbo ou do adjetivo, nunca no fim da frase.
 = 很 非常 太 也 都 还 只 不 没 已经 常常 每天 一起 马上 可能
 > 我也喜欢茶。|Wǒ yě xǐhuan chá.|Eu também gosto de chá.|I like tea too.
 > 我已经吃了。|Wǒ yǐjīng chī le.|Eu já comi.|I already ate.
 @preposicoes|Preposições|Prepositions|O lugar e a companhia vêm antes do verbo: “eu no hotel espero você”.
-= 在 从 到 跟 给 对 用 离 比
+= 在 从 到 跟 给 对 离 比
 > 我在酒店等你。|Wǒ zài jiǔdiàn děng nǐ.|Espero você no hotel.|I'll wait for you at the hotel.
 > 我从巴西来。|Wǒ cóng Bāxī lái.|Venho do Brasil.|I come from Brazil.
 @perguntas|Perguntas|Question words|A palavra de pergunta fica no lugar da resposta, sem mudar a ordem: “você come o quê?”.

@@ -52,6 +52,8 @@ def le_silaba(silaba):
 
 
 def todas_as_silabas(palavra):
+    if "'" in palavra:  # shí'èr: o apóstrofo separa as sílabas
+        return [s for p in palavra.split("'") for s in todas_as_silabas(p)]
     for n in range(1, 7):
         try:
             return silabas(palavra, n)

@@ -692,3 +692,19 @@
 大雨=大 grande + 雨 chuva
 人山=人 pessoa + 山 montanha
 人海=人 pessoa + 海 mar
+第一|primeira
+五月|maio
+今年|este ano
+零|zero
+半|e meia
+十五|quinze
+分|minutos
+三百|trezentos
+六十五|sessenta e cinco
+打|fazer
+折|décimos do preço
+房间|quarto
+五月=五 cinco + 月 mês
+今年=今 este + 年 ano
+房间=房 casa + 间 cômodo
+今天是五月二十八号。>号|dia
