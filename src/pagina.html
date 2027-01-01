@@ -162,6 +162,7 @@ li.agora{box-shadow:-10px 0 0 var(--bg),-14px 0 0 var(--red)}
 .monta .acoes{margin-top:0}.monta .acoes button{background:var(--bg);display:inline-flex;align-items:center;gap:8px;padding:0 18px}.monta .acoes .forte{background:var(--red);color:#fff}.monta .acoes .toca{background:var(--sun);color:#241211}.monta .acoes svg{width:14px;height:14px;fill:currentColor}
 .dicas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px 32px;margin:0 0 20px}.dicas h3{margin:0;font-size:18px}.dicas p{margin:4px 0 0}.ex{margin:28px 0 8px}.indice{margin-bottom:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}.indice button{padding:12px}.indice b{font-size:17px;line-height:1.25;overflow-wrap:anywhere}.indice span{font-size:14px}.verbos details>label{display:flex;align-items:center;gap:8px;min-height:44px;margin-bottom:8px}
 [hidden]{display:none!important}
+.sabidas .chave{margin:0 0 8px}.testa li:not(.aberta) :is(.pt,.en,.forma,.nota,.abre){visibility:hidden}.testa li:not(.aberta) :is(.forma,.nota,.abre){display:none}
 .vazio{padding:40px 0;color:var(--mute)}
 .guia{background:var(--soft);margin-top:48px;padding-block:36px 44px}
 .guia h2+p{margin-top:8px;max-width:66ch}
@@ -190,7 +191,7 @@ dialog[open]{display:grid;grid-template-rows:1fr auto;gap:16px}
 <p>Comece pelas __ESS__ frases essenciais, ouvindo no lento e repetindo em voz alta. Depois, ouça uma história, treine uma situação por dia, veja um mapa com fotos e faça a revisão de cinco minutos.</p>
 <div id="app" hidden><button id="instalar">Instalar no celular</button><p id="comoinstalar" role="status"></p></div></div>
 <div class="oi" lang="zh-CN" aria-hidden="true">你好</div>
-</div><div class="w" id="modos"><button data-modo="frases">Frases</button><button data-modo="vocab">Vocabulário</button><button data-modo="historias">Histórias</button><button data-modo="ideogramas">Ideogramas</button><button data-modo="cenas">Situações</button><button data-modo="mapas">Mapas</button><button data-modo="revisao">Revisão</button></div></header>
+</div><div class="w" id="modos"><button data-modo="frases">Frases</button><button data-modo="vocab">Vocabulário</button><button data-modo="historias">Histórias</button><button data-modo="ideogramas">Ideogramas</button><button data-modo="cenas">Situações</button><button data-modo="mapas">Mapas</button><button data-modo="sei">Já sei</button><button data-modo="revisao">Revisão</button></div></header>
 <nav aria-label="Temas e busca"><div class="w">
 <input id="q" type="search" placeholder="Buscar: banheiro, avião, duoshao…" aria-label="Buscar frase ou palavra" autocomplete="off">
 <div id="temas"></div>
@@ -322,9 +323,10 @@ const abas={
   ideogramas:D.ideogramas.map(g=>[g.id,g.pt]),
   cenas:[['','Todas'],...D.cenas.map(c=>[c.id,c.pt])],
   mapas:D.mapas.map(m=>[m.id,m.zh+' '+m.pt]),
+  sei:[['','Todas'],['frases','Frases'],['palavras','Palavras']],
   revisao:[],
 };
-const aba={frases:'ess',vocab:'',historias:D.historias[0].id,ideogramas:D.ideogramas[0].id,cenas:'',mapas:D.mapas[0].id};
+const aba={frases:'ess',vocab:'',historias:D.historias[0].id,ideogramas:D.ideogramas[0].id,cenas:'',sei:'',mapas:D.mapas[0].id};
 let modo='frases',vistos=[];
 let novas=true;
 function desenhaAbas(){
@@ -337,7 +339,7 @@ function centra(suave){
   const f=faixa.getBoundingClientRect(),r=b.getBoundingClientRect();
   faixa.scrollTo({left:faixa.scrollLeft+r.left+r.width/2-f.left-f.width/2,behavior:suave&&!semMovimento()?'smooth':'auto'});
 }
-const telas={historias:mostraHistoria,ideogramas:mostraIdeogramas,cenas:mostraCena,mapas:mostraMapa,revisao:mostraRevisao};
+const telas={historias:mostraHistoria,ideogramas:mostraIdeogramas,cenas:mostraCena,mapas:mostraMapa,sei:mostraSei,revisao:mostraRevisao};
 function mostra(){
   para();
   const lista=!telas[modo];
@@ -503,6 +505,18 @@ $('lista').addEventListener('toggle',e=>{
   if(d.dataset.formas){if(d.children.length===1)abreFormas(d);para();toca(d.dataset.formas+'-'+ritmo)}
   if(d.dataset.letras&&d.children.length===1)d.insertAdjacentHTML('beforeend',`<dl class="letras">${[...d.dataset.letras].map(c=>`<div><dt lang="zh-CN">${c}</dt><dd>${esc(D.letras[c])}</dd></div>`).join('')}</dl>`);
 },true);
+
+// Já sei: tudo o que foi marcado, do mais recente para o mais antigo.
+let soSom=false;
+const ehPalavra=new Set(D.vocab.flatMap(t=>t.frases).map(f=>f.id));
+const marcadas=()=>[...sei].reverse().filter(id=>porId[id]&&(!aba.sei||ehPalavra.has(id)===(aba.sei==='palavras'))).map(id=>porId[id]);
+const contaSei=()=>{const n=marcadas().length,nome=aba.sei==='frases'?'frase':aba.sei==='palavras'?'palavra':'item';return `${n} ${n===1?nome:nome==='item'?'itens':nome+'s'}`};
+function mostraSei(){
+  const fs=marcadas();
+  $('lista').innerHTML=`<section class="sabidas${soSom?' testa':''}"><div class="top"><div><h2>O que já sei</h2><span>${contaSei()}</span></div>${fs.length?'<button data-tudo>Ouvir tudo</button>':''}</div>
+${fs.length?`<label class="chave"><input type="checkbox" id="sosom" ${soSom?'checked':''}>Esconder a tradução</label><p class="sub">${soSom?'Leia ou ouça, diga o que significa e toque no item para conferir.':'As marcadas por último vêm primeiro. Se esqueceu alguma, desmarque “Já sei” e ela volta para “Falta aprender”.'}</p><ul>${fs.map(linha).join('')}</ul>`
+:`<p class="vazio">${sei.size?'Nada marcado aqui ainda.':'Quando você marcar “Já sei” em uma frase ou palavra, ela aparece aqui para revisar.'}</p>`}</section>`;
+}
 
 // Ideogramas: o desenho fica atrás dos traços do caractere, para ligar a forma ao sentido.
 let testando=false;
@@ -715,6 +729,7 @@ mostraRitmo();
 document.querySelector('nav').addEventListener('click',e=>{const b=e.target.closest('[data-faz]');if(b)faz[b.dataset.faz](b)});
 let atual=null;
 $('lista').addEventListener('click',e=>{
+  e.target.closest('.testa li')?.classList.add('aberta');
   const b=e.target.closest('button');if(!b)return;
   if('tudo' in b.dataset)return tocaTudo(b);
   if(b.dataset.faz)return faz[b.dataset.faz](b);
@@ -735,10 +750,12 @@ $('lista').addEventListener('change',e=>{
   if(e.target.id==='numero')return;
   if(e.target.id==='semajuda'){semAjuda=e.target.checked;grava('mandarim-sem-ajuda',semAjuda);pintaCena();return}
   if(e.target.id==='testando'){testando=e.target.checked;mostraIdeogramas();return}
+  if(e.target.id==='sosom'){soSom=e.target.checked;para();mostraSei();return}
   if(e.target.id==='esconde'){esconde=e.target.checked;mostraMapa();return}
   if(e.target.type!=='checkbox')return;
   const id=e.target.id.slice(4);
   e.target.checked?sei.add(id):sei.delete(id);guarda();
+  if(modo==='sei')document.querySelector('.top span').textContent=contaSei();
   if(vistos.length)document.querySelectorAll('#lista section').forEach((s,i)=>s.querySelector('.top span').textContent=conta(vistos[i][1]));
 });
 $('gn').onclick=()=>{para();toca(atual.id+'-n')};
